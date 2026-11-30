@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Parede estourou</title>
+<style>
+  :root { --bg:#0f1b2d; --bg2:#16263f; --amarelo:#ffc83d; --vermelho:#ef4f4f; --verde:#34c77b;
+          --branco:#f5f7fa; --cinza:#9fb0c8; --parede:#e9dcc6; --reboco:#b9a88f; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:540px; height:960px; overflow:hidden; background:var(--bg);
+              font-family:'Inter','Inter Display',sans-serif; color:var(--branco); }
+  #palco { position:relative; width:540px; height:960px;
+           background:radial-gradient(circle at 50% 30%, var(--bg2), var(--bg) 70%); }
+  .cena { position:absolute; inset:0; opacity:0; display:flex; flex-direction:column;
+          align-items:center; padding:90px 36px 0; }
+  .tag { font-size:15px; font-weight:800; letter-spacing:3px; color:var(--amarelo);
+         text-transform:uppercase; margin-bottom:14px; }
+  h1 { font-size:54px; line-height:1.02; font-weight:900; text-align:center; letter-spacing:-1px; }
+  h2 { font-size:40px; line-height:1.08; font-weight:900; text-align:center; }
+  p  { font-size:24px; line-height:1.3; font-weight:600; text-align:center; color:var(--cinza); }
+  .destaque { color:var(--amarelo); }
+  .vermelho { color:var(--vermelho); }
+  .verde { color:var(--verde); }
+  svg { display:block; }
+  .rodape { position:absolute; bottom:36px; left:0; right:0; text-align:center;
+            font-size:14px; font-weight:700; letter-spacing:2px; color:var(--cinza); opacity:.8; }
+  .barra { position:absolute; top:0; left:0; height:6px; background:var(--amarelo); }
+  .check { display:flex; align-items:center; gap:16px; font-size:28px; font-weight:800;
+           width:430px; margin:12px 0; padding:16px 20px; border-radius:16px; background:#ffffff10; }
+  .check .bola { width:40px; height:40px; border-radius:50%; background:var(--verde); color:#0f1b2d;
+                 display:flex; align-items:center; justify-content:center; font-size:24px; flex:none; }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="barra" id="barra"></div>
+
+  <!-- 1. Gancho -->
+  <div class="cena" id="c1">
+    <h1 id="c1t" style="font-size:46px">PINTOU A PAREDE<br>E ELA <span class="vermelho">ESTUFOU?</span></h1>
+    <p id="c1s" style="margin-top:14px;font-size:22px">Calma: a culpa quase nunca é da tinta.</p>
+    <svg id="c1svg" width="440" height="520" viewBox="0 0 440 520" style="margin-top:26px">
+      <rect x="0" y="0" width="440" height="520" rx="18" fill="var(--parede)"/>
+      <rect x="0" y="470" width="440" height="50" rx="0" fill="#c9b79a"/>
+      <g id="bolhas"></g>
+      <g id="rachas" stroke="#8b7457" stroke-width="3" fill="none" stroke-linecap="round"></g>
+    </svg>
+  </div>
+
+  <!-- 2. Culpa da tinta -->
+  <div class="cena" id="c2">
+    <p id="c2a" style="font-size:30px;color:var(--branco)">Quase todo mundo<br>culpa a <b class="destaque">tinta</b>…</p>
+    <svg id="c2svg" width="300" height="320" viewBox="0 0 300 320" style="margin:40px 0">
+      <ellipse cx="150" cy="70" rx="110" ry="26" fill="#cfd6e0"/>
+      <rect x="40" y="70" width="220" height="210" fill="#dfe5ee"/>
+      <ellipse cx="150" cy="280" rx="110" ry="26" fill="#b8c1ce"/>
+      <ellipse cx="150" cy="70" rx="96" ry="20" fill="#7f93b0"/>
+      <rect x="40" y="130" width="220" height="90" fill="var(--amarelo)"/>
+      <text x="150" y="187" text-anchor="middle" font-size="40" font-weight="900" fill="#0f1b2d" font-family="Inter">TINTA</text>
+      <g id="xis" stroke="var(--vermelho)" stroke-width="22" stroke-linecap="round">
+        <line id="x1" x1="20" y1="20" x2="280" y2="300"/>
+        <line id="x2" x1="280" y1="20" x2="20" y2="300"/>
+      </g>
+    </svg>
+    <h2 id="c2b" style="font-size:34px">mas o problema costuma<br>estar <span class="destaque">ANTES</span> dela.</h2>
+  </div>
+
+  <!-- 3. Umidade -->
+  <div class="cena" id="c3">
+    <div class="tag">Causa 1</div>
+    <h1 class="destaque">UMIDADE</h1>
+    <svg width="440" height="460" viewBox="0 0 440 460" style="margin:30px 0 24px">
+      <rect x="0" y="0" width="300" height="460" fill="var(--reboco)"/>
+      <rect x="300" y="0" width="22" height="460" fill="#e6e6e6"/>
+      <rect x="322" y="0" width="14" height="460" fill="#6fa0d8"/>
+      <g id="tintaBolha"></g>
+      <g id="gotas"></g>
+      <rect x="0" y="420" width="440" height="40" fill="#3b4a5f"/>
+      <text x="150" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b2d" font-family="Inter">PAREDE</text>
+    </svg>
+    <p>A água vem de dentro da parede<br>e <b style="color:var(--branco)">empurra a tinta pra fora.</b></p>
+  </div>
+
+  <!-- 4. Selador -->
+  <div class="cena" id="c4">
+    <div class="tag">Causa 2</div>
+    <h1>PULARAM O<br><span class="destaque">SELADOR</span></h1>
+    <svg width="440" height="400" viewBox="0 0 440 400" style="margin:36px 0 24px">
+      <g font-family="Inter" font-weight="800" font-size="20">
+        <g id="cam1"><rect x="40" y="300" width="360" height="80" rx="10" fill="var(--reboco)"/>
+          <text x="220" y="348" text-anchor="middle" fill="#0f1b2d">REBOCO / MASSA</text></g>
+        <g id="cam2"><rect x="40" y="200" width="360" height="80" rx="10" fill="none" stroke="var(--vermelho)" stroke-width="4" stroke-dasharray="14 10"/>
+          <text x="220" y="248" text-anchor="middle" fill="var(--vermelho)">SELADOR ?</text></g>
+        <g id="cam3"><rect x="40" y="100" width="360" height="80" rx="10" fill="#6fa0d8"/>
+          <text x="220" y="148" text-anchor="middle" fill="#0f1b2d">TINTA</text></g>
+      </g>
+    </svg>
+    <p>Sem selador, a parede "chupa" a tinta<br>e ela <b style="color:var(--branco)">não agarra direito.</b></p>
+  </div>
+
+  <!-- 5. Cura -->
+  <div class="cena" id="c5">
+    <div class="tag">Causa 3</div>
+    <h1>REBOCO<br><span class="destaque">SEM CURA</span></h1>
+    <svg width="320" height="330" viewBox="0 0 320 330" style="margin:36px 0 24px">
+      <rect x="10" y="30" width="300" height="290" rx="22" fill="var(--branco)"/>
+      <rect x="10" y="30" width="300" height="70" rx="22" fill="var(--vermelho)"/>
+      <rect x="10" y="78" width="300" height="22" fill="var(--vermelho)"/>
+      <rect x="80" y="10" width="16" height="44" rx="8" fill="#3b4a5f"/>
+      <rect x="224" y="10" width="16" height="44" rx="8" fill="#3b4a5f"/>
+      <text id="dias" x="160" y="240" text-anchor="middle" font-size="120" font-weight="900" fill="#0f1b2d" font-family="Inter">0</text>
+      <text x="160" y="295" text-anchor="middle" font-size="26" font-weight="800" fill="#3b4a5f" font-family="Inter">DIAS</text>
+    </svg>
+    <p>Reboco novo precisa de cerca de<br><b style="color:var(--branco)">28 dias</b> de cura antes de pintar.</p>
+  </div>
+
+  <!-- 6. Checklist -->
+  <div class="cena" id="c6">
+    <div class="tag">Pra não estourar</div>
+    <h2 style="margin-bottom:30px">Faça nesta <span class="destaque">ordem</span>:</h2>
+    <div class="check" id="k1"><div class="bola">✓</div>Resolver a umidade</div>
+    <div class="check" id="k2"><div class="bola">✓</div>Esperar a cura</div>
+    <div class="check" id="k3"><div class="bola">✓</div>Aplicar selador</div>
+    <div class="check" id="k4"><div class="bola">✓</div>Tinta de qualidade</div>
+  </div>
+
+  <!-- 7. CTA -->
+  <div class="cena" id="c7" style="justify-content:center;padding-top:0">
+    <h2 id="c7a" style="font-size:34px">Tinta boa aplicada errado<br>vira <span class="vermelho">dor de cabeça.</span></h2>
+    <div id="c7b" style="margin-top:60px;padding:22px 30px;border-radius:20px;background:var(--amarelo);color:#0f1b2d;font-size:28px;font-weight:900;text-align:center">
+      💾 Salve e mande<br>pro seu pintor
+    </div>
+    <p id="c7c" style="margin-top:50px;font-size:20px">Trabalhamos com a linha completa<br><b style="color:var(--branco)">Anjo Tintas</b></p>
+    <div id="c7d" style="margin-top:34px;width:220px;height:90px;border:3px dashed var(--cinza);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--cinza);letter-spacing:2px">LOGO CASTRO</div>
+  </div>
+
+  <div class="rodape">CASTRO REPRESENTAÇÕES</div>
+</div>
+
+<script>
+window.DURACAO = 32;
+const CENAS = [['c1',0,4],['c2',4,8],['c3',8,13],['c4',13,18],['c5',18,23],['c6',23,28],['c7',28,32]];
+const $ = id => document.getElementById(id);
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const ease = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const pop = x => { x = clamp(x); const c = 1.70158; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const entra = (el, p, dy=40) => { el.style.opacity = ease(p); el.style.transform = `translateY(${(1-ease(p))*dy}px)`; };
+const escala = (el, p) => { el.style.opacity = clamp(p*3); el.style.transform = `scale(${pop(p)})`; el.style.transformOrigin='center'; };
+
+// elementos gerados
+const ns = 'http://www.w3.org/2000/svg';
+const mk = (tag, attrs, pai) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); pai.appendChild(e); return e; };
+const BOLHAS = [[110,150,46,0.3],[300,120,36,0.7],[220,280,58,1.0],[90,370,30,1.4],[340,330,42,1.7],[200,90,24,2.0]]
+  .map(([x,y,r,d]) => ({ d, r, g: (() => { const g = mk('g',{},$('bolhas'));
+    mk('circle',{cx:x+r*0.25,cy:y+r*0.3,r,fill:'#000',opacity:.12},g);
+    mk('circle',{cx:x,cy:y,r,fill:'#f3e9d7'},g);
+    mk('circle',{cx:x-r*0.35,cy:y-r*0.35,r:r*0.25,fill:'#fff',opacity:.7},g);
+    g.style.transformOrigin = `${x}px ${y}px`; g.style.transformBox='view-box'; return g; })() }));
+const RACHAS = ['M220 280 l-30 -40 l-10 -30','M220 280 l40 -20 l25 -35','M220 280 l10 60 l-20 40','M110 150 l-35 25 l-20 10'];
+const rachas = RACHAS.map(d => { const p = mk('path',{d},$('rachas')); const L = p.getTotalLength(); p.style.strokeDasharray = L; return [p,L]; });
+
+const GOTAS = Array.from({length:14}, (_,i) => ({ x: 30 + (i*67)%250, d: (i*0.37)%2.4,
+  el: mk('path',{d:'M0 -14 C 8 -2, 9 6, 0 10 C -9 6, -8 -2, 0 -14 Z', fill:'#4fa3ff'}, $('gotas')) }));
+const bolhaTinta = mk('path',{fill:'#6fa0d8'}, $('tintaBolha'));
+
+window.renderAt = function(t) {
+  $('barra').style.width = (t / DURACAO * 100) + '%';
+  for (const [id,a,b] of CENAS) {
+    const fade = 0.25;
+    const o = t < a || t > b ? 0 : Math.min(1, (t-a)/fade, (b-t)/fade);
+    $(id).style.opacity = (id==='c1' && t<fade) ? 1 : clamp(o);
+  }
+
+  // 1. Gancho
+  let l = t;
+  escala($('c1t'), l/0.6);
+  entra($('c1s'), (l-0.6)/0.4, 20);
+  BOLHAS.forEach(b => { const p = clamp((l - b.d)/0.9); b.g.style.transform = `scale(${pop(p)})`; b.g.style.opacity = p>0?1:0; });
+  rachas.forEach(([p,L],i) => { p.style.strokeDashoffset = L * (1 - ease((l - 2.6 - i*0.15)/0.6)); });
+  const treme = l>2.6 && l<3.3 ? Math.sin(l*90)*4 : 0;
+  $('c1svg').style.transform = `translateX(${treme}px)`;
+
+  // 2. Culpa da tinta
+  l = t - 4;
+  entra($('c2a'), l/0.5);
+  escala($('c2svg'), (l-0.3)/0.6);
+  [['x1',1.2],['x2',1.5]].forEach(([id,d]) => { const el=$(id); const L=380; el.style.strokeDasharray=L; el.style.strokeDashoffset=L*(1-ease((l-d)/0.35)); });
+  entra($('c2b'), (l-2.0)/0.5);
+
+  // 3. Umidade
+  l = t - 8;
+  GOTAS.forEach(g => { const ciclo = ((l - g.d) % 2.4 + 2.4) % 2.4; const y = 430 - ciclo*170;
+    const x = g.x + ciclo*20; g.el.setAttribute('transform', `translate(${Math.min(x,290)} ${y})`);
+    g.el.style.opacity = l < g.d ? 0 : clamp(Math.min(ciclo*4, (2.4-ciclo)*3)); });
+  const inch = 46 * ease((l-1)/2.5);
+  bolhaTinta.setAttribute('d', `M322 120 L336 120 Q${336+inch} 190 336 260 L322 260 Z`);
+
+  // 4. Selador
+  l = t - 13;
+  entra($('cam1'), l/0.5);
+  entra($('cam2'), (l-0.5)/0.5);
+  const caindo = ease((l-1.2)/0.5);
+  const solta = l > 2.5 ? Math.sin((l-2.5)*6)*6 + ease((l-2.5)/1.2)*-40 : 0;
+  $('cam3').style.opacity = caindo;
+  $('cam3').style.transform = `translateY(${(1-caindo)*-80 + solta}px) rotate(${l>2.5? ease((l-2.5)/1.2)*-6:0}deg)`;
+  $('cam3').style.transformOrigin = '220px 140px';
+  $('cam2').style.opacity = clamp((l-0.5)/0.5) * (l>1.7 ? 0.55 + 0.45*Math.abs(Math.cos((l-1.7)*5)) : 1);
+
+  // 5. Cura
+  l = t - 18;
+  $('dias').textContent = Math.round(28 * ease((l-0.4)/2.2));
+
+  // 6. Checklist
+  l = t - 23;
+  ['k1','k2','k3','k4'].forEach((id,i) => entra($(id), (l-0.3-i*0.6)/0.45, 0) || ($(id).style.transform = `translateX(${(1-ease((l-0.3-i*0.6)/0.45))*-60}px)`));
+
+  // 7. CTA
+  l = t - 28;
+  entra($('c7a'), l/0.5);
+  escala($('c7b'), (l-0.8)/0.6);
+  entra($('c7c'), (l-1.6)/0.5);
+  escala($('c7d'), (l-2.1)/0.5);
+};
+window.renderAt(0);
+</script>
+</body>
+</html>
