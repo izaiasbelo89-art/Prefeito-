@@ -3,6 +3,7 @@ import {AbsoluteFill, Img, interpolate, OffthreadVideo, staticFile, useCurrentFr
 import {C, F, prog, pop, s, ease, easeIn, easeInOut} from './theme';
 import {Flash, HorseCard, Label, Letters, LightSweep, Reveal, Roll} from './components';
 import {Logo} from './Logo';
+import mapData from './map.json';
 import {byId, EQUIPES, HORSES, LINHAGENS, LOGOS} from './data';
 
 const chamfer = (c: number) =>
@@ -93,10 +94,9 @@ export const Datas: React.FC = () => {
 		{n: '05', d: 'SÁBADO', at: s(0.65)},
 		{n: '06', d: 'DOMINGO', at: s(0.95)},
 	];
-	const pin = pop(f, s(1.85), 30, 10);
 	return (
-		<AbsoluteFill style={{...useExit(s(3.75)), alignItems: 'center'}}>
-			<Reveal at={0} style={{marginTop: 330}}>
+		<AbsoluteFill style={{...useExit(s(1.75)), alignItems: 'center'}}>
+			<Reveal at={0} style={{marginTop: 520}}>
 				<Label size={34}>DIAS</Label>
 			</Reveal>
 			<div style={{display: 'flex', gap: 26, marginTop: 30}}>
@@ -130,21 +130,6 @@ export const Datas: React.FC = () => {
 			<Reveal at={s(1.35)} style={{marginTop: 36}}>
 				<div style={{...BIG, fontSize: 150, letterSpacing: 4}}>DEZEMBRO</div>
 			</Reveal>
-			{/* Local */}
-			<div style={{marginTop: 120, display: 'flex', alignItems: 'center', gap: 28}}>
-				<svg width={90} height={120} viewBox="0 0 24 32" style={{transform: `translateY(${(1 - pin) * -120}px)`, opacity: Math.min(1, pin * 2)}}>
-					<path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0z" fill={C.orange} />
-					<circle cx="12" cy="12" r="4.6" fill={C.ink} />
-				</svg>
-				<div>
-					<Reveal at={s(1.95)} dir="left">
-						<div style={{...BIG, fontSize: 82}}>JOCKEY CLUB CEARENSE</div>
-					</Reveal>
-					<Reveal at={s(2.45)} dir="left">
-						<Label size={38} style={{marginTop: 10}}>AQUIRAZ · CEARÁ</Label>
-					</Reveal>
-				</div>
-			</div>
 		</AbsoluteFill>
 	);
 };
@@ -827,6 +812,138 @@ export const Final: React.FC = () => {
 				</AbsoluteFill>
 			) : null}
 			<AbsoluteFill style={{background: '#000', opacity: fade}} />
+		</AbsoluteFill>
+	);
+};
+
+/* =========================================================
+   2b. MAPA — rota animada até o Jockey Club Cearense
+   ========================================================= */
+
+const lerpLog = (a: number, b: number, t: number) => Math.exp(Math.log(a) + (Math.log(b) - Math.log(a)) * t);
+
+export const Mapa: React.FC = () => {
+	const f = useCurrentFrame();
+	const M = mapData;
+	const [sx, sy] = M.start;
+	const [jx, jy] = M.jockeyWide;
+	const [nx, ny] = M.jockeyNear;
+	const mid = [(sx + jx) / 2 + 40, (sy + jy) / 2];
+	// câmera: Fortaleza → visão geral → mergulho no Jockey
+	const a = prog(f, 0, s(0.75), easeInOut);
+	const b = prog(f, s(0.75), s(1.35), easeInOut);
+	const c = prog(f, s(1.3), s(1.95), easeInOut);
+	const d = prog(f, s(1.95), s(2.4));
+	let cx = interpolate(a, [0, 1], [sx, mid[0]]);
+	let cy = interpolate(a, [0, 1], [sy, mid[1]]);
+	cx = interpolate(b, [0, 1], [cx, jx]);
+	cy = interpolate(b, [0, 1], [cy, jy]);
+	let Z = lerpLog(1.5, 0.72, a);
+	Z = lerpLog(Z, 1.1, b);
+	Z = lerpLog(Z, M.scale, c);
+	Z = Z * (1 + d * 0.12);
+	const near = prog(f, s(1.55), s(1.85));
+	// rota
+	const draw = prog(f, s(0.1), s(1.3), easeInOut);
+	const pts = M.route;
+	const n = Math.max(1, Math.floor(draw * (pts.length - 1)));
+	const head = pts[n];
+	const dPath = 'M' + pts.slice(0, n + 1).map((p) => p.join(',')).join(' L');
+	const tx = 540 - cx * Z;
+	const ty = 960 - cy * Z;
+	const sjx = 540 + (jx - cx) * Z;
+	const sjy = 960 + (jy - cy) * Z;
+	const pin = pop(f, s(1.75), 30, 9, 0.6);
+	const ring = (f - s(1.8)) / 24;
+	const mapFilter = 'grayscale(1) brightness(0.62) contrast(1.15)';
+	const exit = prog(f, s(2.35), s(2.55), easeIn);
+	return (
+		<AbsoluteFill style={{background: C.ink, opacity: 1 - exit, overflow: 'hidden'}}>
+			<div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${Z})`}}>
+				<Img src={staticFile('map/wide.jpg')} style={{width: M.wide.w, height: M.wide.h, filter: mapFilter, display: 'block'}} />
+				<svg width={M.wide.w} height={M.wide.h} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+					<path d={dPath} fill="none" stroke={C.orange} strokeOpacity={0.45} strokeWidth={26} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{filter: 'blur(6px)'}} />
+					<path d={dPath} fill="none" stroke={C.orange} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+				</svg>
+			</div>
+			{/* detalhe zoom 16 sobre o Jockey */}
+			<div
+				style={{
+					position: 'absolute',
+					left: 0,
+					top: 0,
+					transformOrigin: '0 0',
+					transform: `translate(${sjx - nx * (Z / M.scale)}px, ${sjy - ny * (Z / M.scale)}px) scale(${Z / M.scale})`,
+					opacity: near,
+				}}
+			>
+				<Img src={staticFile('map/near.jpg')} style={{width: M.near.w, height: M.near.h, filter: mapFilter, display: 'block'}} />
+			</div>
+			{/* tinta da marca sobre o mapa */}
+			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(14,14,15,0.75), rgba(14,14,15,0.1) 30%, rgba(14,14,15,0.1) 65%, rgba(14,14,15,0.85))'}} />
+			<AbsoluteFill style={{background: C.orange, mixBlendMode: 'color', opacity: 0.18}} />
+			{/* ponto que percorre a rota */}
+			{draw > 0 && draw < 1 ? (
+				<div
+					style={{
+						position: 'absolute',
+						left: 540 + (head[0] - cx) * Z - 16,
+						top: 960 + (head[1] - cy) * Z - 16,
+						width: 32,
+						height: 32,
+						borderRadius: '50%',
+						background: C.white,
+						boxShadow: `0 0 0 8px rgba(242,106,27,0.6), 0 0 40px ${C.orange}`,
+					}}
+				/>
+			) : null}
+			{/* origem */}
+			<div style={{position: 'absolute', left: 540 + (sx - cx) * Z - 14, top: 960 + (sy - cy) * Z - 14, width: 28, height: 28, borderRadius: '50%', background: C.white, border: `6px solid ${C.orange}`, opacity: 1 - c}} />
+			<div style={{position: 'absolute', left: 540 + (sx - cx) * Z + 30, top: 960 + (sy - cy) * Z - 30, opacity: (1 - c) * prog(f, s(0.05), s(0.3))}}>
+				<div style={{background: C.ink, padding: '8px 18px'}}>
+					<Label size={30} color={C.white}>FORTALEZA</Label>
+				</div>
+			</div>
+			{/* pino no Jockey */}
+			{f > s(1.7) ? (
+				<>
+					{[0, 0.5].map((o) => {
+						const r = ((ring + o) % 1 + 1) % 1;
+						return (
+							<div
+								key={o}
+								style={{
+									position: 'absolute',
+									left: sjx - 160 * r,
+									top: sjy - 160 * r,
+									width: 320 * r,
+									height: 320 * r,
+									borderRadius: '50%',
+									border: `5px solid ${C.orange}`,
+									opacity: 1 - r,
+								}}
+							/>
+						);
+					})}
+					<svg width={130} height={174} viewBox="0 0 24 32" style={{position: 'absolute', left: sjx - 65, top: sjy - 174, transform: `translateY(${(1 - pin) * -300}px) scale(${pin})`, transformOrigin: '50% 100%'}}>
+						<path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0z" fill={C.orange} />
+						<circle cx="12" cy="12" r="4.6" fill={C.ink} />
+					</svg>
+				</>
+			) : null}
+			<div style={{position: 'absolute', left: 60, right: 60, bottom: 260, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+				<Reveal at={s(1.8)}>
+					<Label size={30}>O PALCO DO GP</Label>
+				</Reveal>
+				<Reveal at={s(1.85)}>
+					<div style={{...BIG, fontSize: 92, textAlign: 'center'}}>JOCKEY CLUB CEARENSE</div>
+				</Reveal>
+				<Reveal at={s(1.95)}>
+					<div style={{background: C.orange, padding: '6px 22px', marginTop: 8}}>
+						<Label size={32} color={C.ink}>AQUIRAZ · CEARÁ</Label>
+					</div>
+				</Reveal>
+			</div>
 		</AbsoluteFill>
 	);
 };

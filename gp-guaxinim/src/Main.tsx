@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame}
 import {C, s} from './theme';
 import {BrandWash, Footage, Grain, Stripes, Vignette} from './components';
 import {Logo} from './Logo';
-import {Agradecimento, Animais, Datas, Domingo, Final, Geracao, Intro, Org, Pedigrees, Sabado, Sexta} from './Scenes';
+import {Agradecimento, Animais, Datas, Domingo, Final, Geracao, Intro, Mapa, Org, Pedigrees, Sabado, Sexta} from './Scenes';
 
 export const DURATION = s(57);
 const NARR_OFFSET = s(0.5);
@@ -30,7 +30,8 @@ const BG: Array<[number, number, React.ComponentProps<typeof Footage>['src'], Pa
 
 const SCENES: Array<[number, number, React.FC, string]> = [
 	[0, 3.2, Intro, 'Abertura'],
-	[3.2, 7.2, Datas, 'Datas'],
+	[3.2, 5.2, Datas, 'Datas'],
+	[5.0, 7.3, Mapa, 'Mapa até o Jockey'],
 	[7.2, 9.7, Geracao, 'Geração 2024'],
 	[9.7, 13.4, Animais, '9 animais'],
 	[13.4, 16.6, Pedigrees, 'Pedigrees'],
@@ -49,7 +50,9 @@ const SFX: Array<[number, string, number]> = [
 	[3.5, 'tick', 0.4],
 	[3.85, 'tick', 0.4],
 	[4.15, 'tick', 0.4],
-	[6.95, 'whoosh', 0.5],
+	[4.95, 'whoosh', 0.5],
+	[6.75, 'impact', 0.45],
+	[7.05, 'whoosh', 0.45],
 	[9.45, 'whoosh', 0.55],
 	[9.7, 'impact', 0.45],
 	...Array.from({length: 9}, (_, i) => [9.95 + i * 0.1, 'swipe', 0.35] as [number, string, number]),
