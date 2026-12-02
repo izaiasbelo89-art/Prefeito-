@@ -269,25 +269,7 @@ export const Animais: React.FC = () => {
 				</div>
 				<Marquee at={s(1.8)} y={40} dir={1} />
 				<Marquee at={s(1.9)} y={10} dir={-1} offset={7} dark />
-				<div style={{display: 'flex', justifyContent: 'center', gap: 18, marginTop: 70}}>
-					{LOGOS.slice(0, 7).map((l, i) => {
-						const p = pop(f, s(2.15) + i * 2.5, 30, 9, 0.5);
-						return (
-							<Img
-								key={l}
-								src={staticFile(`logos/${l}.png`)}
-								style={{
-									width: 128,
-									height: 128,
-									borderRadius: '50%',
-									objectFit: 'cover',
-									transform: `scale(${p}) rotate(${(1 - p) * -90}deg)`,
-									boxShadow: '0 10px 30px rgba(0,0,0,0.6)',
-								}}
-							/>
-						);
-					})}
-				</div>
+				<Marquee at={s(2.0)} y={10} dir={1} offset={13} />
 			</div>
 			<Flash at={s(0.0)} max={0.35} color={C.orange} />
 		</AbsoluteFill>
