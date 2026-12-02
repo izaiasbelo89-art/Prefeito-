@@ -11,21 +11,21 @@ const NARR_OFFSET = s(0.5);
 /** Camada de fundo: imagens de drone/pista passando por trás (sec início, sec fim, props) */
 const BG: Array<[number, number, React.ComponentProps<typeof Footage>['src'], Partial<React.ComponentProps<typeof Footage>>]> = [
 	[1.2, 3.35, 'bg/drone_race_guax.mp4', {rate: 0.75, dim: 0.6, zoom: [1.25, 1.1], fadeIn: 14}],
-	[3.2, 7.35, 'bg/jcc_gate.mp4', {rate: 0.74, dim: 0.55, zoom: [1.0, 1.15], x: [60, -60]}],
+	[3.2, 7.35, 'bg/jcc_gate.mp4', {rate: 0.85, dim: 0.55, zoom: [1.0, 1.15], x: [60, -60]}],
 	[7.2, 9.85, 'bg/race_a.mp4', {dim: 0.5, zoom: [1.05, 1.2]}],
-	[9.7, 13.5, 'bg/walk_close.mp4', {rate: 0.66, dim: 0.7, blur: 10, zoom: [1.15, 1.25]}],
+	[9.7, 13.5, 'bg/walk_close.mp4', {rate: 0.8, dim: 0.7, blur: 10, zoom: [1.15, 1.25]}],
 	[13.4, 15.4, 'bg/race_b.mp4', {dim: 0.78, blur: 8, zoom: [1.2, 1.3]}],
 	[15.3, 16.75, 'bg/race_b.mp4', {startFrom: 2.2, dim: 0.35, zoom: [1.3, 1.05], fadeIn: 6}],
-	[16.6, 22.35, 'bg/walk_a.mp4', {rate: 0.88, dim: 0.62, blur: 5, zoom: [1.1, 1.25]}],
-	[22.2, 24.7, 'bg/jcc_track1.mp4', {rate: 0.38, dim: 0.5, zoom: [1.05, 1.2]}],
-	[24.6, 29.95, 'bg/race_b.mp4', {startFrom: 0.4, rate: 0.95, dim: 0.55, zoom: [1.05, 1.2], x: [-40, 40]}],
-	[29.8, 30.75, 'bg/jcc_heli.mp4', {rate: 0.8, dim: 0.45, zoom: [1.1, 1.2], fadeIn: 4}],
-	[30.7, 35.4, 'bg/race_a.mp4', {rate: 0.84, dim: 0.6, zoom: [1.1, 1.3]}],
+	[16.6, 22.35, 'bg/walk_a.mp4', {dim: 0.62, blur: 5, zoom: [1.1, 1.25]}],
+	[22.2, 24.7, 'bg/jcc_track1.mp4', {rate: 0.45, dim: 0.5, zoom: [1.05, 1.2]}],
+	[24.6, 29.95, 'bg/race_b.mp4', {startFrom: 0.4, dim: 0.55, zoom: [1.05, 1.2], x: [-40, 40]}],
+	[29.8, 30.75, 'bg/jcc_heli.mp4', {dim: 0.45, zoom: [1.1, 1.2], fadeIn: 4}],
+	[30.7, 35.4, 'bg/race_a.mp4', {dim: 0.6, zoom: [1.1, 1.3]}],
 	[35.3, 40.2, 'horses/infinito.mp4', {dim: 0.62, blur: 4, zoom: [1.0, 1.12]}],
 	[40.1, 42.75, 'bg/drone_race_guax.mp4', {rate: 0.6, dim: 0.42, zoom: [1.3, 1.1], fadeIn: 2}],
 	[45.0, 50.95, 'bg/drone_crowd.mp4', {dim: 0.62, zoom: [1.05, 1.18]}],
-	[50.8, 53.75, 'bg/crowd_front.mp4', {rate: 0.54, dim: 0.58, zoom: [1.05, 1.2]}],
-	[53.6, 57, 'bg/drone_race_guax.mp4', {startFrom: 1.6, rate: 0.44, dim: 0.66, blur: 3, zoom: [1.1, 1.25]}],
+	[50.8, 53.75, 'bg/crowd_front.mp4', {rate: 0.65, dim: 0.58, zoom: [1.05, 1.2]}],
+	[53.6, 57, 'bg/drone_race_guax.mp4', {startFrom: 1.6, rate: 0.5, dim: 0.66, blur: 3, zoom: [1.1, 1.25]}],
 ];
 
 const SCENES: Array<[number, number, React.FC, string]> = [
