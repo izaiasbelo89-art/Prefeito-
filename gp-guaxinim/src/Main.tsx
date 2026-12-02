@@ -31,8 +31,8 @@ const BG: Array<[number, number, React.ComponentProps<typeof Footage>['src'], Pa
 const SCENES: Array<[number, number, React.FC, string]> = [
 	[0, 3.2, Intro, 'Abertura'],
 	[3.2, 5.2, Datas, 'Datas'],
-	[5.0, 7.3, Mapa, 'Mapa até o Jockey'],
-	[7.2, 9.7, Geracao, 'Geração 2024'],
+	[5.0, 7.45, Mapa, 'Mapa até o Jockey'],
+	[7.3, 9.7, Geracao, 'Geração 2024'],
 	[9.7, 13.4, Animais, '9 animais'],
 	[13.4, 16.6, Pedigrees, 'Pedigrees'],
 	[16.6, 22.2, Sexta, 'Sexta'],

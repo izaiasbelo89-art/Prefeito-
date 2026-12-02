@@ -159,7 +159,7 @@ export const Label: React.FC<{children: React.ReactNode; color?: string; size?: 
 export const Roll: React.FC<{value: string; at: number; style?: React.CSSProperties; h: number}> = ({value, at, style, h}) => {
 	const f = useCurrentFrame();
 	return (
-		<div style={{display: 'flex', height: h, overflow: 'hidden', ...style}}>
+		<div style={{display: 'flex', height: h, overflow: 'hidden', opacity: f >= at ? 1 : 0, ...style}}>
 			{value.split('').map((ch, i) => {
 				if (!/[0-9]/.test(ch)) return <span key={i}>{ch}</span>;
 				const n = Number(ch);

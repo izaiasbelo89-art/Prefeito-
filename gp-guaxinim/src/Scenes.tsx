@@ -830,10 +830,10 @@ export const Mapa: React.FC = () => {
 	const [nx, ny] = M.jockeyNear;
 	const mid = [(sx + jx) / 2 + 40, (sy + jy) / 2];
 	// câmera: Fortaleza → visão geral → mergulho no Jockey
-	const a = prog(f, 0, s(0.75), easeInOut);
-	const b = prog(f, s(0.75), s(1.35), easeInOut);
-	const c = prog(f, s(1.3), s(1.95), easeInOut);
-	const d = prog(f, s(1.95), s(2.4));
+	const a = prog(f, 0, s(0.6), easeInOut);
+	const b = prog(f, s(0.6), s(1.1), easeInOut);
+	const c = prog(f, s(1.05), s(1.6), easeInOut);
+	const d = prog(f, s(1.6), s(2.45));
 	let cx = interpolate(a, [0, 1], [sx, mid[0]]);
 	let cy = interpolate(a, [0, 1], [sy, mid[1]]);
 	cx = interpolate(b, [0, 1], [cx, jx]);
@@ -842,9 +842,9 @@ export const Mapa: React.FC = () => {
 	Z = lerpLog(Z, 1.1, b);
 	Z = lerpLog(Z, M.scale, c);
 	Z = Z * (1 + d * 0.12);
-	const near = prog(f, s(1.55), s(1.85));
+	const near = prog(f, s(1.3), s(1.55));
 	// rota
-	const draw = prog(f, s(0.1), s(1.3), easeInOut);
+	const draw = prog(f, s(0.08), s(1.05), easeInOut);
 	const pts = M.route;
 	const n = Math.max(1, Math.floor(draw * (pts.length - 1)));
 	const head = pts[n];
@@ -853,10 +853,10 @@ export const Mapa: React.FC = () => {
 	const ty = 960 - cy * Z;
 	const sjx = 540 + (jx - cx) * Z;
 	const sjy = 960 + (jy - cy) * Z;
-	const pin = pop(f, s(1.75), 30, 9, 0.6);
-	const ring = (f - s(1.8)) / 24;
+	const pin = pop(f, s(1.45), 30, 9, 0.6);
+	const ring = (f - s(1.5)) / 24;
 	const mapFilter = 'grayscale(1) brightness(0.62) contrast(1.15)';
-	const exit = prog(f, s(2.35), s(2.55), easeIn);
+	const exit = prog(f, s(2.3), s(2.45), easeIn);
 	return (
 		<AbsoluteFill style={{background: C.ink, opacity: 1 - exit, overflow: 'hidden'}}>
 			<div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${Z})`}}>
@@ -905,7 +905,7 @@ export const Mapa: React.FC = () => {
 				</div>
 			</div>
 			{/* pino no Jockey */}
-			{f > s(1.7) ? (
+			{f > s(1.42) ? (
 				<>
 					{[0, 0.5].map((o) => {
 						const r = ((ring + o) % 1 + 1) % 1;
@@ -931,15 +931,23 @@ export const Mapa: React.FC = () => {
 					</svg>
 				</>
 			) : null}
-			<div style={{position: 'absolute', left: 60, right: 60, bottom: 260, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-				<Reveal at={s(1.8)}>
-					<Label size={30}>O PALCO DO GP</Label>
+			<div style={{position: 'absolute', left: 60, right: 60, bottom: 200, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+				<Reveal at={s(1.5)}>
+					<Label size={30} color={C.white}>O PALCO DO GP</Label>
 				</Reveal>
-				<Reveal at={s(1.85)}>
-					<div style={{...BIG, fontSize: 92, textAlign: 'center'}}>JOCKEY CLUB CEARENSE</div>
-				</Reveal>
-				<Reveal at={s(1.95)}>
-					<div style={{background: C.orange, padding: '6px 22px', marginTop: 8}}>
+				<Img
+					src={staticFile('logos/jockey.png')}
+					style={{
+						width: 380,
+						height: 380,
+						marginTop: 16,
+						borderRadius: '50%',
+						boxShadow: `0 0 0 8px ${C.orange}, 0 24px 70px rgba(0,0,0,0.6)`,
+						transform: `scale(${pop(f, s(1.55), 30, 9, 0.6)}) rotate(${(1 - pop(f, s(1.55), 30, 9, 0.6)) * -40}deg)`,
+					}}
+				/>
+				<Reveal at={s(1.7)} style={{marginTop: 30}}>
+					<div style={{background: C.orange, padding: '6px 22px'}}>
 						<Label size={32} color={C.ink}>AQUIRAZ · CEARÁ</Label>
 					</div>
 				</Reveal>
