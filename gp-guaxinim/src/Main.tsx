@@ -44,41 +44,41 @@ const SCENES: Array<[number, number, React.FC, string]> = [
 ];
 
 const SFX: Array<[number, string, number]> = [
-	[0.15, 'riser', 0.5],
-	[1.75, 'impact', 0.75],
-	[2.95, 'whoosh', 0.5],
-	[3.5, 'tick', 0.4],
-	[3.85, 'tick', 0.4],
-	[4.15, 'tick', 0.4],
-	[4.95, 'whoosh', 0.5],
-	[6.75, 'impact', 0.45],
-	[7.05, 'whoosh', 0.45],
-	[9.45, 'whoosh', 0.55],
-	[9.7, 'impact', 0.45],
+	[0.15, 'riser', 0.35],
+	[1.75, 'impact', 0.52],
+	[2.95, 'whoosh', 0.35],
+	[3.5, 'tick', 0.28],
+	[3.85, 'tick', 0.28],
+	[4.15, 'tick', 0.28],
+	[4.95, 'whoosh', 0.35],
+	[6.75, 'impact', 0.32],
+	[7.05, 'whoosh', 0.32],
+	[9.45, 'whoosh', 0.39],
+	[9.7, 'impact', 0.32],
 	...Array.from({length: 9}, (_, i) => [9.95 + i * 0.1, 'swipe', 0.35] as [number, string, number]),
-	[11.15, 'whoosh', 0.4],
-	[13.3, 'whoosh', 0.5],
-	[15.35, 'whoosh', 0.45],
-	[15.4, 'impact', 0.4],
-	[16.45, 'whoosh', 0.5],
-	[17.6, 'tick', 0.35],
-	[19.9, 'tick', 0.35],
-	[22.05, 'whoosh', 0.5],
-	[24.9, 'tick', 0.35],
-	[26.4, 'tick', 0.35],
-	[27.8, 'tick', 0.35],
-	[29.65, 'whoosh', 0.5],
-	[32.4, 'impact', 0.35],
-	[36.3, 'tick', 0.35],
-	[38.1, 'tick', 0.35],
-	[38.6, 'riser', 0.55],
-	[40.4, 'impact', 0.85],
-	[42.4, 'whoosh', 0.5],
-	[44.8, 'whoosh', 0.45],
-	[50.6, 'whoosh', 0.5],
-	[50.8, 'impact', 0.5],
-	[53.55, 'whoosh', 0.45],
-	[54.4, 'impact', 0.55],
+	[11.15, 'whoosh', 0.28],
+	[13.3, 'whoosh', 0.35],
+	[15.35, 'whoosh', 0.32],
+	[15.4, 'impact', 0.28],
+	[16.45, 'whoosh', 0.35],
+	[17.6, 'tick', 0.24],
+	[19.9, 'tick', 0.24],
+	[22.05, 'whoosh', 0.35],
+	[24.9, 'tick', 0.24],
+	[26.4, 'tick', 0.24],
+	[27.8, 'tick', 0.24],
+	[29.65, 'whoosh', 0.35],
+	[32.4, 'impact', 0.24],
+	[36.3, 'tick', 0.24],
+	[38.1, 'tick', 0.24],
+	[38.6, 'riser', 0.39],
+	[40.4, 'impact', 0.59],
+	[42.4, 'whoosh', 0.35],
+	[44.8, 'whoosh', 0.32],
+	[50.6, 'whoosh', 0.35],
+	[50.8, 'impact', 0.35],
+	[53.55, 'whoosh', 0.32],
+	[54.4, 'impact', 0.39],
 ];
 
 const BaseLayer: React.FC = () => {
@@ -119,8 +119,8 @@ export const Main: React.FC = () => {
 				<Audio src={staticFile('narracao.wav')} volume={1} />
 			</Sequence>
 			<Audio
-				src={staticFile('sfx/bed.wav')}
-				volume={(f) => interpolate(f, [0, s(0.5), s(1.0), s(53.3), s(54.2), s(56), s(57)], [0.5, 0.5, 0.17, 0.17, 0.42, 0.42, 0], {extrapolateRight: 'clamp'})}
+				src={staticFile('musica.wav')}
+				volume={(f) => interpolate(f, [0, s(0.45), s(0.9), s(53.2), s(53.9), s(55.5), s(57)], [0.75, 0.75, 0.2, 0.2, 0.6, 0.6, 0], {extrapolateRight: 'clamp'})}
 			/>
 			{SFX.map(([t, name, v], i) => (
 				<Sequence key={`sfx${i}`} from={s(t)} durationInFrames={s(2)} name={`sfx ${name}`}>

@@ -4,7 +4,7 @@ import {C, F, prog, pop, s, ease, easeIn, easeInOut} from './theme';
 import {Flash, HorseCard, Label, Letters, LightSweep, Reveal, Roll} from './components';
 import {Logo} from './Logo';
 import mapData from './map.json';
-import {byId, EQUIPES, HORSES, LINHAGENS, LOGOS} from './data';
+import {byId, EQUIPES, HORSES, LINHAGENS, PATROCINADORES} from './data';
 
 const chamfer = (c: number) =>
 	`polygon(0 0, calc(100% - ${c}px) 0, 100% ${c}px, 100% 100%, ${c}px 100%, 0 calc(100% - ${c}px))`;
@@ -691,7 +691,7 @@ export const Org: React.FC = () => {
    ========================================================= */
 export const Agradecimento: React.FC = () => {
 	const f = useCurrentFrame();
-	const rows = [LOGOS.slice(0, 3), LOGOS.slice(3, 6), LOGOS.slice(6, 8)];
+	const rows = [PATROCINADORES.slice(0, 2), PATROCINADORES.slice(2)];
 	return (
 		<AbsoluteFill style={{...useExit(s(5.6), 6), alignItems: 'center'}}>
 			<div style={{marginTop: 210, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
@@ -710,24 +710,29 @@ export const Agradecimento: React.FC = () => {
 					</div>
 				</Reveal>
 			</div>
-			<div style={{marginTop: 80}}>
+			<Reveal at={s(1.4)} style={{marginTop: 70}}>
+				<div style={{background: C.orange, padding: '6px 24px'}}>
+					<Label size={30} color={C.ink}>PATROCINADORES</Label>
+				</div>
+			</Reveal>
+			<div style={{marginTop: 50}}>
 				{rows.map((r, ri) => (
-					<div key={ri} style={{display: 'flex', justifyContent: 'center', gap: 40, marginBottom: 36}}>
+					<div key={ri} style={{display: 'flex', justifyContent: 'center', gap: 60, marginBottom: 30}}>
 						{r.map((l, i) => {
-							const k = ri * 3 + i;
-							const p = pop(f, s(1.3) + k * 3, 30, 9, 0.5);
+							const k = ri * 2 + i;
+							const p = pop(f, s(1.55) + k * 6, 30, 9, 0.5);
 							const fl = Math.sin((f + k * 13) / 22) * 8;
 							return (
 								<Img
 									key={l}
 									src={staticFile(`logos/${l}.png`)}
 									style={{
-										width: 270,
-										height: 270,
+										width: 380,
+										height: 380,
 										borderRadius: '50%',
 										objectFit: 'cover',
-										transform: `translateY(${fl}px) scale(${p})`,
-										boxShadow: '0 18px 50px rgba(0,0,0,0.55)',
+										transform: `translateY(${fl}px) scale(${p}) rotate(${(1 - p) * -120}deg)`,
+										boxShadow: `0 0 0 6px rgba(242,106,27,0.9), 0 22px 60px rgba(0,0,0,0.6)`,
 									}}
 								/>
 							);

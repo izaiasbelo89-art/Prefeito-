@@ -39,6 +39,8 @@ export const EQUIPES = [
 	'STUD LA BESTIA', 'AUGUSTO AUTOMÓVEIS', 'ATILA', 'BORÓ',
 ];
 
+export const PATROCINADORES = ['vando_do_frango', 'express_tcm', 'lavizoo'];
+
 export const LOGOS = [
 	'augusto', 'forte_imports', 'stud_tomate', 'imbiratanha', 'linha_cruzada', 'stud_la_bestia', 'aft', 'tv_inacio',
 ];
