@@ -10,7 +10,9 @@ import {Easing, interpolate, spring} from 'remotion';
 export const FPS = 30;
 export const W = 1080;
 export const H = 1920;
-export const s = (sec: number) => Math.round(sec * FPS);
+/** Fator de tempo: narração desacelerada para 87% (tempo 0.87) → linha do tempo 1/0.87 mais longa */
+export const K = 1 / 0.87;
+export const s = (sec: number) => Math.round(sec * FPS * K);
 
 export const C = {
 	ink: '#0E0E0F',
