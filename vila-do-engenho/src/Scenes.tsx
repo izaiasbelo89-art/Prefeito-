@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {C, F, goldText, prog, pop, t, ease, easeIn} from './theme';
+import {C, F, goldText, prog, pop, s, t, ease, easeIn} from './theme';
 import {Flash, LightSweep, Reveal} from './components';
 import mapa from './mapa.json';
 
@@ -378,21 +378,96 @@ const HorseFly: React.FC<{id: string; nome: string; a: number; b: number; dir: 1
 	);
 };
 
+/** Programação oficial do sábado (05/12) */
+const PAREOS: Array<{n: number; hora: string; cat: string; a?: string; b?: string; an?: string; bn?: string}> = [
+	{n: 1, hora: '15:00', cat: 'POTROS INÉDITOS', a: 'coronita', an: 'CORONITA EASY', b: 'americana', bn: 'AMERICANA'},
+	{n: 2, hora: '15:20', cat: 'POTROS INÉDITOS', a: 'faisca', an: 'FAÍSCA FLAY', b: 'duquesa', bn: 'DUQUESA'},
+	{n: 3, hora: '15:40', cat: 'POTROS CORRIDOS', a: 'ruanda', an: 'RUANDA', b: 'radhija', bn: 'RADHIJA TIME'},
+	{n: 4, hora: '16:00', cat: 'POTROS CORRIDOS', a: 'africana', an: 'AFRICANA FOR ME', b: 'imperatriz', bn: 'IMPERATRIZ'},
+	{n: 5, hora: '16:20', cat: 'POTROS CORRIDOS', a: 'cilada', an: 'CILADA', b: 'gata', bn: 'GATA DA HORA'},
+	{n: 6, hora: '16:50', cat: 'DESAFIO DE IRMÃOS', a: 'granada', an: 'GRANADA FOR ME', b: 'speed', bn: 'SPEED FOR ME'},
+	{n: 7, hora: '17:20', cat: 'GRANDE FINAL', an: 'FINAL DOS POTROS INÉDITOS'},
+	{n: 8, hora: '17:50', cat: 'GRANDE FINAL', an: 'FINAL DOS POTROS CORRIDOS'},
+];
+
+const TREE_TOP = 385;
+const ROW = 190;
+const TRUNK_X = 120;
+
+const HorseDot: React.FC<{id: string; d: number}> = ({id, d}) => (
+	<div style={{width: d, height: d, flex: 'none', borderRadius: '50%', overflow: 'hidden', border: `4px solid ${C.gold}`, boxShadow: '0 6px 14px rgba(0,0,0,0.6)'}}>
+		<Img src={staticFile(`horses/${id}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '55% 40%'}} />
+	</div>
+);
+
+const ParoRow: React.FC<{p: (typeof PAREOS)[number]; at: number; y: number}> = ({p, at, y}) => {
+	const f = useCurrentFrame();
+	if (f < at) return null;
+	const node = pop(f, at, 30, 10, 0.5);
+	const branch = prog(f, at + 3, at + 11);
+	const card = pop(f, at + 7, 30, 13, 0.6);
+	const final = !p.a;
+	const nameSt: React.CSSProperties = {fontFamily: F.cond, fontWeight: 800, fontSize: 31, lineHeight: 1, color: C.cream, textShadow: '0 3px 8px rgba(0,0,0,0.8)'};
+	return (
+		<>
+			{/* galho */}
+			<div style={{position: 'absolute', left: TRUNK_X, top: y - 4, width: 150 * branch, height: 8, background: `linear-gradient(90deg, ${C.goldDeep}, ${C.gold2})`, borderRadius: 4, boxShadow: '0 0 12px rgba(255,215,122,0.5)'}} />
+			{/* nó com o horário */}
+			<div style={{position: 'absolute', left: TRUNK_X - 78, top: y - 78, width: 156, height: 156, borderRadius: '50%', background: `radial-gradient(circle at 35% 30%, ${C.gold2}, ${C.gold} 45%, ${C.goldDeep})`, border: `5px solid ${C.wood}`, boxShadow: `0 0 0 4px ${C.gold}, 0 12px 26px rgba(0,0,0,0.6)`, transform: `scale(${node})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+				<div style={{fontFamily: F.cond, fontWeight: 800, fontSize: 22, color: C.wood, letterSpacing: 1}}>{p.n}º PÁREO</div>
+				<div style={{fontFamily: F.cond, fontWeight: 800, fontSize: 50, color: C.ink, lineHeight: 1}}>{p.hora}</div>
+			</div>
+			{/* cartão */}
+			<div
+				style={{
+					position: 'absolute',
+					left: 262,
+					top: y - 80,
+					width: 790,
+					height: 160,
+					transform: `translateX(${(1 - card) * 120}px)`,
+					opacity: Math.min(1, card * 2),
+					background: final ? `linear-gradient(90deg, rgba(169,116,31,0.9), rgba(74,46,25,0.92))` : `linear-gradient(90deg, rgba(74,46,25,0.95), rgba(46,27,15,0.9))`,
+					border: `3px solid ${C.gold}`,
+					borderRadius: 14,
+					boxShadow: '0 14px 30px rgba(0,0,0,0.55)',
+					padding: '10px 18px',
+					boxSizing: 'border-box',
+				}}
+			>
+				<div style={{fontFamily: F.cond, fontWeight: 800, fontSize: 24, letterSpacing: 4, color: final ? C.cream : C.gold2}}>{p.cat}</div>
+				{final ? (
+					<div style={{display: 'flex', alignItems: 'center', gap: 16, marginTop: 14}}>
+						<div style={{fontSize: 62, lineHeight: 1}}>🏆</div>
+						<div style={{...nameSt, fontSize: 44, color: C.white}}>{p.an}</div>
+					</div>
+				) : (
+					<div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 6}}>
+						<div style={{display: 'flex', alignItems: 'center', gap: 12, width: 330}}>
+							<HorseDot id={p.a!} d={96} />
+							<div style={nameSt}>{p.an}</div>
+						</div>
+						<div style={{fontFamily: F.western, fontSize: 40, ...goldText}}>X</div>
+						<div style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 12, width: 330}}>
+							<div style={{...nameSt, textAlign: 'right'}}>{p.bn}</div>
+							<HorseDot id={p.b!} d={96} />
+						</div>
+					</div>
+				)}
+			</div>
+		</>
+	);
+};
+
 export const Animais: React.FC = () => (
 	<Win a={25.25} b={34.7} fin={4}>
 		{(f) => {
-			const start = t(26.9);
-			const end = t(34.6);
-			const step = (end - start) / HORSES.length;
-			const tags: Array<[string, number, number]> = [
-				['POTROS INÉDITOS', 27.97, 28.85],
-				['POTROS CORRIDOS', 28.89, 29.75],
-				['DESAFIOS', 29.8, 31.0],
-				['GRANDES FINAIS', 30.4, 31.05],
-				['OS MELHORES DA REGIÃO', 31.06, 32.85],
-				['FRENTE A FRENTE', 32.87, 34.7],
-			];
-			const numOut = prog(f, t(27.0), t(27.4), easeIn);
+			const numOut = prog(f, t(26.75), t(27.15), easeIn);
+			const treeIn = prog(f, t(26.9), t(27.2));
+			const first = t(27.25);
+			const step = s(0.72);
+			const lastY = TREE_TOP + (PAREOS.length - 1) * ROW;
+			const trunk = prog(f, first - 4, first + step * (PAREOS.length - 1) + 4, (x) => x);
 			return (
 				<AbsoluteFill>
 					{/* 8 páreos */}
@@ -406,20 +481,19 @@ export const Animais: React.FC = () => (
 							<Cond size={60} style={{letterSpacing: 6}}>DE PURA VELOCIDADE!</Cond>
 						</Reveal>
 					</div>
-					{HORSES.map((h, i) => (
-						<HorseFly key={h.id} {...h} a={Math.round(start + i * step - step * 0.5)} b={Math.round(start + (i + 1) * step + step * 0.5)} dir={i % 2 ? -1 : 1} y={i % 2 ? 640 : 560} />
-					))}
-					{tags.map(([txt, a, b]) =>
-						f >= t(a) && f < t(b) ? (
-							<div key={txt} style={{position: 'absolute', top: 300, width: '100%', display: 'flex', justifyContent: 'center'}}>
-								<Ribbon at={t(a)} text={txt} size={66} />
-							</div>
-						) : null,
-					)}
-					<div style={{position: 'absolute', top: 1450, width: '100%', opacity: prog(f, t(33.39), t(33.7))}}>
-						<Western size={92}>NA RAIA DA</Western>
-						<Western size={110}>VILA DO ENGENHO!</Western>
-					</div>
+					{/* árvore da programação */}
+					<AbsoluteFill style={{opacity: treeIn}}>
+						<AbsoluteFill style={{background: 'rgba(18,11,6,0.55)'}} />
+						<div style={{position: 'absolute', top: 120, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6}}>
+							<Western size={78}>PROGRAMAÇÃO</Western>
+							<Cond size={40} color={C.gold2} style={{letterSpacing: 8}}>SÁBADO • 05 DE DEZEMBRO</Cond>
+						</div>
+						{/* tronco */}
+						<div style={{position: 'absolute', left: TRUNK_X - 6, top: TREE_TOP - 70, width: 12, height: (lastY - TREE_TOP + 70) * trunk, background: `linear-gradient(180deg, ${C.gold2}, ${C.goldDeep})`, borderRadius: 6, boxShadow: '0 0 16px rgba(255,215,122,0.5)'}} />
+						{PAREOS.map((p, i) => (
+							<ParoRow key={p.n} p={p} at={first + i * step} y={TREE_TOP + i * ROW} />
+						))}
+					</AbsoluteFill>
 				</AbsoluteFill>
 			);
 		}}
