@@ -749,13 +749,13 @@ export const Mapa: React.FC = () => (
 );
 
 /* ============ 9. Agradecimento + patrocinadores ============ */
-const LOGOS = ['edinho', 'studvn', 'norteacai', 'belladanielly', 'reis', 'ferreira', 'harasbk', 'postoengenho', 'alpha', 'adaf', 'richardson', 'danielmendonca'];
-// posições finais (centro x, centro y, diâmetro): 4 em cima, 1 de cada lado do logo, 3 + 3 embaixo
+const LOGOS = ['edinho', 'studvn', 'norteacai', 'belladanielly', 'reis', 'ferreira', 'harasbk', 'postoengenho', 'alpha', 'adaf', 'richardson', 'danielmendonca', 'badi'];
+// posições finais (centro x, centro y, diâmetro): 4 em cima, 1 de cada lado do logo, 3 + 4 embaixo
 const SLOTS: Array<[number, number, number]> = [
 	[150, 590, 230], [410, 560, 230], [670, 560, 230], [930, 590, 230],
 	[100, 960, 185], [980, 960, 185],
 	[190, 1340, 250], [540, 1370, 250], [890, 1340, 250],
-	[190, 1640, 250], [540, 1670, 250], [890, 1640, 250],
+	[150, 1650, 225], [410, 1675, 225], [670, 1675, 225], [930, 1650, 225],
 ];
 const CENTER: [number, number] = [540, 960];
 
