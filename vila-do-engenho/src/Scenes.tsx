@@ -674,34 +674,61 @@ export const Mapa: React.FC = () => (
 	</Win>
 );
 
-/* ============ 9. Agradecimento ============ */
+/* ============ 9. Agradecimento + patrocinadores ============ */
+const LOGOS = ['edinho', 'studvn', 'norteacai', 'belladanielly', 'reis', 'ferreira', 'harasbk', 'postoengenho', 'alpha', 'adaf', 'richardson', 'danielmendonca'];
+// posições finais (centro x, centro y, diâmetro): 4 em cima, 1 de cada lado do logo, 3 + 3 embaixo
+const SLOTS: Array<[number, number, number]> = [
+	[150, 590, 230], [410, 560, 230], [670, 560, 230], [930, 590, 230],
+	[100, 960, 185], [980, 960, 185],
+	[190, 1340, 250], [540, 1370, 250], [890, 1340, 250],
+	[190, 1640, 250], [540, 1670, 250], [890, 1640, 250],
+];
+const CENTER: [number, number] = [540, 960];
+
 export const Agradecimento: React.FC = () => (
 	<Win a={50.75} b={56.5}>
-		{() => (
-			<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
-				<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, marginTop: -60}}>
-					<Stars at={t(50.9)} size={46} />
-					<Reveal at={t(50.85)} dur={12}>
-						<Cond size={70} color={C.gold2} style={{letterSpacing: 12}}>NOSSO</Cond>
-					</Reveal>
-					<Reveal at={t(51.1)} dur={14}>
-						<Western size={118}>AGRADECIMENTO</Western>
-					</Reveal>
-					<div style={{height: 20}} />
-					<Reveal at={t(52.0)} dur={12}>
-						<Cond size={62}>A TODOS OS AMIGOS</Cond>
-					</Reveal>
-					<Reveal at={t(52.9)} dur={12}>
-						<Cond size={62}>E PATROCINADORES</Cond>
-					</Reveal>
-					<Reveal at={t(54.0)} dur={12}>
-						<Cond size={50} color={C.gold2} style={{letterSpacing: 3, marginTop: 10}}>
-							QUE AJUDARAM A REALIZAR ESSE EVENTO!
-						</Cond>
-					</Reveal>
-				</div>
-			</AbsoluteFill>
-		)}
+		{(f) => {
+			const bp = pop(f, t(50.85), 30, 13, 0.7);
+			const glow = 0.5 + 0.5 * Math.sin(f / 6);
+			return (
+				<AbsoluteFill>
+					<AbsoluteFill style={{background: 'rgba(18,11,6,0.6)'}} />
+					{/* raios de luz saindo do centro */}
+					<AbsoluteFill style={{opacity: 0.35 * bp, background: `repeating-conic-gradient(from ${f * 0.6}deg at 540px 960px, rgba(255,215,122,0.35) 0deg 6deg, transparent 6deg 22deg)`, WebkitMaskImage: 'radial-gradient(circle at 540px 960px, #000 10%, transparent 65%)', maskImage: 'radial-gradient(circle at 540px 960px, #000 10%, transparent 65%)'}} />
+					{/* título */}
+					<div style={{position: 'absolute', top: 150, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
+						<Reveal at={t(50.85)} dur={12}>
+							<Western size={96}>AGRADECIMENTO</Western>
+						</Reveal>
+						<Reveal at={t(51.6)} dur={12}>
+							<Cond size={44} color={C.gold2} style={{letterSpacing: 4}}>A TODOS OS AMIGOS E PATROCINADORES</Cond>
+						</Reveal>
+					</div>
+					{/* logos saindo do logo da Vila do Engenho */}
+					{LOGOS.map((id, i) => {
+						const at0 = t(52.0) + i * 4;
+						const p = pop(f, at0, 30, 12, 0.6);
+						if (f < at0) return null;
+						const [x, y, d] = SLOTS[i];
+						const cx = CENTER[0] + (x - CENTER[0]) * p;
+						const cy = CENTER[1] + (y - CENTER[1]) * p;
+						const sc = 0.2 + 0.8 * Math.min(1, p);
+						return (
+							<div key={id} style={{position: 'absolute', left: cx - d / 2, top: cy - d / 2, width: d, height: d, transform: `scale(${sc}) rotate(${(1 - Math.min(1, p)) * -200}deg)`, opacity: Math.min(1, p * 3)}}>
+								<div style={{width: d, height: d, borderRadius: '50%', border: `5px solid ${C.gold}`, boxShadow: `0 14px 30px rgba(0,0,0,0.65), 0 0 ${14 * glow}px rgba(255,215,122,0.45)`, overflow: 'hidden', background: '#fff'}}>
+									<Img src={staticFile(`logos/${id}.png`)} style={{width: '100%', height: '100%', display: 'block'}} />
+								</div>
+							</div>
+						);
+					})}
+					{/* logo da Vila do Engenho no meio (por cima) */}
+					<div style={{position: 'absolute', left: CENTER[0] - 290, top: CENTER[1] - 198, width: 580, transform: `scale(${(0.3 + 0.7 * bp) * (1 + 0.03 * Math.sin(f / 8))})`, opacity: Math.min(1, bp * 2)}}>
+						<Badge w={580} />
+					</div>
+					<Flash at={t(52.0)} dur={8} color={C.gold2} max={0.35} />
+				</AbsoluteFill>
+			);
+		}}
 	</Win>
 );
 
