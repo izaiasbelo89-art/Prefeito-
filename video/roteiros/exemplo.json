@@ -1,0 +1,59 @@
+{
+  "marca": "Câmara Municipal de Cantá",
+  "cores": {
+    "principal": "#0B3D91",
+    "destaque": "#F2B705",
+    "apoio": "#1E9E5A",
+    "fundo": "#06142E"
+  },
+  "musica": null,
+  "cenas": [
+    {
+      "tipo": "titulo",
+      "duracao": 4.5,
+      "foto": null,
+      "chamada": "Prestação de contas",
+      "titulo": "Trabalho que\n*chega* a\ntoda Cantá",
+      "texto": "Um resumo do que a Câmara fez pela cidade este ano."
+    },
+    {
+      "tipo": "numero",
+      "duracao": 4,
+      "numero": 120,
+      "prefixo": "+",
+      "sufixo": "",
+      "legenda": "projetos analisados\nem plenário",
+      "texto": "Número de exemplo: troque pelo dado real"
+    },
+    {
+      "tipo": "titulo",
+      "duracao": 4.5,
+      "foto": null,
+      "chamada": "Zona rural",
+      "titulo": "Estradas\nvicinais em\n*foco*",
+      "texto": "Pedidos de recuperação levados ao Executivo para atender as vicinais do município."
+    },
+    {
+      "tipo": "lista",
+      "duracao": 5.5,
+      "foto": null,
+      "chamada": "Transparência",
+      "titulo": "Câmara mais\n*aberta*",
+      "itens": [
+        "Sessões transmitidas ao vivo",
+        "Audiências públicas",
+        "Portal da transparência"
+      ]
+    },
+    {
+      "tipo": "encerramento",
+      "duracao": 4.5,
+      "foto": null,
+      "nome": "Nome da\nVereadora",
+      "cargo": "Presidente da Câmara\nMunicipal de Cantá",
+      "mensagem": null,
+      "instagram": "@seuperfil",
+      "logo": null
+    }
+  ]
+}

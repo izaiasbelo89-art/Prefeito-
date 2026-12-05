@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;font-weight:500;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Mont;font-weight:700;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+:root{--c1:#0B3D91;--c2:#F2B705;--c3:#1E9E5A;--bg:#06142E;--fg:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Mont,sans-serif;color:var(--fg)}
+em{font-style:normal;color:var(--c2)}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.photo{position:absolute;inset:-4%;background-size:cover;background-position:center;will-change:transform}
+.photo.ph{background:
+  repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 38px),
+  radial-gradient(circle at 25% 22%,color-mix(in srgb,var(--c1) 80%,#fff) 0,transparent 55%),
+  radial-gradient(circle at 85% 70%,color-mix(in srgb,var(--c3) 70%,transparent) 0,transparent 50%),
+  linear-gradient(160deg,var(--c1),var(--bg))}
+.photo.ph::after{content:"FOTO";position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-weight:900;font-size:220px;letter-spacing:20px;color:rgba(255,255,255,.06)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,46,.35) 0,rgba(6,20,46,0) 22%,rgba(6,20,46,0) 38%,rgba(6,20,46,.94) 74%,var(--bg) 100%)}
+.box{position:absolute;left:90px;right:90px}
+.kicker{display:inline-block;background:var(--c2);color:var(--bg);font-weight:800;font-size:36px;padding:14px 26px;letter-spacing:3px;text-transform:uppercase}
+.headline{font-weight:900;font-size:104px;line-height:1.04;margin-top:34px;letter-spacing:-1px}
+.line{display:block;overflow:hidden;padding-bottom:6px}
+.line>span{display:inline-block;will-change:transform}
+.bar{height:10px;width:180px;background:var(--c2);margin:40px 0 34px;transform-origin:left}
+.body{font-size:46px;line-height:1.4;font-weight:500;color:rgba(255,255,255,.9)}
+/* número */
+.solid{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c1) 85%,#fff) 0,var(--c1) 45%,var(--bg) 100%)}
+.rings{position:absolute;left:50%;top:41%;width:1000px;height:1000px;margin:-500px 0 0 -500px}
+.big{font-weight:900;font-size:300px;line-height:1;color:var(--c2);text-align:center;letter-spacing:-6px;white-space:nowrap}
+.big small{font-size:150px;letter-spacing:0}
+.label{font-weight:700;font-size:58px;line-height:1.25;text-align:center;margin-top:30px}
+/* lista */
+.item{display:flex;align-items:center;gap:36px;margin:0 0 46px;font-size:54px;font-weight:700;line-height:1.2}
+.check{flex:none;width:96px;height:96px;border-radius:50%;background:var(--c2);display:grid;place-items:center}
+.check svg{width:52px;height:52px}
+/* encerramento */
+.stripes{position:absolute;inset:-30%;background:repeating-linear-gradient(120deg,rgba(255,255,255,.05) 0 60px,transparent 60px 140px)}
+.name{font-weight:900;font-size:120px;line-height:1.02;letter-spacing:-2px}
+.role{font-weight:700;font-size:44px;color:var(--c2);text-transform:uppercase;letter-spacing:3px;margin-top:30px;line-height:1.3}
+.handle{display:inline-flex;align-items:center;gap:20px;font-weight:700;font-size:46px;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.25);border-radius:80px;padding:20px 40px;margin-top:60px}
+.logo{max-width:420px;max-height:260px}
+/* fixos */
+#wm{position:absolute;left:90px;top:110px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:28px;letter-spacing:4px;text-transform:uppercase;z-index:5}
+#wm i{width:44px;height:8px;background:var(--c2);display:block}
+#prog{position:absolute;left:0;bottom:0;height:12px;background:var(--c2);z-index:5;transform-origin:left;width:100%}
+.wp{position:absolute;top:-10%;height:120%;width:2600px;transform-origin:center;z-index:10;will-change:transform}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="wm"><i></i><span></span></div>
+<div id="prog"></div>
+<div class="wp" style="background:var(--c2)"></div>
+<div class="wp" style="background:var(--c3)"></div>
+<div class="wp" style="background:var(--c1)"></div>
+<script>
+const W = 1080, H = 1920, TR = 0.9; // duração da transição (s)
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const E = {
+  out: p => 1 - Math.pow(1 - p, 3),
+  expo: p => p === 1 ? 1 : 1 - Math.pow(2, -10 * p),
+  inOut: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  back: p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich = s => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
+const lines = (txt, t0, step = .12) => String(txt).split('\n')
+  .map((l, i) => `<span class="line"><span data-a="mask" data-in="${t0 + i * step}">${rich(l)}</span></span>`).join('');
+const photo = src => src
+  ? `<div class="photo" style="background-image:url('${src}')"></div>`
+  : `<div class="photo ph"></div>`;
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#06142E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+
+const T = {
+  titulo: s => `${photo(s.foto)}<div class="shade"></div>
+    <div class="box" style="bottom:330px">
+      ${s.chamada ? `<div class="kicker" data-a="wipe" data-in=".25">${rich(s.chamada)}</div>` : ''}
+      <div class="headline">${lines(s.titulo, .45)}</div>
+      <div class="bar" data-a="barx" data-in=".9"></div>
+      ${s.texto ? `<div class="body" data-a="up" data-in="1.05">${rich(s.texto)}</div>` : ''}
+    </div>`,
+  numero: s => `<div class="solid"></div>
+    <svg class="rings" viewBox="0 0 1000 1000">
+      <circle cx="500" cy="500" r="470" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4" stroke-dasharray="6 18"/>
+      <circle class="spin" cx="500" cy="500" r="420" fill="none" stroke="var(--c2)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" data-a="draw" data-in=".2" data-dur="1.8"/>
+      <circle cx="500" cy="500" r="360" fill="rgba(255,255,255,.04)"/>
+    </svg>
+    <div class="box" style="top:${H * .41 - 190}px">
+      <div class="big" data-a="pop" data-in=".3">${esc(s.prefixo || '')}<span data-a="count" data-in=".3" data-dur="1.6" data-to="${Number(s.numero) || 0}">0</span><small>${esc(s.sufixo || '')}</small></div>
+    </div>
+    <div class="box" style="top:${H * .41 + 420}px">
+      <div class="label">${lines(s.legenda || '', .9)}</div>
+      ${s.texto ? `<div class="body" style="text-align:center;margin-top:30px" data-a="up" data-in="1.3">${rich(s.texto)}</div>` : ''}
+    </div>`,
+  lista: s => `${photo(s.foto)}<div class="shade" style="background:rgba(6,20,46,.86)"></div>
+    <div class="box" style="top:380px">
+      ${s.chamada ? `<div class="kicker" data-a="wipe" data-in=".2">${rich(s.chamada)}</div>` : ''}
+      <div class="headline" style="font-size:88px">${lines(s.titulo || '', .35)}</div>
+      <div class="bar" data-a="barx" data-in=".7"></div>
+      ${(s.itens || []).map((it, i) => `<div class="item" data-a="left" data-in="${1 + i * .35}">
+         <div class="check" data-a="pop" data-in="${1.05 + i * .35}">${CHECK}</div><div>${rich(it)}</div></div>`).join('')}
+    </div>`,
+  encerramento: s => `<div class="solid" style="background:linear-gradient(160deg,var(--c1),var(--bg))"></div><div class="stripes"></div>
+    <div class="box" style="top:${s.foto ? 260 : 560}px">
+      ${s.foto ? `<div data-a="pop" data-in=".1" style="width:440px;height:440px;border-radius:50%;border:12px solid var(--c2);background:url('${s.foto}') center/cover;margin-bottom:70px"></div>` : ''}
+      <div class="name">${lines(s.nome || '', .3)}</div>
+      <div class="role" data-a="wipe" data-in=".8">${rich(s.cargo || '').replace(/\n/g, '<br>')}</div>
+      <div class="bar" data-a="barx" data-in="1"></div>
+      ${s.mensagem ? `<div class="body" data-a="up" data-in="1.2">${rich(s.mensagem)}</div>` : ''}
+      ${s.instagram ? `<div class="handle" data-a="up" data-in="1.5"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>${esc(s.instagram)}</div>` : ''}
+      ${s.logo ? `<div style="margin-top:70px" data-a="up" data-in="1.7"><img class="logo" src="${s.logo}"></div>` : ''}
+    </div>`,
+};
+
+let scenes = [], total = 0, wipes = [];
+window.init = cfg => {
+  const c = cfg.cores || {};
+  for (const [k, v] of Object.entries({c1: c.principal, c2: c.destaque, c3: c.apoio, bg: c.fundo})) if (v) document.documentElement.style.setProperty('--' + k, v);
+  document.querySelector('#wm span').textContent = cfg.marca || '';
+  document.getElementById('wm').style.display = cfg.marca ? '' : 'none';
+  const stage = document.getElementById('stage');
+  wipes = [...document.querySelectorAll('.wp')];
+  let t = 0;
+  scenes = cfg.cenas.map((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'scene';
+    el.innerHTML = (T[s.tipo] || T.titulo)(s);
+    stage.appendChild(el);
+    const anims = [...el.querySelectorAll('[data-a]')].map(n => ({
+      n, a: n.dataset.a, t0: +n.dataset.in || 0, d: +n.dataset.dur || .8, to: +n.dataset.to || 0,
+    }));
+    const sc = {el, anims, start: t, dur: s.duracao || 4, ph: el.querySelector('.photo'), spin: el.querySelector('.rings'), str: el.querySelector('.stripes'), dir: i % 2 ? -1 : 1};
+    t += sc.dur;
+    return sc;
+  });
+  total = t;
+  return total;
+};
+
+function apply(x, lt) {
+  const p = clamp((lt - x.t0) / x.d), n = x.n, s = n.style;
+  switch (x.a) {
+    case 'mask': s.transform = `translateY(${(1 - E.expo(p)) * 115}%)`; break;
+    case 'up': s.opacity = E.out(p); s.transform = `translateY(${(1 - E.out(p)) * 70}px)`; break;
+    case 'left': s.opacity = E.out(p); s.transform = `translateX(${-(1 - E.out(p)) * 140}px)`; break;
+    case 'barx': s.transform = `scaleX(${E.expo(p)})`; break;
+    case 'wipe': s.clipPath = `inset(0 ${(1 - E.inOut(p)) * 100}% 0 0)`; break;
+    case 'pop': s.opacity = clamp(p * 4); s.transform = `scale(${p === 0 ? 0 : E.back(p)})`; break;
+    case 'draw': n.setAttribute('stroke-dashoffset', 100 - 100 * E.inOut(p)); break;
+    case 'count': n.textContent = Math.round(x.to * E.expo(p)).toLocaleString('pt-BR'); break;
+  }
+}
+
+window.renderFrame = t => {
+  let cur = scenes.findIndex(s => t >= s.start && t < s.start + s.dur);
+  if (cur < 0) cur = scenes.length - 1;
+  scenes.forEach((s, i) => {
+    s.el.style.visibility = i === cur ? 'visible' : 'hidden';
+    if (i !== cur) return;
+    const lt = t - s.start, k = lt / s.dur;
+    if (s.ph) s.ph.style.transform = `scale(${1.14 - .1 * k}) translateX(${s.dir * (k - .5) * 40}px)`;
+    if (s.spin) s.spin.style.transform = `rotate(${-90 + lt * 12}deg)`;
+    if (s.str) s.str.style.transform = `translateX(${lt * 30}px)`;
+    s.anims.forEach(x => apply(x, lt));
+  });
+  // transição: três painéis diagonais varrendo a tela, cobrindo-a por completo no corte
+  const cut = scenes.slice(1).map(s => s.start).find(c => Math.abs(t - c) < TR) ;
+  wipes.forEach((w, i) => {
+    if (cut === undefined) { w.style.transform = 'translateX(-4000px)'; return; }
+    const q = clamp((t - (cut - TR / 2) + (2 - i) * .07) / TR);
+    const x = -2900 + E.inOut(q) * (W + 3200); // centralizado (-760) no meio da transição
+    w.style.transform = `translateX(${x}px) skewX(-12deg)`;
+  });
+  document.getElementById('prog').style.transform = `scaleX(${clamp(t / total)})`;
+};
+</script>
+</body>
+</html>

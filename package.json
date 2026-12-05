@@ -1,0 +1,22 @@
+{
+  "name": "videos-camara-canta",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "video": "node video/render.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/izaiasbelo89-art/Prefeito-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/izaiasbelo89-art/Prefeito-/issues"
+  },
+  "homepage": "https://github.com/izaiasbelo89-art/Prefeito-#readme",
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.0"
+  }
+}
