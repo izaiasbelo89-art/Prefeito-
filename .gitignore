@@ -1,1 +1,4 @@
 node_modules/
+apresentacao/midia/
+*.wav
+apresentacao/*.mp4

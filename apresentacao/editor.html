@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;font-weight:500;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Mont;font-weight:700;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+:root{--pink:#E0197D;--pink2:#FF5FA8;--rose:#F9C8DF;--plum:#2A0A22;--plum2:#4A0F3B;--blue:#0B3D91;--blue2:#06142E;--green:#1E9E5A;--yellow:#F2B705}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--plum);font-family:Mont,sans-serif;color:#fff}
+.L{position:absolute;opacity:0}
+em{font-style:normal;color:var(--pink2)}
+#bg{inset:0;opacity:1;background:
+  radial-gradient(circle at 20% 15%,rgba(224,25,125,.45),transparent 45%),
+  radial-gradient(circle at 85% 80%,rgba(224,25,125,.30),transparent 45%),
+  linear-gradient(160deg,var(--plum2),var(--plum) 60%,#14040F)}
+#bgBlue{inset:0;background:radial-gradient(circle at 50% 30%,#1650B8,var(--blue) 40%,var(--blue2) 100%)}
+.wrap{left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px;border-radius:0;overflow:hidden;will-change:transform}
+.wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame{position:absolute;inset:0;border:26px solid #0d0209;border-radius:110px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.18)}
+.notch{position:absolute;left:50%;top:44px;width:260px;height:56px;margin-left:-130px;background:#0d0209;border-radius:40px}
+#sketch{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 8px rgba(255,95,168,.9))}
+/* legendas dinâmicas (dentro do vídeo) */
+.kcap{position:absolute;left:40px;right:40px;top:1345px;text-align:center}
+.kcap .pill{display:inline-block;background:rgba(42,10,34,.94);padding:30px 40px;min-width:640px;border-radius:28px;font-weight:900;font-size:72px;line-height:1.12;letter-spacing:-1px;text-transform:uppercase}
+.kcap span{display:inline-block;margin:0 10px;transform-origin:50% 80%}
+/* legenda da narração */
+#sub{left:60px;right:60px;top:1615px;text-align:center}
+#sub .pill{display:inline-block;background:rgba(20,4,15,.72);padding:16px 30px;border-radius:22px;font-weight:800;font-size:50px;line-height:1.2}
+#sub span{display:inline-block;margin:0 7px}
+/* selos */
+.chip{left:50%;top:200px;transform:translateX(-50%);padding:16px 40px;border-radius:60px;font-weight:900;font-size:44px;letter-spacing:6px}
+#tech{left:60px;top:110px;display:flex;align-items:center;gap:20px;background:rgba(20,4,15,.78);border:3px solid var(--pink);padding:12px 34px 12px 12px;border-radius:80px;font-weight:800;font-size:40px}
+#tech b{width:74px;height:74px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-size:42px;font-weight:900}
+#tech small{display:block;font-size:22px;letter-spacing:4px;color:var(--rose);font-weight:700}
+/* gancho */
+#hook{left:80px;right:80px;top:640px;text-align:center}
+#hook .who{font-size:64px;font-weight:700;color:var(--rose);margin-bottom:30px}
+#hook .q{font-size:110px;font-weight:900;line-height:1.08;letter-spacing:-2px}
+#hook .q span{display:inline-block;margin:0 12px}
+/* legenda do post */
+#post{left:560px;top:420px;width:470px;height:1000px;background:#1b1d21;border-radius:36px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#post .hd{display:flex;align-items:center;gap:16px;padding:28px 28px 18px;font-weight:800;font-size:26px}
+#post .av{width:56px;height:56px;border-radius:50%;background:var(--pink)}
+#post .tx{padding:0 28px;font-weight:500;font-size:29px;line-height:1.45;color:#e8e8e8}
+#post .tx p{margin-bottom:26px}
+#stamp{left:520px;top:780px;width:560px;transform-origin:center;text-align:center}
+#stamp div{display:inline-block;background:var(--pink);color:#fff;font-weight:900;font-size:56px;line-height:1.1;padding:26px 36px;border-radius:18px;transform:rotate(-6deg);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+/* ícones */
+svg.ic{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row{left:0;right:0;display:flex;justify-content:space-evenly}
+.it{text-align:center;width:300px}
+.it .c{width:190px;height:190px;border-radius:50%;background:var(--pink);display:grid;place-items:center;margin:0 auto 22px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.it .c svg{width:110px;height:110px}
+.it p{font-weight:800;font-size:42px;line-height:1.15;text-shadow:0 4px 18px #000,0 0 8px #000}
+/* identificação */
+#lower{left:60px;top:1300px}
+#lower .n{background:var(--pink);font-weight:900;font-size:76px;padding:14px 36px;display:inline-block;letter-spacing:-1px}
+#lower .r{background:#fff;color:var(--plum);font-weight:800;font-size:38px;padding:14px 36px;display:inline-block;margin-top:0}
+/* adesivos */
+.stk{background:#fff;color:var(--plum);border:6px solid var(--pink);font-weight:900;font-size:52px;line-height:1.12;padding:26px 36px;border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.45);text-align:center}
+#ring{width:470px;height:470px;margin:-235px 0 0 -235px;border-radius:50%;border:12px solid var(--pink2);box-shadow:0 0 40px var(--pink2),inset 0 0 40px rgba(255,95,168,.6)}
+#bubble{left:70px;right:70px;top:1220px;text-align:center}
+#bubble div{display:inline-block;background:var(--pink);font-weight:900;font-size:68px;line-height:1.1;padding:26px 40px;border-radius:30px}
+/* onda */
+#wave{left:90px;right:90px;top:1180px;height:260px;display:flex;align-items:center;justify-content:space-between}
+#wave i{display:block;width:16px;border-radius:10px;background:linear-gradient(var(--pink2),#fff)}
+#mic{left:465px;top:980px;width:150px;height:150px;border-radius:50%;background:var(--pink);display:grid;place-items:center;box-shadow:0 0 0 18px rgba(224,25,125,.25)}
+#mic svg{width:84px;height:84px}
+/* CTA */
+#cta{left:90px;right:90px;top:600px;background:#fff;color:var(--plum);border-radius:48px;padding:70px 60px 60px;text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+#cta .h{width:150px;height:150px;margin:0 auto 30px}
+#cta .h svg{width:100%;height:100%;stroke:var(--pink);fill:none}
+#cta .t{font-weight:900;font-size:76px;line-height:1.08;letter-spacing:-1px}
+#cta .btn{margin:50px auto 0;display:inline-flex;align-items:center;gap:22px;background:var(--pink);color:#fff;font-weight:900;font-size:48px;padding:28px 56px;border-radius:80px}
+#cta .btn svg{width:56px;height:56px}
+#finger{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.55);border:5px solid #fff}
+.heart{width:90px;height:90px}
+.heart svg{width:100%;height:100%;fill:var(--pink2);stroke:none}
+/* Câmara */
+#camChip{background:var(--blue);border:4px solid var(--yellow);font-size:30px;white-space:nowrap;letter-spacing:4px;top:110px}
+#exTitle{left:70px;right:70px;top:300px;text-align:center;font-weight:900;font-size:92px;line-height:1.05;letter-spacing:-2px}
+#exTitle em{color:var(--yellow)}
+.dev{width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08);border:6px solid rgba(255,255,255,.25);display:grid;place-items:center}
+.dev svg{width:170px;height:170px}
+.card{left:110px;right:110px;height:140px;background:#fff;color:var(--blue2);border-radius:28px;display:flex;align-items:center;gap:30px;padding:0 34px;font-weight:900;font-size:54px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card .b{width:96px;height:96px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+.card .b svg{width:58px;height:58px}
+/* trio */
+.big3{left:0;right:0;text-align:center}
+.big3 .c{width:210px;height:210px;border-radius:50%;background:var(--pink);display:grid;place-items:center;margin:0 auto 24px}
+.big3 .c svg{width:120px;height:120px}
+.big3 h2{font-weight:900;font-size:96px;letter-spacing:-2px;line-height:1}
+.big3 p{font-weight:700;font-size:40px;color:var(--rose);margin-top:10px}
+/* final */
+#fin{left:70px;right:70px;top:640px;text-align:center}
+#fin .t{font-weight:900;font-size:112px;line-height:1.04;letter-spacing:-2px}
+#fin .t span{display:inline-block;margin:0 12px}
+#fin .bar{width:200px;height:14px;background:var(--pink);margin:60px auto 40px;border-radius:10px}
+#fin .s{font-weight:700;font-size:40px;color:var(--rose);letter-spacing:2px}
+</style>
+</head>
+<body>
+<div id="bg" class="L"></div>
+<div id="bgBlue" class="L"></div>
+
+<div id="wB" class="L wrap"><video id="vB" src="midia/camara-rede-legislativa.mp4" muted preload="auto"></video></div>
+<div id="wA2" class="L wrap"><video id="vA2" src="midia/outubro-rosa.mp4" muted preload="auto"></video><div class="frame"></div><div class="notch"></div></div>
+<div id="wA" class="L wrap">
+  <video id="vA" src="midia/outubro-rosa.mp4" muted preload="auto"></video>
+  <canvas id="sketch" width="1080" height="1920"></canvas>
+  <div id="kcap" class="kcap"><div class="pill"></div></div>
+  <div class="frame" id="frA"></div><div class="notch" id="notchA"></div>
+</div>
+
+<div id="hook" class="L"><div class="who">Wanessa,</div><div class="q"></div></div>
+<div id="post" class="L"><div class="hd"><div class="av"></div>wanessaamatos</div><div class="tx">
+  <p>Prevenção é um gesto de amor!</p>
+  <p>Foi muito especial vivenciar esse momento de cuidado e acolhimento na Câmara Municipal de Cantá. Preparamos uma roda de conversa e um chá da tarde para falar sobre prevenção, saúde e a importância de estarmos atentas aos cuidados com nós mesmas.</p>
+  <p>Mais do que uma ação do Outubro Rosa, foi uma oportunidade de conversar, compartilhar informações e fortalecer essa rede de cuidado entre mulheres.</p>
+  <p>Que a prevenção esteja presente não só em outubro, mas durante todo o ano.</p>
+  <p>#WanessaMatos #Vereadora #CantáRR</p></div></div>
+<div id="stamp" class="L"><div>Quase ninguém<br>lê a legenda</div></div>
+
+<div id="chipHoje" class="L chip" style="background:#55485a;color:#ddd">HOJE</div>
+<div id="chipAgora" class="L chip" style="background:var(--pink)">AGORA</div>
+<div id="chipAntes" class="L chip" style="background:#55485a;color:#ddd;left:285px;top:330px">ANTES</div>
+<div id="chipDepois" class="L chip" style="background:var(--pink);left:795px;top:330px">DEPOIS</div>
+<div id="tech" class="L"><b>1</b><div><small>TÉCNICA</small><span>Legenda dinâmica</span></div></div>
+
+<div id="icons5" class="L row" style="top:1100px"></div>
+<div id="lower" class="L"><div class="n">Dra. Liana</div><br><div class="r">Médica convidada · Outubro Rosa</div></div>
+<div id="stk1" class="L stk" style="left:80px;top:470px">Se conheça.<br>Se ame. Se cuide.</div>
+<div id="stk2" class="L stk" style="right:80px;top:800px">Juntas somos<br>mais fortes</div>
+<div id="stk3" class="L stk" style="left:110px;top:1120px">Cuide-se · Previna-se<br>· Ame-se</div>
+<div id="ring" class="L"></div>
+<div id="bubble" class="L"><div>Eu fiz minha mamografia.<br>E você?</div></div>
+<div id="mic" class="L"></div>
+<div id="wave" class="L"></div>
+<div id="cta" class="L"><div class="h"></div><div class="t">Envie para uma mulher que você <span style="color:var(--pink)">ama</span></div><div class="btn"><span class="si"></span><span class="bt">Compartilhar</span></div></div>
+<div id="finger" class="L"></div>
+<div id="hearts"></div>
+
+<div id="camChip" class="L chip">CÂMARA MUNICIPAL DE CANTÁ</div>
+<div id="exTitle" class="L">O que muda para o <em>morador?</em></div>
+<div id="devTV" class="L dev" style="left:200px;top:560px"></div>
+<div id="devRadio" class="L dev" style="left:580px;top:560px"></div>
+<div id="card1" class="L card" style="top:960px"></div>
+<div id="card2" class="L card" style="top:1130px"></div>
+<div id="card3" class="L card" style="top:1300px"></div>
+
+<div id="b1" class="L big3" style="top:250px"></div>
+<div id="b2" class="L big3" style="top:700px"></div>
+<div id="b3" class="L big3" style="top:1150px"></div>
+
+<div id="fin" class="L"><div class="t"></div><div class="bar"></div><div class="s">VÍDEOS EXPLICATIVOS COM MOTION DESIGN</div></div>
+<div id="sub" class="L"><div class="pill"></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const E = {
+  out: p => 1 - Math.pow(1 - p, 3),
+  expo: p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p),
+  io: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  back: p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+};
+const seg = (t, a, d = .6) => clamp((t - a) / d);
+const lerp = (a, b, p) => a + (b - a) * p;
+
+// ---------- ícones ----------
+const P = {
+  cup: '<path d="M4 9h12v4a6 6 0 0 1-12 0z"/><path d="M16 10h1.5a2.8 2.8 0 0 1 0 5.6H15"/><path d="M7.5 2.5c0 1.5 1.2 1.5 1.2 3.2M11.5 2.5c0 1.5 1.2 1.5 1.2 3.2"/><path d="M3 21.5h14"/>',
+  group: '<circle cx="12" cy="7" r="3"/><circle cx="4.8" cy="9.5" r="2.2"/><circle cx="19.2" cy="9.5" r="2.2"/><path d="M6.5 20a5.5 5.5 0 0 1 11 0"/><path d="M1.2 18.5a3.8 3.8 0 0 1 5-3.4M22.8 18.5a3.8 3.8 0 0 0-5-3.4"/>',
+  ribbon: '<path d="M12 2.5c-2.4 0-3.8 1.9-3.8 3.9 0 2.4 1.9 4.9 3.8 7.4 1.9-2.5 3.8-5 3.8-7.4 0-2-1.4-3.9-3.8-3.9z"/><path d="M10.2 11.8 6.5 20l3-1 1.6 2.6 2.9-6.4M13.8 11.8 17.5 20l-3-1-1.6 2.6"/>',
+  tv: '<rect x="2" y="6.5" width="20" height="13" rx="2.5"/><path d="M8 2.5l4 4 4-4"/><path d="M7 22h10"/>',
+  radio: '<rect x="2" y="8" width="20" height="13" rx="2.5"/><circle cx="8" cy="14.5" r="3.2"/><path d="M14 12h5M14 15h5M14 18h5M5 8l13-5.5"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><path d="M12 7.2v.6"/>',
+  signal: '<circle cx="12" cy="12" r="2"/><path d="M8 8a5.7 5.7 0 0 0 0 8M16 8a5.7 5.7 0 0 1 0 8M4.8 4.8a10 10 0 0 0 0 14.4M19.2 4.8a10 10 0 0 1 0 14.4"/>',
+  eye: '<path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/>',
+  chat: '<path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 10h8M8 13.5h5"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>',
+  send: '<path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
+  heart: '<path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8.5 3.2C20.5 15.8 12 21 12 21z"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
+};
+const svg = (k, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24">${P[k].replace(/<(path|circle|rect)/g, '<$1 pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"')}</svg>`;
+const draw = (root, p) => root.querySelectorAll('[pathLength]').forEach(n => n.setAttribute('stroke-dashoffset', 1 - E.io(clamp(p))));
+
+// ---------- montagem do DOM ----------
+$('icons5').innerHTML = [['cup', 'Chá da<br>tarde'], ['group', 'Roda de<br>conversa'], ['ribbon', 'Prevenção']]
+  .map(([k, t]) => `<div class="it"><div class="c">${svg(k)}</div><p>${t}</p></div>`).join('');
+$('mic').innerHTML = svg('mic');
+$('wave').innerHTML = '<i></i>'.repeat(36);
+$('cta').querySelector('.h').innerHTML = svg('heart', '');
+$('cta').querySelector('.si').innerHTML = svg('send');
+$('devTV').innerHTML = svg('tv');
+$('devRadio').innerHTML = svg('radio');
+[['card1', 'info', 'O que é'], ['card2', 'signal', 'Como acompanhar'], ['card3', 'eye', 'Mais transparência']]
+  .forEach(([id, k, t]) => $(id).innerHTML = `<div class="b">${svg(k)}</div>${t}`);
+[['b1', 'eye', 'Atenção', 'nos primeiros segundos'], ['b2', 'chat', 'Clareza', 'informação simples'], ['b3', 'share', 'Alcance', 'mais pessoas alcançadas']]
+  .forEach(([id, k, h, p]) => $(id).innerHTML = `<div class="c">${svg(k)}</div><h2>${h}</h2><p>${p}</p>`);
+for (let i = 0; i < 7; i++) { const h = document.createElement('div'); h.className = 'L heart'; h.innerHTML = `<svg viewBox="0 0 24 24">${P.heart}</svg>`; $('hearts').appendChild(h); }
+
+const words = (el, txt) => { el.innerHTML = txt.split(' ').map(w => `<span>${w.replace(/\*(.+?)\*/g, '<em>$1</em>')}</span>`).join(' '); return [...el.querySelectorAll('span')]; };
+const hookW = words($('hook').querySelector('.q'), 'e se cada vídeo seu contasse uma *história* do começo ao fim?');
+const finW = words($('fin').querySelector('.t'), 'Vamos transformar os seus *próximos* *vídeos?*');
+
+// ---------- linhas da narração ----------
+const LINES = [0, 4.676, 10.475, 15.882, 19.2, 28.604, 36.571, 44.617, 53.133, 59.246, 65.776, 73.979, 81.607, 86.936];
+const LDUR = [4.676, 5.799, 5.407, 3.318, 9.404, 7.967, 8.046, 8.516, 6.113, 6.531, 8.202, 7.628, 5.329, 5.407];
+const END = 94.6;
+const SUBS = {
+  1: 'Este é o seu vídeo do *Outubro* *Rosa.* Um momento bonito, com uma mensagem *importante.*',
+  2: 'Mas a maior parte da história ficou na *legenda.* E quase ninguém para pra *ler* a legenda.',
+  3: 'Agora, olha o que dá pra fazer com as *mesmas* *imagens.*',
+  5: 'Depois, a imagem *congela…* e vira *animação.* Contornos, ícones e números ajudam a explicar o que aconteceu.',
+  6: 'Quem participa ganha *destaque.* Como a doutora Liana, apresentada com nome e especialidade, dando mais *credibilidade* à mensagem.',
+  7: 'Os detalhes do evento *saltam* *da* *tela,* como os cartazes e a pergunta que todo mundo precisa ouvir: eu fiz minha *mamografia.* E você?',
+  8: 'E uma *narração* conduz a história, do primeiro ao último segundo, pra ninguém sair do vídeo no meio.',
+  9: 'No final, um convite: *compartilhe* com uma mulher que você ama. É isso que faz o vídeo chegar *mais* *longe.*',
+  10: 'E funciona também para a *Câmara.* Cantá recebeu a *Rede* *Legislativa* de TV e Rádio. Mas o que isso muda na vida do morador?',
+  11: 'Com animação, a gente explica de um jeito *simples:* o que é, como acompanhar e por que isso significa mais *transparência.*',
+  13: '*Mesmas* *imagens.* Outra forma de contar.',
+};
+// divide cada linha em blocos de até 4 palavras, com tempo proporcional ao tamanho das palavras
+const chunks = [];
+for (const [k, txt] of Object.entries(SUBS)) {
+  const ws = txt.split(' ').map(w => ({hl: /^\*.*\*$/.test(w), w: w.replace(/\*/g, '')}));
+  const tot = ws.reduce((s, w) => s + w.w.length + 2, 0);
+  const t0 = LINES[k] + .08, span = LDUR[k] * .94;
+  let acc = 0, cur = null;
+  ws.forEach((w, i) => {
+    w.t = t0 + span * acc / tot; acc += w.w.length + 2;
+    if (!cur) { cur = {t: w.t, ws: []}; chunks.push(cur); }
+    cur.ws.push(w);
+    if (cur.ws.length >= 4 || /[.,:?!…]$/.test(w.w)) { cur.end = t0 + span * acc / tot; cur = null; }
+  });
+  if (cur) cur.end = t0 + span;
+}
+// fala da Wanessa no vídeo original (tempo do vídeo, em segundos)
+const KCAP = [[0.8,'A'],[1.0,'Câmara'],[1.5,'Municipal'],[2.0,'realiza'],[2.3,'uma'],[2.6,'programação'],[3.3,'alusiva'],[3.7,'ao'],[3.9,'*Outubro'],[4.3,'Rosa*'],[5.0,'com'],[5.2,'a'],[5.5,'*doutora'],[5.9,'Liana*'],[6.6,'trazendo'],[7.3,'informações'],[7.9,'de'],[8.3,'*autocuidado*'],[8.9,'para'],[9.2,'as'],[9.5,'mulheres']]
+  .map(([t, w]) => ({t, hl: w.includes('*'), w: w.replace(/\*/g, '')}));
+const KGROUPS = [];
+[3, 3, 4, 4, 3, 4].reduce((i, n) => (KGROUPS.push(KCAP.slice(i, i + n)), i + n), 0);
+
+function renderKcap(vt) {
+  const g = [...KGROUPS].reverse().find(g => vt >= g[0].t - .05);
+  const pill = $('kcap').querySelector('.pill');
+  if (!g) { $('kcap').style.opacity = 0; return; }
+  $('kcap').style.opacity = 1;
+  pill.innerHTML = g.map(w => {
+    const p = seg(vt, w.t, .22);
+    const s = p === 0 ? 0 : E.back(p);
+    return `<span style="opacity:${p > 0 ? 1 : 0};transform:scale(${s});color:${w.hl ? 'var(--pink2)' : '#fff'}">${w.w}</span>`;
+  }).join(' ');
+}
+function renderSub(t) {
+  const c = [...chunks].reverse().find(c => t >= c.t && t < c.end + .25);
+  if (!c) return;
+  const el = $('sub'); el.style.opacity = 1;
+  const p = seg(t, c.t, .18);
+  el.style.transform = `translateY(${(1 - E.out(p)) * 30}px)`;
+  el.querySelector('.pill').innerHTML = c.ws.map(w =>
+    `<span style="opacity:${t >= w.t ? 1 : .38};color:${w.hl ? 'var(--pink2)' : '#fff'}">${w.w}</span>`).join(' ');
+}
+
+// ---------- vídeo ----------
+const vA = $('vA'), vA2 = $('vA2'), vB = $('vB');
+const seekTo = (v, t) => new Promise(r => {
+  t = clamp(t, 0, v.duration - .05);
+  if (Math.abs(v.currentTime - t) < .002) return r();
+  v.addEventListener('seeked', r, {once: true}); v.currentTime = t;
+});
+let jobs = [], post = [];
+const play = (v, t) => jobs.push(seekTo(v, t));
+
+// contorno desenhado (Sobel) do quadro congelado
+let sketchDone = false;
+function makeSketch() {
+  const w = 360, h = 640, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.drawImage(vA, 0, 0, w, h);
+  const src = x.getImageData(0, 0, w, h), g = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) g[i] = .3 * src.data[i * 4] + .59 * src.data[i * 4 + 1] + .11 * src.data[i * 4 + 2];
+  const out = x.createImageData(w, h);
+  for (let yy = 1; yy < h - 1; yy++) for (let xx = 1; xx < w - 1; xx++) {
+    const i = yy * w + xx;
+    const gx = -g[i - w - 1] - 2 * g[i - 1] - g[i + w - 1] + g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1];
+    const gy = -g[i - w - 1] - 2 * g[i - w] - g[i - w + 1] + g[i + w - 1] + 2 * g[i + w] + g[i + w + 1];
+    const m = Math.hypot(gx, gy);
+    const a = clamp((m - 70) / 120) * 255;
+    out.data[i * 4] = 255; out.data[i * 4 + 1] = 120; out.data[i * 4 + 2] = 190; out.data[i * 4 + 3] = a;
+  }
+  x.putImageData(out, 0, 0);
+  const s = $('sketch').getContext('2d'); s.imageSmoothingEnabled = true; s.drawImage(c, 0, 0, 1080, 1920);
+  sketchDone = true;
+}
+
+let RMS = [];
+window.init = async rms => {
+  RMS = rms;
+  await Promise.all([vA, vA2, vB].map(v => v.readyState >= 2 ? 0 : new Promise(r => v.addEventListener('loadeddata', r, {once: true}))));
+  await document.fonts.ready;
+  return END;
+};
+
+// ---------- helpers de camada ----------
+const ALL = [...document.querySelectorAll('.L')];
+function show(id, o = 1, tf = '') { const el = typeof id === 'string' ? $(id) : id; el.style.opacity = o; el.style.transform = tf; return el; }
+function wrap(id, s, x = 0, y = 0, frame = 0, filter = '') {
+  const w = show(id, 1, `translate(${x}px,${y}px) scale(${s})`);
+  w.style.borderRadius = frame ? (110 * frame) + 'px' : '0';
+  w.querySelectorAll('.frame,.notch').forEach(f => f.style.opacity = frame);
+  w.querySelector('video').style.filter = filter;
+  return w;
+}
+function techLabel(n, name, lt) {
+  const t = $('tech'); const p = seg(lt, .1, .5);
+  show(t, E.out(p), `translateX(${(1 - E.out(p)) * -60}px)`);
+  t.querySelector('b').textContent = n; t.querySelector('span').textContent = name;
+}
+const pop = (id, lt, at, extra = '') => { const p = seg(lt, at, .45); show(id, clamp(p * 3), `${extra} scale(${p ? E.back(p) : 0})`); return p; };
+const slideUp = (id, lt, at, base = '') => { const p = seg(lt, at, .5); show(id, E.out(p), `${base} translateY(${(1 - E.out(p)) * 60}px)`); return p; };
+
+// ---------- cenas ----------
+const S = [
+  // 0 gancho
+  lt => {
+    play(vA, 1 + lt * .5); wrap('wA', 1.08, 0, 0, 0, 'blur(18px) brightness(.32) saturate(1.3)');
+    slideUp('hook', lt, .05);
+    $('hook').querySelector('.who').style.opacity = E.out(seg(lt, .1, .4));
+    hookW.forEach((w, i) => { const p = seg(lt, .45 + i * .3, .3); w.style.opacity = p; w.style.transform = `translateY(${(1 - E.out(p)) * 40}px)`; });
+  },
+  // 1 HOJE
+  lt => {
+    play(vA, lt); const p = E.out(seg(lt, 0, .7));
+    wrap('wA', lerp(.9, .6, p), 0, -40, 1);
+    pop('chipHoje', lt, .3, 'translateX(-50%)'); $('chipHoje').style.top = '190px';
+  },
+  // 2 legenda longa
+  lt => {
+    play(vA, 5.8 + lt); const p = E.io(seg(lt, 0, .8));
+    wrap('wA', lerp(.6, .46, p), lerp(0, -255, p), lerp(-40, -40, p), 1);
+    show('chipHoje', 1 - seg(lt, 0, .3), 'translateX(-50%)');
+    const q = E.out(seg(lt, .3, .6)); const post = show('post', q, `translateX(${(1 - q) * 80}px)`);
+    post.querySelector('.tx').style.transform = `translateY(${-Math.max(0, lt - 1) * 70}px)`;
+    post.style.filter = `brightness(${1 - .55 * seg(lt, 2.8, .6)})`;
+    const s = seg(lt, 3.0, .45); show('stamp', clamp(s * 3), `scale(${s ? E.back(s) : 0})`);
+  },
+  // 3 AGORA: o celular vira tela cheia
+  lt => {
+    play(vA, .2); const p = E.io(seg(lt, .7, 1.4));
+    const s0 = E.io(seg(lt, 0, .6));
+    wrap('wA', lerp(lerp(.46, .6, s0), 1, p), lerp(lerp(-255, 0, s0), 0, p), lerp(-40, 0, p), 1 - p);
+    show('post', 1 - seg(lt, 0, .35)); show('stamp', 1 - seg(lt, 0, .35));
+    pop('chipAgora', lt, .2, 'translateX(-50%)');
+  },
+  // 4 técnica 1: legenda dinâmica
+  lt => {
+    play(vA, lt); wrap('wA', 1); techLabel(1, 'Legenda dinâmica', lt);
+    renderKcap(lt);
+  },
+  // 5 técnica 2: congela e vira animação
+  lt => {
+    const vt = 21.8 + Math.min(lt, 1.2); play(vA, vt);
+    const d = seg(lt, 1.2, .8);
+    const z = 1 + .04 * E.out(seg(lt, 1.2, 6));
+    wrap('wA', z, 0, 0, 0, `brightness(${1 - .7 * d}) saturate(${1 - .6 * d})`);
+    techLabel(2, 'Congela e vira animação', lt);
+    if (lt >= 1.25 && !sketchDone) post.push(makeSketch);
+    const sk = $('sketch'); sk.style.opacity = lt >= 1.25 ? 1 : 0;
+    sk.style.clipPath = `inset(0 ${100 - 100 * E.io(seg(lt, 1.4, 1.6))}% 0 0)`;
+    const row = show('icons5', 1);
+    [...row.children].forEach((it, i) => {
+      const p = seg(lt, 3.2 + i * .9, .5);
+      it.style.opacity = clamp(p * 3); it.style.transform = `scale(${p ? E.back(p) : 0})`;
+      draw(it, seg(lt, 3.35 + i * .9, .8));
+    });
+  },
+  // 6 técnica 3: identificação
+  lt => {
+    let vt, tag = true;
+    if (lt < 3.3) vt = 36.0 + lt; else if (lt < 5.3) { vt = 40.0 + lt - 3.3; tag = false; } else vt = 42.7 + lt - 5.3;
+    play(vA, vt); wrap('wA', 1); techLabel(3, 'Identificação', lt);
+    const st = lt < 3.3 ? .5 : 5.45;
+    if (tag) {
+      const a = E.io(seg(lt, st, .55)), b = E.out(seg(lt, st + .25, .5));
+      const lo = show('lower', 1);
+      lo.querySelector('.n').style.clipPath = `inset(0 ${100 - a * 100}% 0 0)`;
+      lo.querySelector('.r').style.clipPath = `inset(0 ${100 - b * 100}% 0 0)`;
+    }
+  },
+  // 7 técnica 4: elementos que saltam + zoom
+  lt => {
+    techLabel(4, 'Destaques na tela', lt);
+    if (lt < 4) {
+      play(vA, 15.6 + lt); wrap('wA', 1, 0, 0, 0, 'brightness(.8)');
+      ['stk1', 'stk2', 'stk3'].forEach((id, i) => {
+        const out = seg(lt, 3.6, .35);
+        const p = seg(lt, .5 + i * .8, .5);
+        show(id, clamp(p * 3) * (1 - out), `rotate(${[-5, 4, -3][i]}deg) scale(${p ? E.back(p) : 0}) translateY(${-out * 80}px)`);
+      });
+    } else {
+      play(vA, 49.5);
+      const k = E.io(seg(lt, 4.3, 1.2));
+      const s = lerp(1, 2.5, k), ox = 799, oy = 1267;
+      const w = wrap('wA', 1, 0, 0, 0, `brightness(${1 - .25 * k})`);
+      w.style.transformOrigin = `${ox}px ${oy}px`;
+      w.style.transform = `translate(${(540 - ox) * k}px,${(860 - oy) * k}px) scale(${s})`;
+      const r = seg(lt, 5.4, .45);
+      show('ring', clamp(r * 3), `scale(${r ? E.back(r) : 0})`);
+      $('ring').style.left = (ox + (540 - ox) * k) + 'px'; $('ring').style.top = (oy + (860 - oy) * k) + 'px';
+      pop('bubble', lt, 6.0);
+    }
+  },
+  // 8 técnica 5: narração
+  (lt, t) => {
+    const cuts = [26.0, 31.6, 37.0, 40.3, 45.6, 46.8];
+    const i = Math.min(cuts.length - 1, Math.floor(lt / 1.02));
+    play(vA, cuts[i] + (lt - i * 1.02)); wrap('wA', 1.04, 0, 0, 0, 'brightness(.55)');
+    techLabel(5, 'Narração', lt);
+    pop('mic', lt, .3);
+    const wv = show('wave', E.out(seg(lt, .4, .4)));
+    const f = Math.round(t * 30);
+    [...wv.children].forEach((b, j) => {
+      const r = RMS[f] || 0;
+      const shape = .35 + .65 * Math.abs(Math.sin(j * 1.7 + f * .35)) * (1 - Math.abs(j - 17.5) / 22);
+      b.style.height = (14 + clamp(r * 4.5) * 240 * shape) + 'px';
+    });
+  },
+  // 9 técnica 6: chamada para ação
+  lt => {
+    play(vA, 55.0 + lt * .7); wrap('wA', 1.1, 0, 0, 0, 'blur(14px) brightness(.45)');
+    techLabel(6, 'Chamada para ação', lt);
+    const c = slideUp('cta', lt, .3);
+    draw($('cta').querySelector('.h'), seg(lt, .5, 1));
+    draw($('cta').querySelector('.btn'), 1);
+    const fx = lerp(1000, 640, E.io(seg(lt, 2.6, .8))), fy = lerp(1800, 1190, E.io(seg(lt, 2.6, .8)));
+    const press = seg(lt, 3.5, .25);
+    const fg = show('finger', seg(lt, 2.6, .3) * (1 - seg(lt, 4.4, .3)), `scale(${1 - .25 * Math.sin(Math.PI * press)})`);
+    fg.style.left = fx + 'px'; fg.style.top = fy + 'px';
+    const btn = $('cta').querySelector('.btn');
+    const sent = lt >= 3.7;
+    btn.style.background = sent ? '#1E9E5A' : 'var(--pink)';
+    btn.querySelector('.bt').textContent = sent ? 'Enviado!' : 'Compartilhar';
+    btn.style.transform = `scale(${1 - .08 * Math.sin(Math.PI * press)})`;
+    [...$('hearts').children].forEach((h, i) => {
+      const p = seg(lt, 3.8 + i * .18, 1.6);
+      h.style.left = (560 + Math.sin(i * 2.1) * 260) + 'px';
+      h.style.top = (1150 - p * 700) + 'px';
+      show(h, p > 0 ? (1 - p) : 0, `scale(${.6 + p})`);
+    });
+  },
+  // 10 Câmara
+  lt => {
+    play(vB, lt); wrap('wB', 1);
+    pop('camChip', lt, .3, 'translateX(-50%)');
+  },
+  // 11 explicação animada da Câmara
+  lt => {
+    show('bgBlue', 1);
+    slideUp('exTitle', lt, .1);
+    pop('devTV', lt, .6); draw($('devTV'), seg(lt, .7, 1.1));
+    pop('devRadio', lt, 1.0); draw($('devRadio'), seg(lt, 1.1, 1.1));
+    [['card1', 3.2], ['card2', 3.9], ['card3', 5.0]].forEach(([id, a]) => {
+      const p = seg(lt, a, .5); show(id, E.out(p), `translateX(${(1 - E.out(p)) * 140}px)`); draw($(id), seg(lt, a + .1, .7));
+    });
+  },
+  // 12 atenção · clareza · alcance
+  lt => {
+    [['b1', .1], ['b2', 2.2], ['b3', 3.4]].forEach(([id, a]) => {
+      const p = pop(id, lt, a); draw($(id), seg(lt, a + .1, .8));
+    });
+  },
+  // 13 antes x depois + fechamento
+  lt => {
+    const out = E.io(seg(lt, 2.4, .7));
+    play(vA2, 1 + lt); play(vA, 1 + lt);
+    renderKcap(1 + lt);
+    const a = E.out(seg(lt, 0, .6));
+    const w2 = wrap('wA2', .44, -255, lerp(80, -60, a) + out * 1400, 1, 'grayscale(.7) brightness(.8)');
+    const w1 = wrap('wA', .44, 255, lerp(80, -60, a) + out * 1400, 1, 'saturate(1.2)');
+    w2.style.opacity = a; w1.style.opacity = a;
+    show('chipAntes', a * (1 - out), `translateX(-50%) translateY(${out * 300}px)`);
+    show('chipDepois', a * (1 - out), `translateX(-50%) translateY(${out * 300}px)`);
+    if (lt > 2.4) {
+      show('fin', 1);
+      finW.forEach((w, i) => { const p = seg(lt, 2.7 + i * .32, .35); w.style.opacity = p; w.style.transform = `translateY(${(1 - E.out(p)) * 50}px)`; });
+      $('fin').querySelector('.bar').style.transform = `scaleX(${E.expo(seg(lt, 4.4, .6))})`;
+      $('fin').querySelector('.s').style.opacity = E.out(seg(lt, 4.8, .6));
+    }
+  },
+];
+
+window.renderFrame = async t => {
+  jobs = []; post = [];
+  ALL.forEach(el => { el.style.opacity = 0; });
+  $('bg').style.opacity = 1;
+  $('wA').style.transformOrigin = '540px 960px';
+  $('sketch').style.opacity = 0; $('kcap').style.opacity = 0;
+  let i = LINES.length - 1; while (i > 0 && t < LINES[i]) i--;
+  const lt = t - LINES[i];
+  S[i](lt, t);
+  if (i !== 0 && i !== 4 && i !== 12 && !(i === 13 && lt > 2.4)) renderSub(t);
+  await Promise.all(jobs);
+  post.forEach(f => f());
+  await new Promise(r => requestAnimationFrame(() => r()));
+};
+</script>
+</body>
+</html>
