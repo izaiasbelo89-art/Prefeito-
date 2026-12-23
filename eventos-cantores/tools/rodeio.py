@@ -135,31 +135,28 @@ def put(nome, at, ganho_db, fade_out=None, pan=0.0, dur=None):
 
 
 # abertura: galope passando + relincho, boom na primeira palavra
-put('galope', 0.0, -8, fade_out=0.6)
-put('relincho', 0.55, -9)
+put('galope', 0.0, -7, fade_out=0.6)
 put('boom', INICIO - 0.05, -7, fade_out=1.5)
 # depois de "Ferreira Lima": público
-put('torcida', dst(10.05) - 0.1, -12, fade_out=1.4, dur=2.6)
+put('torcida', dst(10.05) - 0.1, -15, fade_out=1.4, dur=2.6)
 # "Must Go Reason": chicote
 put('chicote', dst(18.05) + 0.05, -10)
 # depois de "Bota pra Moer": público forte
-put('torcida', dst(38.55) - 0.15, -9, fade_out=1.6, dur=3.0)
+put('torcida', dst(38.55) - 0.15, -12, fade_out=1.6, dur=3.0)
 # "Paulo Júnior e Edson Vieira": público por baixo
-put('torcida', dst(45.0), -20, fade_out=1.2, dur=2.2)
 # corte da música: subida e boom no "Grande Prêmio"
 put('riser', c_fim - 1.15, -10, dur=1.15)
 put('boom', c_fim - 0.03, -6, fade_out=2.0)
 # final "Ceará!": público, chicote e relincho
 fim_fala = dst(64.05)
-put('torcida', fim_fala - 0.2, -8, fade_out=2.5, dur=4.0)
+put('torcida', fim_fala - 0.2, -11, fade_out=2.5, dur=4.0)
 put('chicote', fim_fala - 0.05, -9)
-put('relincho', fim_fala + 0.9, -11)
 # ambiência de multidão em toda a peça, bem baixa
 amb = load(f'{A}/sfx/ambiente.mp3')
 while len(amb) < N:
     w = np.linspace(0, 1, SR)[:, None]
     amb = np.concatenate([amb[:-SR], amb[-SR:] * (1 - w) + amb[:SR] * w, amb[SR:]])
-fx += amb[:N] * db(-30) * np.clip(t / 1.5, 0, 1)[:, None] * np.clip((TOTAL - t) / 2, 0, 1)[:, None]
+fx += amb[:N] * db(-200) * np.clip(t / 1.5, 0, 1)[:, None] * np.clip((TOTAL - t) / 2, 0, 1)[:, None]
 
 # efeitos também abaixam um pouco quando a voz fala
 fx *= (1 - fala * (1 - db(-6)))[:, None]
