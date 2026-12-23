@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render GPJatoba out/vi-gp-lagoa-do-jatoba.mp4 --concurrency=2"
+    "render": "remotion render GPJatobaV2 out/vi-gp-lagoa-do-jatoba.mp4 --concurrency=2 --crf=18"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.1.0",
