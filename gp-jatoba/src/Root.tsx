@@ -2,9 +2,11 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {DURACAO, Video} from './Video';
 import {DURACAO_V2, VideoV2} from './V2';
+import {DURACAO_V3, VideoV3} from './V3';
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="GPJatobaV3" component={VideoV3} durationInFrames={DURACAO_V3} fps={30} width={1080} height={1920} />
     <Composition id="GPJatobaV2" component={VideoV2} durationInFrames={DURACAO_V2} fps={30} width={1080} height={1920} />
     <Composition id="GPJatoba" component={Video} durationInFrames={DURACAO} fps={30} width={1080} height={1920} />
   </>

@@ -1,0 +1,267 @@
+{
+ "total": 74.6,
+ "seg": {
+  "datas": {
+   "ini": 0.35,
+   "fim": 4.28,
+   "palavras": {
+    "Nos": 0.45,
+    "dias": 0.71,
+    "25": 1.03,
+    "26": 2.05,
+    "e": 2.55,
+    "27": 2.91,
+    "de": 3.41,
+    "dezembro": 3.69
+   }
+  },
+  "local": {
+   "ini": 4.5,
+   "fim": 10.96,
+   "palavras": {
+    "que": 4.69,
+    "chelou": 4.77,
+    "no": 8.67,
+    "Ceará": 5.33,
+    "recebe": 6.05,
+    "o": 6.41,
+    "grande": 6.53,
+    "prêmio": 6.85,
+    "lagoa": 7.33,
+    "do": 7.85,
+    "Jatobá": 7.91,
+    "hipódromo": 8.77,
+    "diássis": 9.31,
+    "Ferreira": 9.91,
+    "Lima": 10.37
+   }
+  },
+  "chaves": {
+   "ini": 10.9,
+   "fim": 15.4,
+   "palavras": {
+    "Cinco": 11.05,
+    "chaves": 11.43,
+    "e": 11.83,
+    "seis": 12.05,
+    "grandes": 12.35,
+    "competidores": 12.81,
+    "disputando": 13.45,
+    "os": 14.07,
+    "300": 14.25,
+    "metros": 14.55
+   }
+  },
+  "mustgo": {
+   "ini": 15.4,
+   "fim": 18.93,
+   "palavras": {
+    "todos": 15.47,
+    "filhos": 15.67,
+    "do": 16.11,
+    "consagrado": 16.27,
+    "reprodutor": 16.89,
+    "Must": 17.49,
+    "Go": 17.99,
+    "Reason": 18.19
+   }
+  },
+  "cheetara": {
+   "ini": 19.3,
+   "fim": 21.4,
+   "palavras": {
+    "Titara": 19.36,
+    "Reason": 19.86,
+    "WCP": 20.26
+   }
+  },
+  "iconic": {
+   "ini": 21.85,
+   "fim": 23.22,
+   "palavras": {
+    "Iconic": 21.89,
+    "Reason": 22.61
+   }
+  },
+  "cleopatra": {
+   "ini": 24.35,
+   "fim": 25.57,
+   "palavras": {
+    "Cleopatra": 24.48,
+    "Reason": 25.04
+   }
+  },
+  "luiz": {
+   "ini": 26.8,
+   "fim": 29.37,
+   "palavras": {
+    "Luiz": 26.73,
+    "Reason": 27.55,
+    "FHSP": 27.93
+   }
+  },
+  "it": {
+   "ini": 29.35,
+   "fim": 30.37,
+   "palavras": {
+    "IT": 29.47,
+    "Reason": 29.75
+   }
+  },
+  "luis": {
+   "ini": 31.75,
+   "fim": 33.26,
+   "palavras": {
+    "e": 31.71,
+    "Luiz": 32.11,
+    "Reason": 32.61
+   }
+  },
+  "sexta": {
+   "ini": 34.35,
+   "fim": 37.8,
+   "palavras": {
+    "Na": 34.46,
+    "sexta": 34.64,
+    "-feira": 35.02,
+    "apresentação": 35.48,
+    "dos": 36.08,
+    "animais": 36.26,
+    "e": 36.66,
+    "jogo": 36.84,
+    "da": 37.12,
+    "pedra": 37.3
+   }
+  },
+  "sabado": {
+   "ini": 38.1,
+   "fim": 40.0,
+   "palavras": {
+    "No": 38.21,
+    "sábado": 38.37,
+    "as": 38.98,
+    "classificatórias": 39.05
+   }
+  },
+  "noite": {
+   "ini": 40.25,
+   "fim": 42.88,
+   "palavras": {
+    "e": 40.17,
+    "à": 40.43,
+    "noite": 40.53,
+    "muito": 41.01,
+    "forró": 41.41,
+    "no": 41.83,
+    "Medeiros": 41.97,
+    "Club": 42.45
+   }
+  },
+  "cantores": {
+   "ini": 43.0,
+   "fim": 45.49,
+   "palavras": {
+    "com": 43.09,
+    "bem": 43.23,
+    "forroseirim": 43.53,
+    "e": 44.17,
+    "bota": 44.41,
+    "pra": 44.81,
+    "moer": 44.99
+   }
+  },
+  "domingo": {
+   "ini": 45.95,
+   "fim": 48.91,
+   "palavras": {
+    "No": 46.08,
+    "domingo": 46.24,
+    "a": 48.0,
+    "consolação": 46.94,
+    "grande": 48.02,
+    "final": 48.4
+   }
+  },
+  "shows": {
+   "ini": 49.2,
+   "fim": 55.2,
+   "palavras": {
+    "e": 52.13,
+    "encerrando": 49.47,
+    "a": 49.95,
+    "programação": 50.05,
+    "shows": 50.91,
+    "de": 51.09,
+    "Paulo": 51.37,
+    "Júnior": 51.61,
+    "Edson": 52.35,
+    "Vieira": 52.65,
+    "no": 53.27,
+    "hipódromo": 53.39,
+    "Lagoa": 53.93,
+    "do": 54.49,
+    "Jatobá": 54.57
+   }
+  },
+  "creditos": {
+   "ini": 55.45,
+   "fim": 60.87,
+   "palavras": {
+    "uma": 55.6,
+    "realização": 55.74,
+    "do": 57.52,
+    "hipódromo": 56.54,
+    "Lagoa": 57.04,
+    "Jatobá": 57.6,
+    "com": 58.2,
+    "organização": 58.36,
+    "de": 59.08,
+    "capistrano": 59.24,
+    "QMC": 59.96
+   }
+  },
+  "torcida": {
+   "ini": 60.75,
+   "fim": 66.33,
+   "palavras": {
+    "Prepare": 60.82,
+    "sua": 61.14,
+    "torcida": 61.48,
+    "e": 65.26,
+    "venha": 62.28,
+    "viver": 62.58,
+    "três": 62.78,
+    "dias": 63.24,
+    "de": 63.58,
+    "velocidade": 63.74,
+    "emoção": 64.72,
+    "tradição": 65.42
+   }
+  },
+  "titulo": {
+   "ini": 66.5,
+   "fim": 68.69,
+   "palavras": {
+    "Grande": 66.63,
+    "prêmio": 66.91,
+    "Lagoa": 67.43,
+    "do": 67.99,
+    "Jatobá": 68.05
+   }
+  },
+  "turfe": {
+   "ini": 68.75,
+   "fim": 72.37,
+   "palavras": {
+    "O": 68.91,
+    "Turfi": 69.03,
+    "tem": 69.41,
+    "encontro": 69.63,
+    "marcado": 70.07,
+    "em": 70.53,
+    "Quichelo": 70.67,
+    "Ceará": 71.43
+   }
+  }
+ }
+}
