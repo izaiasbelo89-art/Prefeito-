@@ -18,15 +18,19 @@ ORDEM = [('01',0.65),('02',0.10),('02b',0.55),('03',0.30),('04',0.28),('05',0.28
          ('09',0.40),('10',0.50),('11',0.55),('12',0.70),('13',0.60),('14',0.30),('15',0)]
 ALVO = -17.0
 INICIO = 1.8
+import sys
+UNICA = sys.argv[1] if len(sys.argv) > 1 else None  # narração pronta num arquivo só
 t = INICIO; voz = np.zeros((SR*200, 2), np.float32); marcas = []
-for k, gap in ORDEM:
+for k, gap in ([('unica', 0)] if UNICA else ORDEM):
     tmp = f'/tmp/claude-0/-home-user-Prefeito-/ac42eb31-907c-5fda-a80e-2d8e7e928e18/scratchpad/v_{k}.wav'
-    run('ffmpeg', '-v', 'error', '-y', '-i', f'{F}/fala_{k}.mp3', '-af', VOZ, '-ar', str(SR), '-ac', '2', tmp)
+    src = UNICA if UNICA else f'{F}/fala_{k}.mp3'
+    run('ffmpeg', '-v', 'error', '-y', '-i', src, '-af', VOZ, '-ar', str(SR), '-ac', '2', tmp)
     g = 10 ** ((ALVO - lufs(tmp)) / 20)
     x = load(tmp) * g
     i = int(t * SR); voz[i:i+len(x)] += x
     marcas.append(dict(fala=k, inicio=round(t, 2), fim=round(t + len(x)/SR, 2)))
     t += len(x)/SR + gap
+SAIDA = 'narracao_final' if UNICA else 'narracao_mixada'
 FIM_VOZ = t; TOTAL = FIM_VOZ + 3.2
 voz = voz[:int(TOTAL*SR)]
 
@@ -52,11 +56,11 @@ fc = (f"[0:a]asplit=2[v1][v2];[v2]aecho=0.8:0.6:28|47:0.10|0.06[vr];[v1][vr]amix
       f"[voz]asplit=2[vz][sc];"
       f"[1:a]volume=0.62,equalizer=f=1800:t=q:w=1.3:g=-4,equalizer=f=3200:t=q:w=1.5:g=-2,"
       f"afade=t=in:d=0.4,afade=t=out:st={fade_out:.2f}:d=2.6[m];"
-      f"[m][sc]sidechaincompress=threshold=0.03:ratio=4:attack=25:release=550:makeup=1:knee=4[md];"
+      f"[m][sc]sidechaincompress=threshold=0.045:ratio=3.2:attack=25:release=550:makeup=1:knee=4[md];"
       f"[vz][md]amix=inputs=2:weights=1 1:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=9[out]")
-r = run('ffmpeg', '-v', 'error', '-y', '-i', f'{tmpdir}/voz_seca.wav', '-i', f'{tmpdir}/mus.wav', '-filter_complex', fc, '-map', '[out]', '-ar', '48000', f'{A}/narracao_mixada.wav')
+r = run('ffmpeg', '-v', 'error', '-y', '-i', f'{tmpdir}/voz_seca.wav', '-i', f'{tmpdir}/mus.wav', '-filter_complex', fc, '-map', '[out]', '-ar', '48000', f'{A}/{SAIDA}.wav')
 print(r.stderr)
-run('ffmpeg', '-v', 'error', '-y', '-i', f'{A}/narracao_mixada.wav', '-b:a', '256k', f'{A}/narracao_mixada.mp3')
-run('ffmpeg', '-v', 'error', '-y', '-i', f'{tmpdir}/voz_seca.wav', '-ar', '48000', f'{A}/narracao_so_voz.wav')
-json.dump(dict(total=round(TOTAL, 2), falas=marcas), open(f'{A}/narracao_tempos.json', 'w'), indent=1)
+run('ffmpeg', '-v', 'error', '-y', '-i', f'{A}/{SAIDA}.wav', '-b:a', '256k', f'{A}/{SAIDA}.mp3')
+run('ffmpeg', '-v', 'error', '-y', '-i', f'{tmpdir}/voz_seca.wav', '-ar', '48000', f'{A}/{SAIDA}_so_voz.wav')
+json.dump(dict(total=round(TOTAL, 2), falas=marcas), open(f'{A}/{SAIDA}_tempos.json', 'w'), indent=1)
 print('total', round(TOTAL, 2)); [print(x) for x in marcas]
