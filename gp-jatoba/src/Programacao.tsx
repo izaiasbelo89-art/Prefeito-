@@ -69,12 +69,14 @@ export const Sabado: React.FC = () => {
         muted
         style={{width: W, height: H, transform: `scale(${1.12 + t * 0.03})`, transformOrigin: '50% 60%', filter: `saturate(1.05) contrast(1.06) brightness(${1 - noite * 0.5}) hue-rotate(${-noite * 12}deg)`}}
       />
+      <div style={{position: 'absolute', inset: 0, opacity: 1 - noite}}>
       <Dia dia="SÁBADO" num="26" p={lerp(t, [0, 0.45], [0, 1], out)} top={1180} />
       <div style={{position: 'absolute', left: 70, top: 1440, color: C.creme, textShadow: sh(0.7)}}>
         <div style={{fontFamily: F.cond, fontWeight: 900, fontSize: 112, lineHeight: 0.9, ...wipe(lerp(t, [0.8, 1.25], [0, 1], out))}}>CLASSIFICATÓRIAS</div>
         <div style={{fontFamily: F.cond, fontWeight: 800, fontSize: 60, color: C.ouro, letterSpacing: 6, marginTop: 10, ...wipe(lerp(t, [1.05, 1.5], [0, 1], out))}}>
           16h00 · 16h40 · 17h20
         </div>
+      </div>
       </div>
       {/* a poeira da pista se torna fumaça iluminada */}
       <AbsoluteFill
@@ -250,7 +252,6 @@ export const Domingo: React.FC = () => {
 // ---------- encerrando a programação: o palco do hipódromo ----------
 export const Encerrando: React.FC = () => {
   const t = useCurrentFrame() / FPS;
-  const fromDust = lerp(t, [0, 0.5], [1, 0], (x) => x);
   return (
     <AbsoluteFill style={{background: '#2A1A1A', overflow: 'hidden'}}>
       <OffthreadVideo src={staticFile('video/palco.mp4')} startFrom={30} muted style={{width: W, height: H, transform: `scale(${1.15 - t * 0.04})`, filter: 'saturate(1.1) contrast(1.05)'}} />
@@ -259,7 +260,6 @@ export const Encerrando: React.FC = () => {
         <div style={{fontFamily: F.sans, fontWeight: 700, fontSize: 38, letterSpacing: 14, ...wipe(lerp(t, [0.05, 0.45], [0, 1], out))}}>ENCERRANDO A PROGRAMAÇÃO</div>
         <div style={{fontFamily: F.cond, fontWeight: 900, fontSize: 280, lineHeight: 0.9, ...wipe(lerp(t, [0.9, 1.3], [0, 1], out))}}>SHOWS</div>
       </div>
-      <AbsoluteFill style={{background: `rgba(234,215,180,${fromDust * 0.9})`}} />
       <Grade warm={0.5} />
     </AbsoluteFill>
   );

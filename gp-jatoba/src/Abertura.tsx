@@ -13,7 +13,7 @@ export const Abertura: React.FC = () => {
   const rise = lerp(t, [0.15, 2.0], [0, 1], out);
   const bW = 470;
   const horizonte = 700; // y da linha onde a pista encontra o fundo
-  const bY = horizonte - rise * 560 + 60 - push * 40;
+  const bY = horizonte - rise * 600 + 20 - push * 40;
 
   // datas pintadas no chão da pista, em profundidade (25 longe, 27 perto)
   const num = (txt: string, at: number, depth: number, x: number) => {
@@ -57,9 +57,9 @@ export const Abertura: React.FC = () => {
           mixBlendMode: 'soft-light',
         }}
       >
-        {num('25', 2.38, 1500, -40)}
-        {num('26', 3.4, 880, 0)}
-        {num('27', 4.26, 300, 40)}
+        {num('25', 2.38, 950, -30)}
+        {num('26', 3.4, 580, 0)}
+        {num('27', 4.26, 230, 30)}
       </div>
       <div
         style={{
@@ -73,9 +73,9 @@ export const Abertura: React.FC = () => {
           opacity: 0.72,
         }}
       >
-        {num('25', 2.38, 1500, -40)}
-        {num('26', 3.4, 880, 0)}
-        {num('27', 4.26, 300, 40)}
+        {num('25', 2.38, 950, -30)}
+        {num('26', 3.4, 580, 0)}
+        {num('27', 4.26, 230, 30)}
       </div>
     </AbsoluteFill>
   );
@@ -93,16 +93,18 @@ export const Abertura: React.FC = () => {
         filter="saturate(1.05) contrast(1.04) sepia(0.08)"
         between={{
           0: (
-            <Img
-              src={staticFile('logos/hipodromo_lagoa_do_jatoba.png')}
-              style={{
-                position: 'absolute',
-                left: W / 2 - bW / 2 - 60,
-                top: bY,
-                width: bW,
-                filter: 'drop-shadow(0 18px 30px rgba(46,27,14,0.45))',
-              }}
-            />
+            <div style={{position: 'absolute', left: 0, top: 0, width: W, height: horizonte - push * 30, overflow: 'hidden'}}>
+              <Img
+                src={staticFile('logos/hipodromo_lagoa_do_jatoba.png')}
+                style={{
+                  position: 'absolute',
+                  left: W / 2 - bW / 2 - 60,
+                  top: bY,
+                  width: bW,
+                  filter: 'drop-shadow(0 18px 30px rgba(46,27,14,0.45))',
+                }}
+              />
+            </div>
           ),
           1: pista,
         }}

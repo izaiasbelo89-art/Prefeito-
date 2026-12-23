@@ -63,7 +63,7 @@ export const Cheetara: React.FC = () => {
   const p2 = lerp(t, [0.45, 0.95], [0, 1], out);
   return (
     <Palco a={a} rate={1}>
-      <div style={{position: 'absolute', left: 1050, top: 1840 + (1 - p) * 200, transform: 'rotate(-90deg)', transformOrigin: '0 0'}}>
+      <div style={{position: 'absolute', left: 760, top: 1840 + (1 - p) * 200, transform: 'rotate(-90deg)', transformOrigin: '0 0'}}>
         <div style={big(330, {...wipe(p)})}>{a.nome[0]}</div>
       </div>
       <div style={{position: 'absolute', left: 70, top: 470 - t * 20, ...big(130, {letterSpacing: 6, ...wipe(p2)})}}>{a.nome[1]}</div>
