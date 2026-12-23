@@ -44,10 +44,10 @@ const W = 1080, H = 1920;
 const fade = (f: number, a: number, b: number, c: number, d: number) =>
   interpolate(f, [a, b, c, d], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-export const Localizacao: React.FC = () => {
+export const Localizacao: React.FC<{speed?: number}> = ({speed = 1}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = frame / fps;
+  const t = (frame / fps) * speed;
 
   // ---------- câmera de drone ----------
   // progresso ao longo da estrada (cidade -> hipódromo)
@@ -196,14 +196,14 @@ export const Localizacao: React.FC = () => {
                 style={{
                   fontFamily: 'Playfair Display',
                   fontWeight: 900,
-                  fontSize: 92,
+                  fontSize: 80,
                   lineHeight: 0.95,
                   color: '#FFF7EA',
                   textShadow: '0 5px 26px rgba(40,20,5,0.8)',
                   clipPath: `inset(0 ${(1 - hReveal) * 100}% 0 0)`,
                 }}
               >
-                Lagoa do Jatobá
+                Diassis Ferreira Lima
               </div>
               <div
                 style={{

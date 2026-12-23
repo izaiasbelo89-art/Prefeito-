@@ -1,0 +1,22 @@
+{
+ "corrida1": {
+  "w": 2250,
+  "h": 1348,
+  "layers": [
+   "fotos/corrida1_p0.png",
+   "fotos/corrida1_p1.png",
+   "fotos/corrida1_p2.png",
+   "fotos/corrida1_p3.png"
+  ]
+ },
+ "corrida2": {
+  "w": 2250,
+  "h": 1744,
+  "layers": [
+   "fotos/corrida2_p0.png",
+   "fotos/corrida2_p1.png",
+   "fotos/corrida2_p2.png",
+   "fotos/corrida2_p3.png"
+  ]
+ }
+}
