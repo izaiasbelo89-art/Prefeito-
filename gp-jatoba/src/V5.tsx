@@ -476,3 +476,53 @@ export const Capa: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+// ================= CAPA no estilo cartaz de programação =================
+const AZ = '#0a2a8a';
+const VERM = 'linear-gradient(to bottom, #f04a3c 0%, #c8161d 55%, #8f0d12 100%)';
+const AMAR = '#ffd84a';
+const Faixa: React.FC<{txt: string; top: number; w: number; size: number}> = ({txt, top, w, size}) => (
+  <div style={{position: 'absolute', left: (W - w) / 2, top, width: w, padding: '6px 0 4px', background: VERM, borderRadius: 999, border: '4px solid #f6d27a', boxShadow: '0 8px 22px rgba(0,0,0,0.5), inset 0 3px 0 rgba(255,255,255,0.35)', textAlign: 'center'}}>
+    <Inclina><div style={letra(size, '#ffffff', {lineHeight: 1.05, letterSpacing: 1, textShadow: '0 4px 0 rgba(0,0,0,0.35)'})}>{txt}</div></Inclina>
+  </div>
+);
+const Caixa: React.FC<{top: number; itens: [string, string][]}> = ({top, itens}) => (
+  <div style={{position: 'absolute', left: 70, right: 70, top, padding: '14px 40px 10px', borderRadius: 26, background: 'linear-gradient(to bottom, rgba(6,14,60,0.95), rgba(10,30,110,0.92))', border: '3px solid #4f8dff', boxShadow: '0 0 26px rgba(70,140,255,0.55)'}}>
+    {itens.map(([h, txt]) => (
+      <div key={h + txt} style={{display: 'flex', alignItems: 'baseline', gap: 30, lineHeight: 1.18}}>
+        <div style={{fontFamily: F.cond, fontWeight: 900, fontSize: 64, color: AMAR, width: 165, textShadow: '0 3px 0 rgba(0,0,0,0.5)'}}>{h}</div>
+        <div style={{fontFamily: F.cond, fontWeight: 800, fontSize: 56, color: '#fff', textShadow: '0 3px 0 rgba(0,0,0,0.5)'}}>{txt}</div>
+      </div>
+    ))}
+  </div>
+);
+export const CapaCartaz: React.FC = () => (
+  <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 60%, #1f5cff 0%, ${AZ} 45%, #030a2e 100%)`, overflow: 'hidden'}}>
+    <Img src={staticFile('fotos/corrida1_full.jpg')} style={{position: 'absolute', left: -440, top: -60, width: 2250 * (980 / 1348), height: 980, filter: 'saturate(1.25) contrast(1.08)'}} />
+    <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(3,10,46,0.55) 0px, rgba(3,10,46,0) 260px, rgba(10,42,138,0) 560px, #0a2a8a 820px, rgba(10,42,138,0) 1200px)'}} />
+    {/* feixes de luz azuis nas laterais */}
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0, mixBlendMode: 'screen', opacity: 0.55}}>
+      <defs>
+        <linearGradient id="fx" x1="0" x2="1"><stop offset="0" stopColor="#6fb6ff" stopOpacity="0.9" /><stop offset="1" stopColor="#6fb6ff" stopOpacity="0" /></linearGradient>
+      </defs>
+      {[0, 1, 2, 3].map((i) => <polygon key={i} points={`0,${980 + i * 140} 460,${900 + i * 160} 460,${912 + i * 160} 0,${996 + i * 140}`} fill="url(#fx)" />)}
+      {[0, 1, 2, 3].map((i) => <polygon key={`d${i}`} points={`${W},${980 + i * 140} ${W - 460},${900 + i * 160} ${W - 460},${912 + i * 160} ${W},${996 + i * 140}`} fill="url(#fx)" />)}
+    </svg>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 36, textAlign: 'center'}}>
+      <div style={letra(150, '#ffffff', {lineHeight: 1, WebkitTextStroke: '6px #c8161d', paintOrder: 'stroke fill', textShadow: '0 8px 18px rgba(0,0,0,0.6)'})}>VI GP</div>
+    </div>
+    <div style={{position: 'absolute', left: W / 2 - 190, top: 200}}>
+      <Img src={staticFile('logos/hipodromo_lagoa_do_jatoba.png')} style={{width: 380, filter: 'drop-shadow(0 0 30px rgba(255,216,74,0.55)) drop-shadow(0 12px 24px rgba(0,0,0,0.6))'}} />
+    </div>
+    <Faixa txt="PROGRAMAÇÃO OFICIAL" top={620} w={980} size={104} />
+    <Faixa txt="25/12 · SEXTA-FEIRA" top={790} w={760} size={66} />
+    <Caixa top={880} itens={[['17:20', 'Apresentação dos Animais'], ['19:00', 'Jogo da Pedra (Enfrene)']]} />
+    <Faixa txt="26/12 · SÁBADO" top={1085} w={760} size={66} />
+    <Caixa top={1175} itens={[['16:00', '1ª Classificatória'], ['16:40', '2ª Classificatória'], ['17:20', '3ª Classificatória']]} />
+    <Faixa txt="27/12 · DOMINGO" top={1460} w={760} size={66} />
+    <Caixa top={1550} itens={[['16:20', 'Consolação'], ['17:20', 'Grande Final']]} />
+    <div style={{position: 'absolute', left: W / 2 - 165, top: 1742}}>
+      <Img src={staticFile('logos/capistrano.png')} style={{width: 330, filter: 'drop-shadow(0 0 18px rgba(255,255,255,0.8))'}} />
+    </div>
+  </AbsoluteFill>
+);
