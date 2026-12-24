@@ -609,7 +609,7 @@ const Sabado: React.FC<{t0: number}> = ({t0}) => {
   return (
     <AbsoluteFill>
       <Camera dur={2.2} z={[1.08, 1.16]}>
-        <Rampa src="video/torcida_b.mp4" segs={[[8.0, 8.5, 0.5], [8.5, 11, 1.3]]} />
+        <Rampa src="v5/sabado.mp4" segs={[[0, 2.3, 1]]} />
       </Camera>
       <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(22,12,5,0.55), rgba(22,12,5,0) 30%, rgba(22,12,5,0) 50%, rgba(22,12,5,0.85) 72%)'}} />
       <Calendario num="26" dia="SÁBADO" />
@@ -693,7 +693,7 @@ const Cantor: React.FC<{src: string; from?: number; nome: string; kicker: string
 const Domingo: React.FC<{t0: number}> = ({t0}) => (
   <AbsoluteFill>
     <Camera dur={3.3} z={[1.06, 1.16]} origin="50% 65%">
-      <Rampa src="video/torcida_b.mp4" segs={[[0, 4, 1]]} />
+      <Img src={staticFile('fotos/corrida2_full.jpg')} style={{position: 'absolute', left: -700, top: 0, width: 2250 * (H / 1744), height: H}} />
     </Camera>
     <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(22,12,5,0.55), rgba(22,12,5,0) 30%, rgba(22,12,5,0) 42%, rgba(22,12,5,0.88) 66%)'}} />
     <Calendario num="27" dia="DOMINGO" />

@@ -279,7 +279,7 @@ const Cena4: React.FC = () => {
   const sb = mola(t, 8.173, {damping: 10, stiffness: 200, mass: 0.6});
   return (
     <AbsoluteFill>
-      <Fundo src="pista" de={7.75} dur={3.2} zoom={[1.08, 1.2]} />
+      <Fundo src="pista2" de={7.75} dur={3.2} zoom={[1.06, 1.16]} y={260} />
       {/* metades do mapa se afastam */}
       {ab < 1 ? (
         <>
