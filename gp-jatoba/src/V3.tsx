@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate,
 import {C, F, FPS, W, H} from './lib';
 import tempos from './tempos3.json';
 import batidas from './batidas.json';
+import {Localizacao} from './Localizacao';
 
 // ================= base =================
 const TOPO = 300;
@@ -892,11 +893,269 @@ function EdsonLocal({t0}: {t0: number}) {
   return <Letras txt="no Hipódromo Lagoa do Jatobá" at={at} st={0.012} style={{fontFamily: F.serif, fontWeight: 900, fontSize: 50, marginTop: 10}} />;
 }
 
+
+// ================= ABERTURA NOVA (0 a 10,85 s) =================
+const extr = (n = 9) =>
+  Array.from({length: n}, (_, i) => `${i + 1}px ${i + 1}px 0 ${i < n - 3 ? C.terra : C.cafe}`).join(', ') + ', 14px 22px 30px rgba(0,0,0,0.55)';
+
+// raios girando atrás da medalha
+const Raios: React.FC<{cx: number; cy: number; op?: number}> = ({cx, cy, op = 0.22}) => {
+  const t = useT();
+  return (
+    <AbsoluteFill
+      style={{
+        opacity: op,
+        mixBlendMode: 'screen',
+        background: `repeating-conic-gradient(from ${t * 12}deg at ${cx}px ${cy}px, rgba(255,214,150,0.9) 0deg 4deg, transparent 4deg 15deg)`,
+        WebkitMaskImage: `radial-gradient(circle at ${cx}px ${cy}px, #000 0, #000 30%, transparent 70%)`,
+      }}
+    />
+  );
+};
+
+// riscos de velocidade passando
+const Velocidade: React.FC<{op?: number; seed: string}> = ({op = 0.3, seed}) => {
+  const t = useT();
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      {Array.from({length: 26}).map((_, i) => {
+        const y = random(`${seed}y${i}`) * H;
+        const w = 160 + random(`${seed}w${i}`) * 420;
+        const v = 1600 + random(`${seed}v${i}`) * 1800;
+        const x = W + 300 - ((random(`${seed}x${i}`) * (W + 900) + t * v) % (W + 900));
+        return <div key={i} style={{position: 'absolute', left: x, top: y, width: w, height: 3, borderRadius: 3, background: `linear-gradient(90deg, transparent, ${i % 3 ? C.creme : C.ouro})`, opacity: op}} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// medalha dourada com o vídeo dentro, anéis girando
+const MCX = 540;
+const MCY = 905;
+const MR = 330;
+const Medalha: React.FC<{cortes: {at: number; el: React.ReactNode}[]}> = ({cortes}) => {
+  const t = useT();
+  const e = prog(t, 0.08, 0.6, back);
+  const atual = cortes.filter((c) => t >= c.at).length - 1;
+  const c = cortes[Math.max(0, atual)];
+  const tk = t - c.at;
+  const punch = 1 + 0.12 * (1 - prog(tk, 0, 0.3));
+  const ticks = Array.from({length: 72});
+  return (
+    <div style={{position: 'absolute', left: MCX - MR - 60, top: MCY - MR - 60, width: (MR + 60) * 2, height: (MR + 60) * 2, transform: `scale(${e}) rotate(${(1 - e) * -40}deg)`}}>
+      <svg width={(MR + 60) * 2} height={(MR + 60) * 2} style={{position: 'absolute', left: 0, top: 0, transform: `rotate(${t * 18}deg)`}}>
+        {ticks.map((_, i) => {
+          const a = (i / ticks.length) * Math.PI * 2;
+          const r1 = MR + 30;
+          const r2 = MR + (i % 6 === 0 ? 56 : 42);
+          return <line key={i} x1={MR + 60 + Math.cos(a) * r1} y1={MR + 60 + Math.sin(a) * r1} x2={MR + 60 + Math.cos(a) * r2} y2={MR + 60 + Math.sin(a) * r2} stroke={C.ouro} strokeWidth={i % 6 === 0 ? 5 : 2.5} />;
+        })}
+      </svg>
+      <svg width={(MR + 60) * 2} height={(MR + 60) * 2} style={{position: 'absolute', left: 0, top: 0, transform: `rotate(${-t * 30}deg)`}}>
+        <circle cx={MR + 60} cy={MR + 60} r={MR + 18} fill="none" stroke={C.creme} strokeWidth={3} strokeDasharray="18 14" opacity={0.8} />
+      </svg>
+      <div style={{position: 'absolute', left: 60, top: 60, width: MR * 2, height: MR * 2, borderRadius: '50%', overflow: 'hidden', border: `10px solid ${C.ouro}`, boxShadow: `0 0 60px rgba(233,184,104,0.5), inset 0 0 40px rgba(0,0,0,0.5)`, background: C.cafe}}>
+        <Sequence from={s2f(c.at)} layout="none" key={atual}>
+          <div style={{position: 'absolute', inset: -10, transform: `scale(${punch})`}}>{c.el}</div>
+        </Sequence>
+      </div>
+    </div>
+  );
+};
+const NaMedalha: React.FC<{src: string; from?: number; ox?: string}> = ({src, from = 0, ox = '50%'}) => (
+  <OffthreadVideo src={staticFile(src)} startFrom={Math.round(from * FPS)} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${ox} 50%`, filter: 'saturate(1.1) contrast(1.06)'}} />
+);
+
+// ingressos das datas
+const Ingresso: React.FC<{dia: string; num: string; at: number}> = ({dia, num, at}) => {
+  const t = useT();
+  const p = prog(t, at, 0.45, back);
+  return (
+    <div
+      style={{
+        width: 250,
+        height: 112,
+        position: 'relative',
+        transform: `perspective(700px) rotateY(${(1 - p) * 100}deg) scale(${0.6 + 0.4 * p})`,
+        opacity: Math.min(1, p * 3),
+        background: `radial-gradient(circle at 0 50%, transparent 16px, ${C.creme} 17px), radial-gradient(circle at 100% 50%, transparent 16px, ${C.creme} 17px)`,
+        backgroundSize: '51% 100%',
+        backgroundPosition: 'left, right',
+        backgroundRepeat: 'no-repeat',
+        boxShadow: '0 14px 30px rgba(0,0,0,0.45)',
+        display: 'flex',
+        alignItems: 'center',
+      }}
+    >
+      <div style={{width: 78, height: '100%', borderRight: `3px dashed ${C.terra}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        <div style={{...rotulo(24, {color: C.terra, letterSpacing: 3}), transform: 'rotate(-90deg)'}}>{dia}</div>
+      </div>
+      <div style={{flex: 1, textAlign: 'center', color: C.cafe, ...cond(96, {lineHeight: 1})}}>{num}</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 8, background: C.ouro}} />
+    </div>
+  );
+};
+
+const Abertura4: React.FC = () => {
+  const t = useT();
+  const d = seg('datas').palavras;
+  const a25 = snap(d['25'] - 0.05);
+  const a26 = snap(d['26'] - 0.05);
+  const a27 = snap(d['27'] - 0.05);
+  const br = prog(t, 0.05, 0.6, back);
+  const vi = prog(t, 0.3, 0.35);
+  return (
+    <AbsoluteFill style={{background: C.cafe, overflow: 'hidden'}}>
+      {/* fundo: a chegada correndo, escurecida e aquecida */}
+      <Tremor em={[0.3, a25, a26, a27]} forca={9}>
+        <Camera dur={4.4} z={[1.35, 1.15]} origin="50% 35%">
+          <Rampa src="video/chegada.mp4" segs={[[0.5, 1.0, 0.4], [1.0, 5.5, 1.6]]} style={{filter: 'brightness(0.42) sepia(0.45) saturate(1.3) blur(2px)'}} />
+        </Camera>
+      </Tremor>
+      <Raios cx={MCX} cy={MCY} />
+      <Listras op={0.05} vel={120} />
+      <Velocidade seed="ab" op={0.28} />
+      <Particulas seed="ab" n={45} op={0.7} />
+      <Medalha
+        cortes={[
+          {at: 0, el: <OffthreadVideo src={staticFile('video/chegada.mp4')} startFrom={20} playbackRate={0.6} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 30%', transform: 'scale(1.6)', transformOrigin: '50% 30%'}} />},
+          {at: a25, el: <NaMedalha src="animais3/cheetara_1.mp4" from={0.3} />},
+          {at: a26, el: <NaMedalha src="animais3/iconic_1.mp4" from={0.2} />},
+          {at: a27, el: <NaMedalha src="animais3/luis_1.mp4" from={0.4} ox="40%" />},
+        ]}
+      />
+      {/* brasão */}
+      <div style={{position: 'absolute', left: MCX - 62, top: TOPO - 8, width: 124, transform: `translateY(${(1 - br) * -200}px) rotate(${(1 - br) * 200}deg) scale(${br})`}}>
+        <Img src={staticFile('logos/hipodromo_lagoa_do_jatoba.png')} style={{width: 124, filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.6))'}} />
+      </div>
+      {/* VI GRANDE PRÊMIO */}
+      <div style={{position: 'absolute', left: ESQ, width: LARG, top: 432, textAlign: 'center', color: C.creme, display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 22}}>
+        <div style={{...cond(120, {color: C.ouro, textShadow: extr()}), transform: `scale(${1 + (1 - vi) * 3})`, opacity: Math.min(1, vi * 3)}}>VI</div>
+        <Letras txt="GRANDE PRÊMIO" at={0.45} st={0.03} style={cond(104, {textShadow: extr()})} modo="bate" />
+      </div>
+      {/* LAGOA DO JATOBÁ */}
+      <div style={{position: 'absolute', left: ESQ - 20, width: LARG + 40, top: 1262, textAlign: 'center', color: C.creme}}>
+        <Letras txt="LAGOA DO JATOBÁ" at={0.7} st={0.03} style={cond(112, {textShadow: extr()})} modo="gira" />
+      </div>
+      {/* ingressos */}
+      <div style={{position: 'absolute', left: ESQ, width: LARG, top: 1392, display: 'flex', justifyContent: 'center', gap: 34}}>
+        <Ingresso dia="SEX" num="25" at={a25} />
+        <Ingresso dia="SÁB" num="26" at={a26} />
+        <Ingresso dia="DOM" num="27" at={a27} />
+      </div>
+      <div style={{position: 'absolute', left: ESQ, width: LARG, top: 1508, textAlign: 'center'}}>
+        <Revela at={snap(d['dezembro'] - 0.05)} d={0.35}>
+          <div style={rotulo(28, {color: C.ouro, letterSpacing: 16})}>DEZEMBRO</div>
+        </Revela>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// mapa: cerca de 3,5 s até o hipódromo
+const COORD = '6°03\'12"S  ·  39°04\'08"W';
+const Mapa4: React.FC<{t0: number}> = ({t0}) => {
+  const t = useT();
+  const l = seg('local').palavras;
+  const q = l['chelou'] - t0 - 0.12;
+  const hip = l['lagoa'] - t0 - 0.1;
+  const pin = prog(t, hip - 0.35, 0.5, back);
+  const typed = Math.floor(interpolate(t, [0.6, 1.6], [0, COORD.length], cl));
+  const sai = prog(t, 3.3, 0.2, Easing.in(Easing.cubic));
+  const PX = 525;
+  const PY = 1090;
+  return (
+    <AbsoluteFill style={{background: C.cafe, overflow: 'hidden'}}>
+      <AbsoluteFill style={{transform: `scale(${1 + sai * 0.8})`, filter: sai > 0 ? `blur(${sai * 14}px)` : undefined}}>
+        <Localizacao speed={1.7} rotulos={false} />
+        <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(22,12,5,0.7), rgba(22,12,5,0) 30%, rgba(22,12,5,0) 65%, rgba(22,12,5,0.7))'}} />
+        {/* pino no hipódromo */}
+        {[0, 1, 2].map((i) => {
+          const st = hip + 0.1 + i * 0.3;
+          if (t < st) return null;
+          const p = ((t - st) % 0.9) / 0.9;
+          return <div key={i} style={{position: 'absolute', left: PX - 110 * p - 10, top: PY - 30 * p - 4, width: 220 * p + 20, height: 60 * p + 8, borderRadius: '50%', border: `5px solid ${C.ouro}`, opacity: 1 - p}} />;
+        })}
+        <div style={{position: 'absolute', left: PX - 45, top: PY - 116, transform: `translateY(${(1 - pin) * -400}px)`, opacity: Math.min(1, pin * 3)}}>
+          <svg width={90} height={117} viewBox="0 0 40 52" style={{filter: 'drop-shadow(0 8px 14px rgba(20,10,4,0.7))'}}>
+            <path d="M20 1C9.5 1 1 9.4 1 19.8 1 33.5 20 51 20 51s19-17.5 19-31.2C39 9.4 30.5 1 20 1z" fill={C.ouro} />
+            <circle cx="20" cy="19.5" r="7.5" fill={C.cafe} />
+          </svg>
+        </div>
+        {/* cartão do local, abre ao lado do pino */}
+        <div style={{position: 'absolute', left: PX - 330, width: 660, top: PY + 40, textAlign: 'center', color: C.creme, textShadow: sombra}}>
+          <Revela at={hip + 0.05} d={0.4}>
+            <div style={{padding: '12px 26px 10px', background: 'rgba(22,12,5,0.82)', borderTop: `5px solid ${C.ouro}`}}>
+              <div style={rotulo(26, {color: C.ouro})}>HIPÓDROMO</div>
+              <div style={cond(66)}>LAGOA DO JATOBÁ</div>
+            </div>
+          </Revela>
+        </div>
+      </AbsoluteFill>
+      {/* topo: localização */}
+      <Bloco top={TOPO}>
+        <Revela at={0.05} d={0.35}>
+          <div style={rotulo(32, {color: C.ouro})}>LOCALIZAÇÃO</div>
+        </Revela>
+        <Letras txt="QUIXELÔ · CEARÁ" at={q} st={0.025} style={cond(116, {textShadow: extr(7)})} modo="bate" />
+        <div style={{marginTop: 14, display: 'inline-block', padding: '6px 18px', background: 'rgba(22,12,5,0.7)', borderRadius: 8, fontFamily: F.sans, fontWeight: 700, fontSize: 32, letterSpacing: 3, opacity: t > 0.55 ? 1 : 0}}>
+          {COORD.slice(0, typed)}
+          <span style={{opacity: Math.floor(t * 4) % 2 ? 1 : 0, color: C.ouro}}>|</span>
+        </div>
+      </Bloco>
+      <Cantos x={50} y={TOPO - 30} w={980} h={1270} at={0.05} />
+    </AbsoluteFill>
+  );
+};
+
+// pista lotada + cartão do hipódromo
+const Hipodromo4: React.FC<{t0: number}> = ({t0}) => {
+  const t = useT();
+  const l = seg('local').palavras;
+  const h = l['hipódromo'] - t0 - 0.12;
+  const d = l['diássis'] - t0 - 0.1;
+  const ent = prog(t, 0, 0.35);
+  const card = prog(t, h - 0.15, 0.4);
+  return (
+    <AbsoluteFill style={{background: C.cafe, overflow: 'hidden'}}>
+      <AbsoluteFill style={{transform: `scale(${1.5 - 0.5 * ent})`, filter: ent < 1 ? `blur(${(1 - ent) * 14}px)` : undefined}}>
+        <Camera dur={2.95} z={[1.08, 1.2]} x={[40, -40]} origin="45% 45%">
+          <Vid src="video/torcida_a.mp4" from={1} />
+        </Camera>
+      </AbsoluteFill>
+      <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(22,12,5,0.35), rgba(22,12,5,0) 25%, rgba(22,12,5,0) 52%, rgba(22,12,5,0.8) 75%)'}} />
+      <Velocidade seed="hp" op={0.18} />
+      <Particulas seed="hp" n={30} op={0.6} />
+      <div style={{position: 'absolute', left: 50, top: 1150, width: 980, height: 370, background: 'rgba(22,12,5,0.84)', clipPath: `inset(0 ${(1 - card) * 100}% 0 0)`}}>
+        <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 12, background: C.ouro, transform: `scaleY(${card})`}} />
+      </div>
+      <div style={{position: 'absolute', left: 100, top: 1182, width: 900, color: C.creme, textShadow: sombra}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
+          <div style={{transform: `scale(${prog(t, h, 0.4, back)})`}}>
+            <svg width={44} height={57} viewBox="0 0 40 52">
+              <path d="M20 1C9.5 1 1 9.4 1 19.8 1 33.5 20 51 20 51s19-17.5 19-31.2C39 9.4 30.5 1 20 1z" fill={C.ouro} />
+              <circle cx="20" cy="19.5" r="7.5" fill={C.cafe} />
+            </svg>
+          </div>
+          <Letras txt="HIPÓDROMO" at={h} st={0.02} style={rotulo(40, {color: C.ouro})} />
+        </div>
+        <Letras txt="DIASSIS FERREIRA LIMA" at={d} st={0.02} style={cond(98, {marginTop: 8, textShadow: extr(6)})} modo="bate" />
+        <div style={{marginTop: 16}}>
+          <Linha at={d + 0.4} w={420} centro={false} />
+        </div>
+        <div style={{...rotulo(30, {marginTop: 16}), opacity: prog(t, d + 0.55, 0.3)}}>QUIXELÔ · CEARÁ</div>
+      </div>
+      <Cantos x={50} y={TOPO - 30} w={980} h={1270} at={0.05} />
+    </AbsoluteFill>
+  );
+};
+
 // ================= linha do tempo =================
 type Corte = [number, number, React.FC<{t0: number}>];
 const CORTES: Corte[] = [
-  [0, 4.4, Abertura],
-  [4.4, 10.85, Local],
+  [0, 4.4, Abertura4],
+  [4.4, 7.9, Mapa4],
+  [7.9, 10.85, Hipodromo4],
   [10.85, 15.3, Chaves],
   [15.3, ANI0, MustGo],
   ...FICHAS.map((f, i) => [ANI0 + i * AD, ANI0 + (i + 1) * AD, () => <Animal f={f} idx={i} />] as Corte),

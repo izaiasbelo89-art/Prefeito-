@@ -44,7 +44,7 @@ const W = 1080, H = 1920;
 const fade = (f: number, a: number, b: number, c: number, d: number) =>
   interpolate(f, [a, b, c, d], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-export const Localizacao: React.FC<{speed?: number}> = ({speed = 1}) => {
+export const Localizacao: React.FC<{speed?: number; rotulos?: boolean}> = ({speed = 1, rotulos = true}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = (frame / fps) * speed;
@@ -81,11 +81,11 @@ export const Localizacao: React.FC<{speed?: number}> = ({speed = 1}) => {
   const sw = 4.5 / zoom;
 
   // ---------- rótulos no terreno ----------
-  const qOp = fade(t, 0.5, 1.4, 2.9, 3.6);
+  const qOp = rotulos ? fade(t, 0.5, 1.4, 2.9, 3.6) : 0;
   const qRise = interpolate(t, [0.5, 1.6], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
-  const hOp = interpolate(t, [5.2, 6.1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const hOp = rotulos ? interpolate(t, [5.2, 6.1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
   const hReveal = interpolate(t, [5.2, 6.6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
-  const dOp = interpolate(t, [6.2, 6.9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const dOp = rotulos ? interpolate(t, [6.2, 6.9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
 
   const layer = (l: (typeof map.layers)[number], op: number, feather: number) => (
     <Img
