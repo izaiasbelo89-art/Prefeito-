@@ -4,7 +4,7 @@ import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring,
 import {F, FPS, W, H} from './lib';
 import BR from './brasao.json';
 import MP from './mapa5.json';
-import {CORTES, VARRE, XADREZ, Varredura, Chegada as Xadrez, Acabamento, DURACAO_V3} from './V3';
+import {CORTES, VARRE, XADREZ, Varredura, Chegada as Xadrez, Acabamento, DURACAO_V3, FICHAS, ANI0, AD} from './V3';
 
 export const DURACAO_V5 = DURACAO_V3;
 // marca d'água: brasão fixo no canto superior direito
@@ -356,6 +356,38 @@ const Cena6: React.FC = () => {
   );
 };
 
+// fila dos competidores: o atual em destaque, os próximos já esperando embaixo para ler
+const CURTO: Record<string, string> = {cheetara: 'CHEETARA', iconic: 'ICONIC', cleopatra: 'CLEOPATRA', luiz: 'LUIZ FHSP', it: 'IT', luis: 'LUIS'};
+const Fila: React.FC = () => {
+  const t = useT();
+  const fim = ANI0 + FICHAS.length * AD;
+  const cw = 160, gap = 8, ch = 206, c = 22;
+  const x0 = (W - (FICHAS.length * cw + (FICHAS.length - 1) * gap)) / 2;
+  const atual = Math.min(FICHAS.length - 1, Math.floor((t - ANI0) / AD));
+  return (
+    <div style={{position: 'absolute', left: 0, top: 1556, width: W, height: ch + 40}}>
+      {FICHAS.map((fi, i) => {
+        const ent = mola(t, ANI0 + 0.15 + i * 0.06, {damping: 12, stiffness: 180, mass: 0.6});
+        const sai = interpolate(t, [fim - 0.35 + i * 0.03, fim - 0.1 + i * 0.03], [0, 1], cl);
+        const vez = mola(t, ANI0 + i * AD, {damping: 11, stiffness: 200, mass: 0.6}) * (i <= atual ? 1 : 0);
+        const ja = i < atual;
+        const destaque = i === atual ? vez : 0;
+        const y = (1 - ent) * 320 + sai * 320 - destaque * 18;
+        return (
+          <div key={fi.id} style={{position: 'absolute', left: x0 + i * (cw + gap), top: 0, width: cw, height: ch, transform: `translateY(${y}px) scale(${1 + destaque * 0.08})`, transformOrigin: '50% 100%', opacity: ja ? 0.42 : 1}}>
+            <div style={{position: 'absolute', inset: 0, background: i === atual ? OURO : 'rgba(7,13,28,0.82)', clipPath: `polygon(${c}px 0, 100% 0, 100% calc(100% - ${c}px), calc(100% - ${c}px) 100%, 0 100%, 0 ${c}px)`}} />
+            <div style={{position: 'absolute', left: 5, top: 5, width: cw - 10, height: 140, overflow: 'hidden', clipPath: `polygon(${c - 4}px 0, 100% 0, 100% 100%, 0 100%, 0 ${c - 4}px)`}}>
+              <Img src={staticFile(`fila/${fi.id}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: ja ? 'grayscale(1)' : undefined}} />
+            </div>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 148, textAlign: 'center', ...letra(CURTO[fi.id].length > 8 ? 30 : 34, i === atual ? NAVY : CREME, {textShadow: 'none', lineHeight: 1})}}>{CURTO[fi.id]}</div>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 180, textAlign: 'center', fontFamily: F.cond, fontWeight: 800, fontSize: 20, letterSpacing: 3, color: i === atual ? NAVY : OURO}}>CHAVE {fi.chave}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 const Marca: React.FC = () => (
   <div style={{position: 'absolute', left: MARCA.x, top: MARCA.y, width: MARCA.w, opacity: 0.95}}>
     <Img src={staticFile('logos/hipodromo_lagoa_do_jatoba.png')} style={{width: MARCA.w, filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.55))'}} />
@@ -394,6 +426,7 @@ export const VideoV5: React.FC = () => (
     <Janela a={10.588} b={12.4}><Corte at={10.588}><Cena5 /></Corte></Janela>
     <Janela a={12.098} b={15.6}><Corte at={12.098} dir={-1}><Cena6 /></Corte></Janela>
     <Janela a={T_V3} b={999}><Corte at={T_V3}><Continua /></Corte></Janela>
+    <Janela a={ANI0} b={ANI0 + FICHAS.length * AD}><Fila /></Janela>
     <Janela a={1.5} b={999}><Marca /></Janela>
     <Audio src={staticFile('audio/abertura5.wav')} />
   </AbsoluteFill>

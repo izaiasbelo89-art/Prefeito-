@@ -462,7 +462,7 @@ const MustGo: React.FC<{t0: number}> = ({t0}) => {
 
 // ================= 5. ANIMAIS: 2,5 s cada, dois ângulos, card de competidor =================
 type Ficha = {id: string; seg: SegKey; chave: string; nome: string; filiacao: string; rep: string; treinador: string};
-const FICHAS: Ficha[] = [
+export const FICHAS: Ficha[] = [
   {id: 'cheetara', seg: 'cheetara', chave: '01', nome: 'CHEETARA REASON WCP', filiacao: 'Must Go Reason SA x Princess Kremlin H2C (Kremlin Daring)', rep: 'Stud Canaã / Juju do Peixe / IP Ranch', treinador: 'Ninha'},
   {id: 'iconic', seg: 'iconic', chave: '01', nome: 'ICONIC REASON', filiacao: 'Must Go Reason SA x Jet Opener For Me (Corona For Me)', rep: 'Stud Canaã / Juju do Peixe / IP Ranch', treinador: 'Ninha'},
   {id: 'cleopatra', seg: 'cleopatra', chave: '02', nome: 'CLEOPATRA REASON', filiacao: 'Must Go Reason SA x Ipanema Jess DRB (Gold Medal Jess)', rep: 'Stud Favela', treinador: 'Leonardo (Leleco)'},
@@ -470,8 +470,8 @@ const FICHAS: Ficha[] = [
   {id: 'it', seg: 'it', chave: '04', nome: 'IT REASON', filiacao: 'Must Go Reason SA x Viva Granite (Granite Lake)', rep: 'Stud Maximo / NR Assessoria', treinador: 'T. Cunha'},
   {id: 'luis', seg: 'luis', chave: '05', nome: 'LUIS REASON', filiacao: 'Must Go Reason SA x Aruna Stone Manata (SC Chiseled In Stone)', rep: 'Sony Nunes', treinador: 'Edilson / Berg'},
 ];
-const ANI0 = 19.2;
-const AD = 2.5;
+export const ANI0 = 19.2;
+export const AD = 2.5;
 const JX = 70;
 const JY = 300;
 const JW = 940;

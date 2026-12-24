@@ -21,6 +21,13 @@ SEG = [
 TOTAL = 74.6
 voz = np.zeros((int(SR * (TOTAL + 1)), 2), np.float32)
 tempos = {}
+# "IT" em inglês: tira o "ê" que vem depois do "t" (fala "í-tê" -> "ít"), com emenda curta; palavras seguintes adiantam
+C0, C1 = 25.89, 25.985
+i0, i1 = int((C0 + OFF) * SR), int((C1 + OFF) * SR)
+xf = int(0.008 * SR)
+w_ = np.linspace(0, 1, xf)[:, None]
+voz_src = np.concatenate([voz_src[:i0], voz_src[i0:i0 + xf] * (1 - w_) + voz_src[i1:i1 + xf] * w_, voz_src[i1 + xf:]])
+W = [[a - (C1 - C0) if a >= C1 - 0.01 else a, b - (C1 - C0) if b >= C1 - 0.01 else min(b, C0), w] for a, b, w in W]
 mono = voz_src.mean(1)
 env = np.sqrt(np.convolve(mono ** 2, np.ones(480) / 480, mode='same'))  # janela de 10 ms
 def quieto(a, b):  # instante mais silencioso entre a e b (segundos da narração)
