@@ -1,6 +1,6 @@
 # Áudio da abertura v5: narração+trilha do V3 (0–12 s, sem cortar frase dentro do trecho) + som próprio em cada entrada
 import subprocess, numpy as np
-SR = 48000; DUR = 12.0; N = int(DUR * SR)
+SR = 48000; DUR = 74.6; N = int(DUR * SR)
 SFX = '/home/user/Prefeito-/eventos-cantores/media/audio/sfx'
 def load(p, ch=1):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
@@ -37,9 +37,12 @@ poe(golpe(110, 0.03), 7.872, 0.6); poe(tique(), 8.173, 0.4)
 for t in (8.777, 9.381, 9.985, 10.286): poe(golpe(), t, 0.55)
 poe(golpe(110, 0.03), 10.588, 0.6)
 poe(boom, 10.89, 0.85); poe(golpe(), 11.192, 0.6)
+poe(golpe(110, 0.03), 12.098, 0.6); poe(boom, 12.098, 0.7); poe(golpe(), 12.701, 0.6)
+poe(golpe(110, 0.03), 13.909, 0.6); poe(boom, 14.211, 0.7); poe(golpe(), 14.512, 0.6)
+poe(golpe(110, 0.03), 15.3, 0.6)
 base = load('/home/user/Prefeito-/gp-jatoba/public/audio/narracao_v3.wav', 2)[:N]
+N2 = len(base); fx = fx[:N2]
 mix = base + fx[:, None] * 0.45
-mix[-int(0.25 * SR):] *= np.linspace(1, 0.6, int(0.25 * SR))[:, None]
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'alimiter=limit=0.95',
                 '/home/user/Prefeito-/gp-jatoba/public/audio/abertura5.wav'], input=np.clip(mix, -1, 1).astype(np.float32).tobytes(), check=True)
 print('ok')

@@ -251,7 +251,7 @@ const TextoVideo: React.FC<{children: React.ReactNode; video: React.ReactNode; f
 );
 
 // transição: faixas diagonais da identidade varrendo a tela (cobre o corte)
-const Varredura: React.FC = () => {
+export const Varredura: React.FC = () => {
   const t = useT();
   const cores = [C.terra, C.ouro, C.creme];
   return (
@@ -266,7 +266,7 @@ const Varredura: React.FC = () => {
 };
 
 // transição: faixa quadriculada de linha de chegada
-const Chegada: React.FC = () => {
+export const Chegada: React.FC = () => {
   const t = useT();
   const p = interpolate(t, [0, 0.45], [0, 1], {...cl, easing: Easing.bezier(0.6, 0, 0.4, 1)});
   return (
@@ -290,7 +290,7 @@ const Chegada: React.FC = () => {
 };
 
 // acabamento: granulação + vinheta
-const Acabamento: React.FC = () => {
+export const Acabamento: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
@@ -1145,7 +1145,7 @@ const Hipodromo4: React.FC<{t0: number}> = ({t0}) => {
 
 // ================= linha do tempo =================
 type Corte = [number, number, React.FC<{t0: number}>];
-const CORTES: Corte[] = [
+export const CORTES: Corte[] = [
   [0, 4.4, Abertura4],
   [4.4, 7.9, Mapa4],
   [7.9, 10.85, Hipodromo4],
@@ -1166,8 +1166,8 @@ const CORTES: Corte[] = [
   [66.4, tempos.total, Final],
 ];
 // transições desenhadas (centradas no corte)
-const VARRE = [ANI0, 34.2, 55.3, 66.4];
-const XADREZ = [10.85, 45.85];
+export const VARRE = [ANI0, 34.2, 55.3, 66.4];
+export const XADREZ = [10.85, 45.85];
 
 export const DURACAO_V3 = s2f(tempos.total);
 export const VideoV3: React.FC = () => (

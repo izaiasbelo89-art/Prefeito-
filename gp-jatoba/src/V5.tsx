@@ -4,8 +4,11 @@ import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring,
 import {F, FPS, W, H} from './lib';
 import BR from './brasao.json';
 import MP from './mapa5.json';
+import {CORTES, VARRE, XADREZ, Varredura, Chegada as Xadrez, Acabamento, DURACAO_V3} from './V3';
 
-export const DURACAO_V5 = 12 * FPS;
+export const DURACAO_V5 = DURACAO_V3;
+// marca d'água: brasão fixo no canto superior direito
+const MARCA = {w: 150, x: W - 46 - 150, y: 64};
 const f = (s: number) => Math.round(s * FPS);
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const NAVY = '#070d1c';
@@ -106,8 +109,10 @@ const Cena1: React.FC = () => {
   const t = useT();
   // brasão: desenha no centro (0–0,9), sobe e diminui na batida
   const sb = mola(t, 0.929, {damping: 14, stiffness: 160, mass: 0.7});
-  const bw = 440 - 250 * sb;
-  const by = 960 - (BR.h * (440 / BR.w)) / 2 + (250 - (960 - (BR.h * (440 / BR.w)) / 2)) * sb;
+  const bw = 440 - (440 - MARCA.w) * sb;
+  const y0 = 960 - (BR.h * (440 / BR.w)) / 2;
+  const by = y0 + (MARCA.y - y0) * sb;
+  const bx = (W / 2 - 220) + (MARCA.x - (W / 2 - 220)) * sb;
   // risco de luz diagonal (0,62–0,95) que revela o cavalo
   const rp = interpolate(t, [0.62, 0.95], [0, 1], {...cl, easing: Easing.bezier(0.6, 0, 0.3, 1)});
   const D = 760;
@@ -130,9 +135,11 @@ const Cena1: React.FC = () => {
           <polygon points={`${rx + D - 160},0 ${rx + D},0 ${rx},${H} ${rx - 160},${H}`} fill="url(#risco)" />
         </svg>
       ) : null}
-      <div style={{position: 'absolute', left: W / 2 - bw / 2, top: by}}>
-        <BrasaoLinha t={t} w={bw} />
-      </div>
+      {t < 1.5 ? (
+        <div style={{position: 'absolute', left: bx, top: by}}>
+          <BrasaoLinha t={t} w={bw} />
+        </div>
+      ) : null}
       {/* VI gigante */}
       <div style={{position: 'absolute', left: 0, right: 0, top: 1000, display: 'flex', justifyContent: 'center', transform: `translateX(${drift}px)`}}>
         <Bate at={1.231} de={2.6}>
@@ -319,6 +326,60 @@ const Cena5: React.FC = () => {
   );
 };
 
+// ================= CENA 6: 12,1–15,3 — 6 competidores, 300 metros =================
+const Cena6: React.FC = () => {
+  const t = useT();
+  const b = t >= 13.909;
+  return (
+    <AbsoluteFill>
+      <Fundo src="luiz" de={12.0} dur={2.0} zoom={[1.06, 1.14]} y={-60} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 820, display: 'flex', justifyContent: 'center', transform: `translateX(${(t - 12.5) * -14}px)`}}>
+        <Bate at={12.098} de={2.8}><Inclina><div style={letra(720, OURO, {lineHeight: 0.74})}>6</div></Inclina></Bate>
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1380, display: 'flex', justifyContent: 'center', transform: `translateX(${(t - 12.5) * 10}px)`}}>
+        <Sobe at={12.701}><Inclina><div style={letra(180)}>COMPETIDORES</div></Inclina></Sobe>
+      </div>
+      {b ? (
+        <Corte at={13.909} dir={-1}>
+          <AbsoluteFill>
+            <Fundo src="corrida" de={13.85} dur={1.6} zoom={[1.12, 1.22]} />
+            <div style={{position: 'absolute', left: 0, right: 0, top: 640, display: 'flex', justifyContent: 'center', transform: `translateX(${(t - 14.3) * -14}px)`}}>
+              <Bate at={14.211} de={2.6}><Inclina><div style={letra(470, OURO, {lineHeight: 0.76})}>300</div></Inclina></Bate>
+            </div>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 1030, display: 'flex', justifyContent: 'center', transform: `translateX(${(t - 14.3) * 10}px)`}}>
+              <Sobe at={14.512}><Inclina><div style={letra(230)}>METROS</div></Inclina></Sobe>
+            </div>
+          </AbsoluteFill>
+        </Corte>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+const Marca: React.FC = () => (
+  <div style={{position: 'absolute', left: MARCA.x, top: MARCA.y, width: MARCA.w, opacity: 0.95}}>
+    <Img src={staticFile('logos/hipodromo_lagoa_do_jatoba.png')} style={{width: MARCA.w, filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.55))'}} />
+  </div>
+);
+
+const T_V3 = 15.3; // daqui em diante segue o V3 aprovado
+const Continua: React.FC = () => (
+  <AbsoluteFill>
+    {CORTES.filter(([a]) => a >= T_V3).map(([a, b, Cena], i) => (
+      <Sequence key={i} from={f(a)} durationInFrames={f(b) - f(a)}>
+        <Cena t0={a} />
+      </Sequence>
+    ))}
+    {VARRE.filter((a) => a > T_V3).map((a) => (
+      <Sequence key={`v${a}`} from={f(a) - 8} durationInFrames={20}><Varredura /></Sequence>
+    ))}
+    {XADREZ.filter((a) => a > T_V3).map((a) => (
+      <Sequence key={`x${a}`} from={f(a) - 7} durationInFrames={15}><Xadrez /></Sequence>
+    ))}
+    <Acabamento />
+  </AbsoluteFill>
+);
+
 const Janela: React.FC<{a: number; b: number; children: React.ReactNode}> = ({a, b, children}) => {
   const t = useT();
   return t >= a && t < b ? <AbsoluteFill>{children}</AbsoluteFill> : null;
@@ -330,7 +391,10 @@ export const VideoV5: React.FC = () => (
     <Janela a={2.45} b={4.3}><Corte at={2.45}><Cena2 /></Corte></Janela>
     <Janela a={3.947} b={7.9}><Corte at={3.947} dir={-1}><Cena3 /></Corte></Janela>
     <Janela a={7.872} b={10.9}><Cena4 /></Janela>
-    <Janela a={10.588} b={12.1}><Corte at={10.588}><Cena5 /></Corte></Janela>
+    <Janela a={10.588} b={12.4}><Corte at={10.588}><Cena5 /></Corte></Janela>
+    <Janela a={12.098} b={15.6}><Corte at={12.098} dir={-1}><Cena6 /></Corte></Janela>
+    <Janela a={T_V3} b={999}><Corte at={T_V3}><Continua /></Corte></Janela>
+    <Janela a={1.5} b={999}><Marca /></Janela>
     <Audio src={staticFile('audio/abertura5.wav')} />
   </AbsoluteFill>
 );

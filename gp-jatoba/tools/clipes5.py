@@ -9,6 +9,8 @@ C = {  # nome: (fonte, início, duração na fonte, velocidade)
     'troca':  (A(4), 4.0, 0.80, 0.5),
     'pista':  (f'{PUB}/video/torcida_a.mp4', 0.3, 2.1, 0.6),
     'chaves': (A(2), 39.0, 0.75, 0.5),
+    'luiz':   (A(5), 19.2, 0.95, 0.5),
+    'corrida': (f'{PUB}/video/chegada.mp4', 0.3, 1.0, 0.6),
 }
 for n, (src, t0, d, vel) in C.items():
     if sys.argv[1:] and n not in sys.argv[1:]: continue
