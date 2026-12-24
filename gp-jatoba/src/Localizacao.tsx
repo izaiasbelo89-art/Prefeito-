@@ -248,3 +248,27 @@ export const Localizacao: React.FC<{speed?: number; rotulos?: boolean}> = ({spee
     </AbsoluteFill>
   );
 };
+
+// posição do hipódromo na tela no instante t (segundos do mapa, já com a velocidade aplicada)
+export const hipNaTela = (t: number) => {
+  const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+  const travel = interpolate(t, [1.2, 5.4], [0, 1], {...c, easing: ease});
+  const onRoad = smoothAlong(travel * 0.97);
+  const settle = interpolate(t, [4.4, 5.8], [0, 1], {...c, easing: ease});
+  const endC = [HIP[0] + 10, HIP[1] + 40 + interpolate(t, [5.8, 8], [0, -110], c)];
+  const cx = onRoad[0] + (endC[0] - onRoad[0]) * settle;
+  const cy = onRoad[1] + (endC[1] - onRoad[1]) * settle;
+  const zoom = Math.exp(interpolate(t, [0, 1.4, 4.2, 5.7, 8], [Math.log(0.075), Math.log(0.1), Math.log(0.5), Math.log(1.45), Math.log(1.75)], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)}));
+  const tilt = (interpolate(t, [0, 1.4, 4.2, 5.7, 8], [8, 30, 46, 56, 60], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)}) * Math.PI) / 180;
+  const rot = (interpolate(t, [0, 1.6, 4.2, 5.7, 8], [-14, -4, 2, TRACK_ROT, TRACK_ROT + 4], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)}) * Math.PI) / 180;
+  const px = (HIP[0] - cx) * zoom;
+  const py = (HIP[1] - cy) * zoom;
+  const x1 = px * Math.cos(rot) - py * Math.sin(rot);
+  const y1 = px * Math.sin(rot) + py * Math.cos(rot);
+  const y2 = y1 * Math.cos(tilt);
+  const z = y1 * Math.sin(tilt);
+  const k = 1500 / (1500 - z);
+  const ox = W / 2;
+  const oy = H * 0.36;
+  return [ox + (W / 2 + x1 - ox) * k, oy + (H * 0.6 + y2 - oy) * k];
+};

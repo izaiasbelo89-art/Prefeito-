@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate,
 import {C, F, FPS, W, H} from './lib';
 import tempos from './tempos3.json';
 import batidas from './batidas.json';
-import {Localizacao} from './Localizacao';
+import {Localizacao, hipNaTela} from './Localizacao';
 
 // ================= base =================
 const TOPO = 300;
@@ -1012,10 +1012,6 @@ const Abertura4: React.FC = () => {
           <Rampa src="video/chegada.mp4" segs={[[0.5, 1.0, 0.4], [1.0, 5.5, 1.6]]} style={{filter: 'brightness(0.42) sepia(0.45) saturate(1.3) blur(2px)'}} />
         </Camera>
       </Tremor>
-      <Raios cx={MCX} cy={MCY} />
-      <Listras op={0.05} vel={120} />
-      <Velocidade seed="ab" op={0.28} />
-      <Particulas seed="ab" n={45} op={0.7} />
       <Medalha
         cortes={[
           {at: 0, el: <OffthreadVideo src={staticFile('video/chegada.mp4')} startFrom={20} playbackRate={0.6} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 30%', transform: 'scale(1.6)', transformOrigin: '50% 30%'}} />},
@@ -1059,11 +1055,10 @@ const Mapa4: React.FC<{t0: number}> = ({t0}) => {
   const l = seg('local').palavras;
   const q = l['chelou'] - t0 - 0.12;
   const hip = l['lagoa'] - t0 - 0.1;
-  const pin = prog(t, hip - 0.35, 0.5, back);
+  const pin = prog(t, 2.55, 0.45, back);
   const typed = Math.floor(interpolate(t, [0.6, 1.6], [0, COORD.length], cl));
   const sai = prog(t, 3.3, 0.2, Easing.in(Easing.cubic));
-  const PX = 525;
-  const PY = 1090;
+  const [PX, PY] = hipNaTela(t * 1.7);
   return (
     <AbsoluteFill style={{background: C.cafe, overflow: 'hidden'}}>
       <AbsoluteFill style={{transform: `scale(${1 + sai * 0.8})`, filter: sai > 0 ? `blur(${sai * 14}px)` : undefined}}>
@@ -1071,7 +1066,7 @@ const Mapa4: React.FC<{t0: number}> = ({t0}) => {
         <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(22,12,5,0.7), rgba(22,12,5,0) 30%, rgba(22,12,5,0) 65%, rgba(22,12,5,0.7))'}} />
         {/* pino no hipódromo */}
         {[0, 1, 2].map((i) => {
-          const st = hip + 0.1 + i * 0.3;
+          const st = 2.85 + i * 0.3;
           if (t < st) return null;
           const p = ((t - st) % 0.9) / 0.9;
           return <div key={i} style={{position: 'absolute', left: PX - 110 * p - 10, top: PY - 30 * p - 4, width: 220 * p + 20, height: 60 * p + 8, borderRadius: '50%', border: `5px solid ${C.ouro}`, opacity: 1 - p}} />;
@@ -1084,7 +1079,7 @@ const Mapa4: React.FC<{t0: number}> = ({t0}) => {
         </div>
         {/* cartão do local, abre ao lado do pino */}
         <div style={{position: 'absolute', left: PX - 330, width: 660, top: PY + 40, textAlign: 'center', color: C.creme, textShadow: sombra}}>
-          <Revela at={hip + 0.05} d={0.4}>
+          <Revela at={Math.max(hip, 2.9)} d={0.4}>
             <div style={{padding: '12px 26px 10px', background: 'rgba(22,12,5,0.82)', borderTop: `5px solid ${C.ouro}`}}>
               <div style={rotulo(26, {color: C.ouro})}>HIPÓDROMO</div>
               <div style={cond(66)}>LAGOA DO JATOBÁ</div>
@@ -1124,8 +1119,6 @@ const Hipodromo4: React.FC<{t0: number}> = ({t0}) => {
         </Camera>
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(22,12,5,0.35), rgba(22,12,5,0) 25%, rgba(22,12,5,0) 52%, rgba(22,12,5,0.8) 75%)'}} />
-      <Velocidade seed="hp" op={0.18} />
-      <Particulas seed="hp" n={30} op={0.6} />
       <div style={{position: 'absolute', left: 50, top: 1150, width: 980, height: 370, background: 'rgba(22,12,5,0.84)', clipPath: `inset(0 ${(1 - card) * 100}% 0 0)`}}>
         <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 12, background: C.ouro, transform: `scaleY(${card})`}} />
       </div>
