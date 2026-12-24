@@ -10,26 +10,26 @@ import {CORTES, VARRE, XADREZ, Varredura, Chegada as Xadrez, Acabamento, DURACAO
 export const DURACAO_V5 = DURACAO_V3;
 // marca d'água: brasão fixo no canto superior direito
 const MARCA = {w: 150, x: W - 46 - 150, y: 64};
-const f = (s: number) => Math.round(s * FPS);
-const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const NAVY = '#070d1c';
-const CREME = '#F3E7CF';
-const OURO = '#F2B632';
+export const f = (s: number) => Math.round(s * FPS);
+export const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const NAVY = '#070d1c';
+export const CREME = '#F3E7CF';
+export const OURO = '#F2B632';
 const SK = -11; // inclinação da letra
-const useT = () => useCurrentFrame() / FPS;
+export const useT = () => useCurrentFrame() / FPS;
 
 // mola: entra rápido, passa do ponto e assenta
-const mola = (t: number, at: number, cfg = {damping: 11, stiffness: 190, mass: 0.6}) =>
+export const mola = (t: number, at: number, cfg = {damping: 11, stiffness: 190, mass: 0.6}) =>
   spring({frame: Math.round((t - at) * FPS), fps: FPS, config: cfg});
 const easeIO = Easing.bezier(0.65, 0, 0.35, 1);
 
-const letra = (size: number, cor = CREME, x: React.CSSProperties = {}): React.CSSProperties => ({
+export const letra = (size: number, cor = CREME, x: React.CSSProperties = {}): React.CSSProperties => ({
   fontFamily: F.cond, fontWeight: 900, fontSize: size, lineHeight: 0.84, color: cor, whiteSpace: 'nowrap',
   textTransform: 'uppercase', letterSpacing: size * -0.005, textShadow: '0 10px 40px rgba(0,0,0,0.45)', ...x,
 });
 
 // fundo: vídeo real em tela cheia, escurecido ~50%, com leve aproximação contínua
-const Fundo: React.FC<{src: string; de: number; zoom?: [number, number]; dur?: number; y?: number}> = ({src, de, zoom = [1.04, 1.12], dur = 3, y = 0}) => {
+export const Fundo: React.FC<{src: string; de: number; zoom?: [number, number]; dur?: number; y?: number}> = ({src, de, zoom = [1.04, 1.12], dur = 3, y = 0}) => {
   const t = useT();
   const k = Math.max(interpolate(t, [de, de + dur], zoom, cl), 1 + (2 * Math.abs(y)) / H + 0.01); // nunca deixa borda vazia
   return (
@@ -44,7 +44,7 @@ const Fundo: React.FC<{src: string; de: number; zoom?: [number, number]; dur?: n
 };
 
 // corte diagonal: a cena nova entra por uma máscara inclinada com fio dourado na borda
-const Corte: React.FC<{at: number; dur?: number; children: React.ReactNode; dir?: 1 | -1}> = ({at, dur = 0.28, children, dir = 1}) => {
+export const Corte: React.FC<{at: number; dur?: number; children: React.ReactNode; dir?: 1 | -1}> = ({at, dur = 0.28, children, dir = 1}) => {
   const t = useT();
   if (t < at) return null;
   const p = interpolate(t, [at, at + dur], [0, 1], {...cl, easing: Easing.bezier(0.7, 0, 0.2, 1)});
@@ -64,7 +64,7 @@ const Corte: React.FC<{at: number; dur?: number; children: React.ReactNode; dir?
 };
 
 // texto que sobe de dentro de uma máscara
-const Sobe: React.FC<{at: number; children: React.ReactNode; style?: React.CSSProperties}> = ({at, children, style}) => {
+export const Sobe: React.FC<{at: number; children: React.ReactNode; style?: React.CSSProperties}> = ({at, children, style}) => {
   const t = useT();
   const p = mola(t, at, {damping: 13, stiffness: 200, mass: 0.6});
   if (t < at) return null;
@@ -76,7 +76,7 @@ const Sobe: React.FC<{at: number; children: React.ReactNode; style?: React.CSSPr
 };
 
 // texto que bate (vem grande e trava)
-const Bate: React.FC<{at: number; children: React.ReactNode; style?: React.CSSProperties; de?: number}> = ({at, children, style, de = 2.2}) => {
+export const Bate: React.FC<{at: number; children: React.ReactNode; style?: React.CSSProperties; de?: number}> = ({at, children, style, de = 2.2}) => {
   const t = useT();
   if (t < at) return null;
   const p = mola(t, at, {damping: 10, stiffness: 230, mass: 0.6});
@@ -84,7 +84,7 @@ const Bate: React.FC<{at: number; children: React.ReactNode; style?: React.CSSPr
   return <div style={{transform: `scale(${de - (de - 1) * p})`, opacity: op, ...style}}>{children}</div>;
 };
 
-const Inclina: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
+export const Inclina: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
   <div style={{transform: `skewX(${SK}deg)`, ...style}}>{children}</div>
 );
 
@@ -390,9 +390,10 @@ const Fila: React.FC = () => {
 };
 
 // legenda da fala do locutor: palavra dita em dourado
-const Legenda: React.FC = () => {
+type Linha = {ini: number; fim: number; p: [number, string][]};
+export const Legenda: React.FC<{linhas?: Linha[]}> = ({linhas = LEG as Linha[]}) => {
   const t = useT();
-  const l = (LEG as {ini: number; fim: number; p: [number, string][]}[]).find((x) => t >= x.ini && t < x.fim);
+  const l = linhas.find((x) => t >= x.ini && t < x.fim);
   if (!l) return null;
   const e = interpolate(t, [l.ini, l.ini + 0.12], [0, 1], cl);
   return (
@@ -406,7 +407,7 @@ const Legenda: React.FC = () => {
   );
 };
 
-const Marca: React.FC = () => (
+export const Marca: React.FC = () => (
   <div style={{position: 'absolute', left: MARCA.x, top: MARCA.y, width: MARCA.w, opacity: 0.95}}>
     <Img src={staticFile('logos/hipodromo_lagoa_do_jatoba.png')} style={{width: MARCA.w, filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.55))'}} />
   </div>
@@ -435,7 +436,7 @@ const Janela: React.FC<{a: number; b: number; children: React.ReactNode}> = ({a,
   return t >= a && t < b ? <AbsoluteFill>{children}</AbsoluteFill> : null;
 };
 
-export const VideoV5: React.FC = () => (
+export const VideoV5: React.FC<{base?: boolean}> = ({base = false}) => (
   <AbsoluteFill style={{background: NAVY}}>
     <Janela a={0} b={2.8}><Cena1 /></Janela>
     <Janela a={2.45} b={4.3}><Corte at={2.45}><Cena2 /></Corte></Janela>
@@ -446,8 +447,8 @@ export const VideoV5: React.FC = () => (
     <Janela a={T_V3} b={999}><Corte at={T_V3}><Continua /></Corte></Janela>
     <Janela a={ANI0} b={ANI0 + FICHAS.length * AD}><Fila /></Janela>
     <Janela a={1.5} b={999}><Marca /></Janela>
-    <Legenda />
-    <Audio src={staticFile('audio/abertura5.wav')} />
+    {base ? null : <Legenda />}
+    {base ? null : <Audio src={staticFile('audio/abertura5.wav')} />}
   </AbsoluteFill>
 );
 

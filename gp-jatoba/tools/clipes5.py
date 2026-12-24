@@ -13,6 +13,7 @@ C = {  # nome: (fonte, início, duração na fonte, velocidade)
     'corrida': (f'{PUB}/video/chegada.mp4', 0.3, 1.0, 0.6),
     'pista2': (A(3), 5.6, 2.0, 0.65),
     'sabado': (A(1), 1.6, 1.6, 0.7),
+    'apoio':  (A(1), 25.0, 2.6, 0.7),
 }
 for n, (src, t0, d, vel) in C.items():
     if sys.argv[1:] and n not in sys.argv[1:]: continue

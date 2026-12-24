@@ -20,7 +20,9 @@ def risco():  # passada do risco de luz: ruído filtrado curto, sem whoosh longo
 boom = load(f'{SFX}/boom.mp3')[:, 0][:int(1.8 * SR)]; boom /= np.abs(boom).max(); boom *= np.linspace(1, 0, len(boom)) ** 1.6
 gal = load(f'{SFX}/galope.mp3')[:, 0]; casco = gal[int(0.255 * SR):int(0.42 * SR)].copy(); casco /= np.abs(casco).max()
 fx = np.zeros(N, np.float32)
+SEM_SFX = True  # usuário pediu sem sons de transição
 def poe(x, t, g):
+    if SEM_SFX: return
     i = int(t * SR); j = min(N, i + len(x))
     if 0 <= i < N: fx[i:j] += x[:j - i] * g
 poe(tique(), 0.62, 0.5); poe(risco(), 0.66, 0.6)
