@@ -1,0 +1,336 @@
+// Abertura v5: tipografia protagonista, corte diagonal como assinatura, vídeos reais escurecidos em câmera lenta
+import React from 'react';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, Easing} from 'remotion';
+import {F, FPS, W, H} from './lib';
+import BR from './brasao.json';
+import MP from './mapa5.json';
+
+export const DURACAO_V5 = 12 * FPS;
+const f = (s: number) => Math.round(s * FPS);
+const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+const NAVY = '#070d1c';
+const CREME = '#F3E7CF';
+const OURO = '#F2B632';
+const SK = -11; // inclinação da letra
+const useT = () => useCurrentFrame() / FPS;
+
+// mola: entra rápido, passa do ponto e assenta
+const mola = (t: number, at: number, cfg = {damping: 11, stiffness: 190, mass: 0.6}) =>
+  spring({frame: Math.round((t - at) * FPS), fps: FPS, config: cfg});
+const easeIO = Easing.bezier(0.65, 0, 0.35, 1);
+
+const letra = (size: number, cor = CREME, x: React.CSSProperties = {}): React.CSSProperties => ({
+  fontFamily: F.cond, fontWeight: 900, fontSize: size, lineHeight: 0.84, color: cor, whiteSpace: 'nowrap',
+  textTransform: 'uppercase', letterSpacing: size * -0.005, textShadow: '0 10px 40px rgba(0,0,0,0.45)', ...x,
+});
+
+// fundo: vídeo real em tela cheia, escurecido ~50%, com leve aproximação contínua
+const Fundo: React.FC<{src: string; de: number; zoom?: [number, number]; dur?: number; y?: number}> = ({src, de, zoom = [1.04, 1.12], dur = 3, y = 0}) => {
+  const t = useT();
+  const k = Math.max(interpolate(t, [de, de + dur], zoom, cl), 1 + (2 * Math.abs(y)) / H + 0.01); // nunca deixa borda vazia
+  return (
+    <AbsoluteFill style={{background: NAVY}}>
+      <Sequence from={f(de)} layout="none">
+        <OffthreadVideo src={staticFile(`v5/${src}.mp4`)} muted style={{position: 'absolute', width: W, height: H, objectFit: 'cover', transform: `translateY(${y}px) scale(${k})`}} />
+      </Sequence>
+      <AbsoluteFill style={{background: 'rgba(7,13,28,0.5)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(7,13,28,0.35) 0%, rgba(7,13,28,0) 30%, rgba(7,13,28,0) 60%, rgba(7,13,28,0.55) 100%)'}} />
+    </AbsoluteFill>
+  );
+};
+
+// corte diagonal: a cena nova entra por uma máscara inclinada com fio dourado na borda
+const Corte: React.FC<{at: number; dur?: number; children: React.ReactNode; dir?: 1 | -1}> = ({at, dur = 0.28, children, dir = 1}) => {
+  const t = useT();
+  if (t < at) return null;
+  const p = interpolate(t, [at, at + dur], [0, 1], {...cl, easing: Easing.bezier(0.7, 0, 0.2, 1)});
+  const D = 700; // inclinação
+  const x = -D + p * (W + 2 * D);
+  const pts = dir === 1 ? `0 0, ${x + D}px 0, ${x}px ${H}px, 0 ${H}px` : `${W}px 0, ${W - x - D}px 0, ${W - x}px ${H}px, ${W}px ${H}px`;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{clipPath: p >= 1 ? undefined : `polygon(${pts})`}}>{children}</AbsoluteFill>
+      {p < 1 ? (
+        <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+          {dir === 1 ? <line x1={x + D} y1={0} x2={x} y2={H} stroke={OURO} strokeWidth={10} /> : <line x1={W - x - D} y1={0} x2={W - x} y2={H} stroke={OURO} strokeWidth={10} />}
+        </svg>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+// texto que sobe de dentro de uma máscara
+const Sobe: React.FC<{at: number; children: React.ReactNode; style?: React.CSSProperties}> = ({at, children, style}) => {
+  const t = useT();
+  const p = mola(t, at, {damping: 13, stiffness: 200, mass: 0.6});
+  if (t < at) return null;
+  return (
+    <div style={{overflow: 'hidden', paddingTop: 10, paddingBottom: 10, ...style}}>
+      <div style={{transform: `translateY(${(1 - p) * 110}%)`}}>{children}</div>
+    </div>
+  );
+};
+
+// texto que bate (vem grande e trava)
+const Bate: React.FC<{at: number; children: React.ReactNode; style?: React.CSSProperties; de?: number}> = ({at, children, style, de = 2.2}) => {
+  const t = useT();
+  if (t < at) return null;
+  const p = mola(t, at, {damping: 10, stiffness: 230, mass: 0.6});
+  const op = interpolate(t, [at, at + 0.05], [0, 1], cl);
+  return <div style={{transform: `scale(${de - (de - 1) * p})`, opacity: op, ...style}}>{children}</div>;
+};
+
+const Inclina: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
+  <div style={{transform: `skewX(${SK}deg)`, ...style}}>{children}</div>
+);
+
+// ---------- brasão desenhado em linha dourada ----------
+const BrasaoLinha: React.FC<{t: number; w: number}> = ({t, w}) => {
+  const s = w / BR.w;
+  const draw = interpolate(t, [0.05, 0.62], [0, 1], {...cl, easing: easeIO});
+  const fill = interpolate(t, [0.5, 0.72], [0, 1], cl);
+  return (
+    <div style={{position: 'relative', width: w, height: BR.h * s}}>
+      <Img src={staticFile('logos/hipodromo_lagoa_do_jatoba.png')} style={{position: 'absolute', width: w, opacity: fill}} />
+      <svg width={w} height={BR.h * s} viewBox={`0 0 ${BR.w} ${BR.h}`} style={{position: 'absolute', overflow: 'visible', opacity: 1 - fill * 0.85}}>
+        {BR.ext.map((d, i) => (
+          <path key={i} d={d} fill="none" stroke={OURO} strokeWidth={i < BR.ext.length ? 9 : 5} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - Math.min(1, Math.max(0, draw * 1.25 - (i % 5) * 0.06))} strokeLinejoin="round" />
+        ))}
+      </svg>
+    </div>
+  );
+};
+
+// ================= CENA 1: 0–2,6 =================
+const Cena1: React.FC = () => {
+  const t = useT();
+  // brasão: desenha no centro (0–0,9), sobe e diminui na batida
+  const sb = mola(t, 0.929, {damping: 14, stiffness: 160, mass: 0.7});
+  const bw = 440 - 250 * sb;
+  const by = 960 - (BR.h * (440 / BR.w)) / 2 + (250 - (960 - (BR.h * (440 / BR.w)) / 2)) * sb;
+  // risco de luz diagonal (0,62–0,95) que revela o cavalo
+  const rp = interpolate(t, [0.62, 0.95], [0, 1], {...cl, easing: Easing.bezier(0.6, 0, 0.3, 1)});
+  const D = 760;
+  const rx = -D - 200 + rp * (W + 2 * D + 400);
+  const drift = (t - 1.8) * -14;
+  return (
+    <AbsoluteFill style={{background: NAVY}}>
+      <AbsoluteFill style={{clipPath: rp >= 1 ? undefined : `polygon(0 0, ${rx + D}px 0, ${rx}px ${H}px, 0 ${H}px)`}}>
+        <Fundo src="corre" de={0.62} dur={2.2} zoom={[1.16, 1.06]} y={-140} />
+      </AbsoluteFill>
+      {rp > 0 && rp < 1 ? (
+        <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+          <defs>
+            <linearGradient id="risco" x1="0" x2="1">
+              <stop offset="0" stopColor={OURO} stopOpacity="0" />
+              <stop offset="0.78" stopColor={OURO} stopOpacity="0.55" />
+              <stop offset="1" stopColor="#FFF4D6" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+          <polygon points={`${rx + D - 160},0 ${rx + D},0 ${rx},${H} ${rx - 160},${H}`} fill="url(#risco)" />
+        </svg>
+      ) : null}
+      <div style={{position: 'absolute', left: W / 2 - bw / 2, top: by}}>
+        <BrasaoLinha t={t} w={bw} />
+      </div>
+      {/* VI gigante */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1000, display: 'flex', justifyContent: 'center', transform: `translateX(${drift}px)`}}>
+        <Bate at={1.231} de={2.6}>
+          <Inclina><div style={letra(560, OURO, {lineHeight: 0.78})}>VI</div></Inclina>
+        </Bate>
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1452, display: 'flex', justifyContent: 'center', transform: `translateX(${-drift * 0.6}px)`}}>
+        <Sobe at={1.532}><Inclina><div style={letra(150)}>GRANDE PRÊMIO</div></Inclina></Sobe>
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1600, display: 'flex', justifyContent: 'center', transform: `translateX(${drift * 0.4}px)`}}>
+        <Sobe at={1.834}><Inclina><div style={letra(132, OURO)}>LAGOA DO JATOBÁ</div></Inclina></Sobe>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// bloco de canto cortado
+const Bloco: React.FC<{at: number; num: string; dia: string; ouro?: boolean; lado: 1 | -1}> = ({at, num, dia, ouro, lado}) => {
+  const t = useT();
+  if (t < at) return null;
+  const p = mola(t, at, {damping: 11, stiffness: 210, mass: 0.6});
+  const c = 54;
+  const bg = ouro ? OURO : 'rgba(7,13,28,0.86)';
+  const fg = ouro ? NAVY : CREME;
+  const drift = (t - at) * 10 * lado;
+  return (
+    <div style={{transform: `translateX(${(1 - p) * 1100 * lado + drift}px) skewX(${SK}deg)`, width: 880, height: 220, background: bg,
+      clipPath: `polygon(${c}px 0, 100% 0, 100% calc(100% - ${c}px), calc(100% - ${c}px) 100%, 0 100%, 0 ${c}px)`,
+      border: ouro ? undefined : `0px solid ${OURO}`, display: 'flex', alignItems: 'center', gap: 36, paddingLeft: 70, boxSizing: 'border-box', boxShadow: ouro ? undefined : `inset 0 0 0 4px ${OURO}`}}>
+      <div style={letra(210, ouro ? NAVY : OURO, {textShadow: 'none'})}>{num}</div>
+      <div style={letra(120, fg, {textShadow: 'none'})}>{dia}</div>
+    </div>
+  );
+};
+
+// ================= CENA 2: 2,6–4,0 =================
+const Cena2: React.FC = () => {
+  const t = useT();
+  return (
+    <AbsoluteFill>
+      <Fundo src="troca" de={2.45} dur={1.8} zoom={[1.06, 1.14]} y={-200} />
+      <div style={{position: 'absolute', left: 100, top: 770, display: 'flex', flexDirection: 'column', gap: 34}}>
+        <Bloco at={2.74} num="25" dia="SEXTA" lado={-1} />
+        <Bloco at={3.042} num="26" dia="SÁBADO" ouro lado={1} />
+        <Bloco at={3.344} num="27" dia="DOMINGO" lado={-1} />
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1580, display: 'flex', justifyContent: 'center', transform: `translateX(${(t - 3.6) * -12}px)`}}>
+        <Sobe at={3.646}><Inclina><div style={letra(200)}>DEZEMBRO</div></Inclina></Sobe>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ================= CENA 3: mapa 4,0–7,9 =================
+const ROTA = MP.rota as number[][];
+const ACC: number[] = [0];
+for (let i = 1; i < ROTA.length; i++) ACC.push(ACC[i - 1] + Math.hypot(ROTA[i][0] - ROTA[i - 1][0], ROTA[i][1] - ROTA[i - 1][1]));
+const LEN = ACC[ACC.length - 1];
+const noPonto = (d: number) => {
+  let i = ACC.findIndex((a) => a >= d);
+  if (i <= 0) return ROTA[Math.max(0, i)];
+  const k = (d - ACC[i - 1]) / (ACC[i] - ACC[i - 1]);
+  return [ROTA[i - 1][0] + (ROTA[i][0] - ROTA[i - 1][0]) * k, ROTA[i - 1][1] + (ROTA[i][1] - ROTA[i - 1][1]) * k];
+};
+const PTS = ROTA.map((p) => p.join(',')).join(' ');
+const L0 = 4.75, L1 = 7.15; // linha dourada percorre a estrada
+const prog = (t: number) => interpolate(t, [L0, L1], [0, 1], {...cl, easing: easeIO});
+const camera = (t: number) => {
+  // centro segue a ponta da linha com um pequeno atraso (média), escala aproxima no fim
+  const sm = [0, 0.04, 0.08, 0.12].map((d) => noPonto(prog(t - d) * LEN));
+  let cx = sm.reduce((a, p) => a + p[0], 0) / sm.length;
+  let cy = sm.reduce((a, p) => a + p[1], 0) / sm.length;
+  const s = interpolate(t, [3.9, L0, L1, 7.9], [1.5, 1.2, 1.15, 1.75], {...cl, easing: easeIO});
+  cx = Math.min(MP.w - W / 2 / s, Math.max(W / 2 / s, cx));
+  cy = Math.min(MP.h - H / 2 / s, Math.max(H / 2 / s, cy - 120 / s));
+  return {cx, cy, s};
+};
+
+const Mapa: React.FC<{t: number}> = ({t}) => {
+  const {cx, cy, s} = camera(t);
+  const p = prog(t);
+  const [hx, hy] = MP.hipodromo;
+  // pino: cai e quica
+  const pin = mola(t, 7.268, {damping: 7, stiffness: 220, mass: 0.7});
+  const pinY = (1 - pin) * -900;
+  const sq = t > 7.268 ? 1 + Math.max(0, Math.sin((t - 7.268) * 30)) * 0.12 * Math.exp(-(t - 7.268) * 6) : 1;
+  return (
+    <AbsoluteFill style={{background: NAVY, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: MP.w, height: MP.h, transformOrigin: '0 0', transform: `translate(${W / 2}px, ${H / 2}px) scale(${s}) translate(${-cx}px, ${-cy}px)`}}>
+        <Img src={staticFile('map5/mapa.jpg')} style={{position: 'absolute', width: MP.w, height: MP.h}} />
+        <svg width={MP.w} height={MP.h} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+          <polyline points={PTS} fill="none" stroke="#465c86" strokeWidth={5 / s} strokeLinejoin="round" strokeLinecap="round" />
+          <polyline points={PTS} fill="none" stroke={OURO} strokeWidth={11 / s} strokeLinejoin="round" strokeLinecap="round" strokeDasharray={LEN} strokeDashoffset={LEN * (1 - p)} />
+          <circle cx={MP.cidade[0]} cy={MP.cidade[1]} r={13 / s} fill={OURO} />
+          {p > 0 && p < 1 ? (() => { const [x, y] = noPonto(p * LEN); return <circle cx={x} cy={y} r={15 / s} fill="#FFF2CF" />; })() : null}
+        </svg>
+        {/* pino do hipódromo */}
+        {t >= 7.2 ? (
+          <div style={{position: 'absolute', left: hx, top: hy, transform: `scale(${1 / s})`, transformOrigin: '0 0'}}>
+            <div style={{position: 'absolute', left: -60, top: -12, width: 120, height: 26, borderRadius: '50%', background: 'rgba(0,0,0,0.45)', transform: `scale(${0.5 + pin * 0.5})`}} />
+            <svg width={120} height={170} viewBox="0 0 120 170" style={{position: 'absolute', left: -60, top: -170 + pinY, transform: `scaleY(${1 / sq}) scaleX(${sq})`, transformOrigin: '50% 100%'}}>
+              <path d="M60 168 C60 168 8 98 8 58 A52 52 0 1 1 112 58 C112 98 60 168 60 168 Z" fill={OURO} />
+              <circle cx={60} cy={58} r={22} fill={NAVY} />
+            </svg>
+          </div>
+        ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const Cena3: React.FC = () => {
+  const t = useT();
+  const sai = interpolate(t, [5.0, 5.25], [0, 1], {...cl, easing: Easing.bezier(0.7, 0, 0.84, 0)});
+  return (
+    <AbsoluteFill>
+      <Mapa t={t} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 300, transform: `translateX(${-sai * 1300}px)`}}>
+        <div style={{display: 'flex', justifyContent: 'center'}}>
+          <Sobe at={4.249}><Inclina><div style={letra(230)}>QUIXELÔ</div></Inclina></Sobe>
+        </div>
+        <div style={{display: 'flex', justifyContent: 'center', marginTop: -6}}>
+          <Sobe at={4.551}><Inclina><div style={letra(150, OURO, {letterSpacing: 10})}>CEARÁ</div></Inclina></Sobe>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ================= CENA 4: mapa abre em diagonal e mostra a pista (7,87–10,8) =================
+const Cena4: React.FC = () => {
+  const t = useT();
+  const ab = interpolate(t, [7.872, 8.2], [0, 1], {...cl, easing: Easing.bezier(0.7, 0, 0.2, 1)});
+  const D = 420;
+  const meio = (x: number) => H / 2 + D / 2 - (x / W) * D;
+  const off = ab * 1300;
+  const sb = mola(t, 8.173, {damping: 10, stiffness: 200, mass: 0.6});
+  return (
+    <AbsoluteFill>
+      <Fundo src="pista" de={7.75} dur={3.2} zoom={[1.08, 1.2]} />
+      {/* metades do mapa se afastam */}
+      {ab < 1 ? (
+        <>
+          <AbsoluteFill style={{clipPath: `polygon(0 0, ${W}px 0, ${W}px ${meio(W)}px, 0 ${meio(0)}px)`, transform: `translate(${off * 0.25}px, ${-off}px)`}}>
+            <Mapa t={t} />
+          </AbsoluteFill>
+          <AbsoluteFill style={{clipPath: `polygon(0 ${meio(0)}px, ${W}px ${meio(W)}px, ${W}px ${H}px, 0 ${H}px)`, transform: `translate(${-off * 0.25}px, ${off}px)`}}>
+            <Mapa t={t} />
+          </AbsoluteFill>
+          <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+            <line x1={off * 0.25} y1={meio(0) - off} x2={W + off * 0.25} y2={meio(W) - off} stroke={OURO} strokeWidth={10} />
+            <line x1={-off * 0.25} y1={meio(0) + off} x2={W - off * 0.25} y2={meio(W) + off} stroke={OURO} strokeWidth={10} />
+          </svg>
+        </>
+      ) : null}
+      {t >= 8.173 ? (
+        <div style={{position: 'absolute', left: W / 2 - 115, top: 300, transform: `scale(${0.3 + 0.7 * sb})`}}>
+          <Img src={staticFile('logos/hipodromo_lagoa_do_jatoba.png')} style={{width: 230}} />
+        </div>
+      ) : null}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 560, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateX(${(t - 9) * -10}px)`}}>
+        <Sobe at={8.777}><Inclina><div style={letra(150, OURO, {letterSpacing: 12})}>HIPÓDROMO</div></Inclina></Sobe>
+        <Bate at={9.381} de={1.8}><Inclina><div style={letra(250)}>DIASSIS</div></Inclina></Bate>
+        <Bate at={9.985} de={1.8}><Inclina><div style={letra(250)}>FERREIRA</div></Inclina></Bate>
+        <Bate at={10.286} de={1.8}><Inclina><div style={letra(250, OURO)}>LIMA</div></Inclina></Bate>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ================= CENA 5: 10,8–12 =================
+const Cena5: React.FC = () => {
+  const t = useT();
+  return (
+    <AbsoluteFill>
+      <Fundo src="chaves" de={10.55} dur={1.6} zoom={[1.1, 1.16]} y={-80} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 690, display: 'flex', justifyContent: 'center', transform: `translateX(${(t - 11) * -14}px)`}}>
+        <Bate at={10.89} de={2.8}><Inclina><div style={letra(900, OURO, {lineHeight: 0.74})}>5</div></Inclina></Bate>
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1390, display: 'flex', justifyContent: 'center', transform: `translateX(${(t - 11) * 10}px)`}}>
+        <Sobe at={11.192}><Inclina><div style={letra(250)}>CHAVES</div></Inclina></Sobe>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const Janela: React.FC<{a: number; b: number; children: React.ReactNode}> = ({a, b, children}) => {
+  const t = useT();
+  return t >= a && t < b ? <AbsoluteFill>{children}</AbsoluteFill> : null;
+};
+
+export const VideoV5: React.FC = () => (
+  <AbsoluteFill style={{background: NAVY}}>
+    <Janela a={0} b={2.8}><Cena1 /></Janela>
+    <Janela a={2.45} b={4.3}><Corte at={2.45}><Cena2 /></Corte></Janela>
+    <Janela a={3.947} b={7.9}><Corte at={3.947} dir={-1}><Cena3 /></Corte></Janela>
+    <Janela a={7.872} b={10.9}><Cena4 /></Janela>
+    <Janela a={10.588} b={12.1}><Corte at={10.588}><Cena5 /></Corte></Janela>
+    <Audio src={staticFile('audio/abertura5.wav')} />
+  </AbsoluteFill>
+);
