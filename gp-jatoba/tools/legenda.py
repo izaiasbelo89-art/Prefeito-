@@ -7,8 +7,15 @@ if NOVA:
     SECS = [0, 4.1, 10.1, 14.4, 17.85, 19.8, 20.9, 22.1, 24.05, 24.6, 25.6, 29.3, 31.1, 33.9, 36.3, 38.7, 44.8, 49.9, 51.8, 55.1, 57.8, 60.0, 61.6, 99]
     raw = json.load(open('tools/narracao2_palavras.json'))
     P = []
+    T6 = json.load(open('src/tempo6.json'))
+    def mapa(r):
+        d = D
+        for c, x in T6['cortes']:
+            if r + 0.05 >= c: d = x
+        return d
+    SECS = [x + mapa(x - D + 0.01) - D for x in SECS[:-1]] + [999]
     for a, b, w in raw:
-        a, b = a + D, b + D
+        dd = mapa(a); a, b = a + dd, b + dd
         n = max(i for i, x in enumerate(SECS) if x <= a)
         if w == 'Assis' and P and P[-1][2] == 'de':
             P[-1] = [P[-1][0], b, 'Diassis', n]; continue
