@@ -4,6 +4,7 @@ import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring,
 import {F, FPS, W, H} from './lib';
 import BR from './brasao.json';
 import MP from './mapa5.json';
+import LEG from './legenda_linhas.json';
 import {CORTES, VARRE, XADREZ, Varredura, Chegada as Xadrez, Acabamento, DURACAO_V3, FICHAS, ANI0, AD} from './V3';
 
 export const DURACAO_V5 = DURACAO_V3;
@@ -388,6 +389,23 @@ const Fila: React.FC = () => {
   );
 };
 
+// legenda da fala do locutor: palavra dita em dourado
+const Legenda: React.FC = () => {
+  const t = useT();
+  const l = (LEG as {ini: number; fim: number; p: [number, string][]}[]).find((x) => t >= x.ini && t < x.fim);
+  if (!l) return null;
+  const e = interpolate(t, [l.ini, l.ini + 0.12], [0, 1], cl);
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1786, display: 'flex', justifyContent: 'center', opacity: e, transform: `translateY(${(1 - e) * 14}px)`}}>
+      <div style={{padding: '10px 26px 8px', background: 'rgba(7,13,28,0.78)', borderRadius: 14, display: 'flex', gap: 14, maxWidth: 1000, flexWrap: 'wrap', justifyContent: 'center'}}>
+        {l.p.map(([a, w], i) => (
+          <span key={i} style={{fontFamily: F.cond, fontWeight: 800, fontSize: 60, lineHeight: 1.05, letterSpacing: 0.5, color: t >= a - 0.03 ? OURO : CREME, textTransform: 'none'}}>{w}</span>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const Marca: React.FC = () => (
   <div style={{position: 'absolute', left: MARCA.x, top: MARCA.y, width: MARCA.w, opacity: 0.95}}>
     <Img src={staticFile('logos/hipodromo_lagoa_do_jatoba.png')} style={{width: MARCA.w, filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.55))'}} />
@@ -428,6 +446,7 @@ export const VideoV5: React.FC = () => (
     <Janela a={T_V3} b={999}><Corte at={T_V3}><Continua /></Corte></Janela>
     <Janela a={ANI0} b={ANI0 + FICHAS.length * AD}><Fila /></Janela>
     <Janela a={1.5} b={999}><Marca /></Janela>
+    <Legenda />
     <Audio src={staticFile('audio/abertura5.wav')} />
   </AbsoluteFill>
 );

@@ -21,6 +21,7 @@ SEG = [
 TOTAL = 74.6
 voz = np.zeros((int(SR * (TOTAL + 1)), 2), np.float32)
 tempos = {}
+pal = []  # legenda: todas as palavras no tempo do vídeo
 # "IT" em inglês: tira o "ê" que vem depois do "t" (fala "í-tê" -> "ít"), com emenda curta; palavras seguintes adiantam
 C0, C1 = 25.89, 25.985
 i0, i1 = int((C0 + OFF) * SR), int((C1 + OFF) * SR)
@@ -46,6 +47,7 @@ for i, (n, a, b, t) in enumerate(SEG):
     x = voz_src[int((s + OFF) * SR):int((e + OFF) * SR)].copy()
     f = int(0.015 * SR); x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]
     j = int(t * SR); voz[j:j + len(x)] += x
+    pal.extend([[round(t + W[k][0] - s, 3), round(t + W[k][1] - s, 3), W[k][2].strip(), n] for k in range(a, b + 1)])
     tempos[n] = dict(ini=round(t, 2), fim=round(t + (e - s), 2), palavras={W[k][2].strip(' ,.'): round(t + W[k][0] - s, 2) for k in range(a, b + 1)})
 voz = voz[:int(SR * TOTAL)]
 # trilha: 0→38.16 e depois laços 11.76→38.16 com emenda curta
@@ -66,6 +68,7 @@ fc = (f"[0:a]asplit=2[vz][sc];"
       f"[vz][md]amix=inputs=2:weights=1 1:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=9[out]")
 r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{SC}/v2_voz.wav', '-i', f'{SC}/v2_mus.wav', '-filter_complex', fc, '-map', '[out]', '-ar', '48000', 'public/audio/narracao_v3.wav'], capture_output=True, text=True)
 print(r.stderr)
+json.dump(pal, open('src/legenda.json', 'w'), ensure_ascii=False)
 json.dump(dict(total=TOTAL, seg=tempos), open('src/tempos3.json', 'w'), indent=1, ensure_ascii=False)
 B, P0 = 0.301859, 0.0232
 bt = []
