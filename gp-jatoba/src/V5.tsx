@@ -431,3 +431,29 @@ export const VideoV5: React.FC = () => (
     <Audio src={staticFile('audio/abertura5.wav')} />
   </AbsoluteFill>
 );
+
+// ================= CAPA (quadro único) =================
+export const Capa: React.FC = () => (
+  <AbsoluteFill style={{background: NAVY, overflow: 'hidden'}}>
+    <Img src={staticFile('fotos/corrida1_full.jpg')} style={{position: 'absolute', left: -560, top: 0, width: 2250 * (1420 / 1348), height: 1420, filter: 'saturate(1.1) contrast(1.05)'}} />
+    <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(7,13,28,0.95) 0%, rgba(7,13,28,0.35) 16%, rgba(7,13,28,0.1) 30%, rgba(7,13,28,0.3) 46%, rgba(7,13,28,0.92) 60%, #070d1c 80%)'}} />
+    {/* corte diagonal dourado */}
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+      <polygon points={`0,1000 ${W},880 ${W},892 0,1012`} fill={OURO} />
+    </svg>
+    <div style={{position: 'absolute', left: W / 2 - 110, top: 70}}>
+      <Img src={staticFile('logos/hipodromo_lagoa_do_jatoba.png')} style={{width: 220, filter: 'drop-shadow(0 8px 20px rgba(0,0,0,0.6))'}} />
+    </div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 960, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <Inclina><div style={letra(430, OURO, {lineHeight: 0.8})}>VI</div></Inclina>
+      <Inclina><div style={letra(158, CREME, {lineHeight: 0.95, marginTop: 6})}>GRANDE PRÊMIO</div></Inclina>
+      <Inclina><div style={letra(132, OURO, {lineHeight: 0.95})}>LAGOA DO JATOBÁ</div></Inclina>
+    </div>
+    <div style={{position: 'absolute', left: 90, right: 90, top: 1600, height: 150, background: OURO, clipPath: 'polygon(28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%, 0 28px)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <Inclina><div style={letra(104, NAVY, {textShadow: 'none', lineHeight: 1})}>25 · 26 · 27 DEZ</div></Inclina>
+    </div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1790, textAlign: 'center'}}>
+      <Inclina><div style={letra(54, CREME, {letterSpacing: 4, lineHeight: 1})}>QUIXELÔ · CEARÁ</div></Inclina>
+    </div>
+  </AbsoluteFill>
+);
