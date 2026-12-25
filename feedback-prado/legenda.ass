@@ -1,0 +1,18 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
+Style: L,Inter ExtraBold,112,&H00FFFFFF,&H00101010,&H80000000,0,1,6,3,5,40,40,0
+
+[Events]
+Format: Layer,Start,End,Style,Text
+Dialogue: 0,0:00:00.49,0:00:00.73,L,{\alpha&H00&\c&HFFFFFF&}Foi {\alpha&HFF&}coisa {\alpha&HFF&}linda, {\alpha&HFF&}viu?\N{\alpha&HFF&}Ficou {\alpha&HFF&}show, {\alpha&HFF&}patrão!
+Dialogue: 0,0:00:00.73,0:00:01.11,L,{\alpha&H00&\c&HFFFFFF&}Foi {\alpha&H00&\c&HFFFFFF&}coisa {\alpha&HFF&}linda, {\alpha&HFF&}viu?\N{\alpha&HFF&}Ficou {\alpha&HFF&}show, {\alpha&HFF&}patrão!
+Dialogue: 0,0:00:01.11,0:00:01.43,L,{\alpha&H00&\c&HFFFFFF&}Foi {\alpha&H00&\c&HFFFFFF&}coisa {\alpha&H00&\c&H4DD8FF&}linda, {\alpha&HFF&}viu?\N{\alpha&HFF&}Ficou {\alpha&HFF&}show, {\alpha&HFF&}patrão!
+Dialogue: 0,0:00:01.43,0:00:01.57,L,{\alpha&H00&\c&HFFFFFF&}Foi {\alpha&H00&\c&HFFFFFF&}coisa {\alpha&H00&\c&H4DD8FF&}linda, {\alpha&H00&\c&HFFFFFF&}viu?\N{\alpha&HFF&}Ficou {\alpha&HFF&}show, {\alpha&HFF&}patrão!
+Dialogue: 0,0:00:01.57,0:00:01.89,L,{\alpha&H00&\c&HFFFFFF&}Foi {\alpha&H00&\c&HFFFFFF&}coisa {\alpha&H00&\c&H4DD8FF&}linda, {\alpha&H00&\c&HFFFFFF&}viu?\N{\alpha&H00&\c&HFFFFFF&}Ficou {\alpha&HFF&}show, {\alpha&HFF&}patrão!
+Dialogue: 0,0:00:01.89,0:00:02.25,L,{\alpha&H00&\c&HFFFFFF&}Foi {\alpha&H00&\c&HFFFFFF&}coisa {\alpha&H00&\c&H4DD8FF&}linda, {\alpha&H00&\c&HFFFFFF&}viu?\N{\alpha&H00&\c&HFFFFFF&}Ficou {\alpha&H00&\c&H4DD8FF&}show, {\alpha&HFF&}patrão!
+Dialogue: 0,0:00:02.25,0:00:03.30,L,{\alpha&H00&\c&HFFFFFF&}Foi {\alpha&H00&\c&HFFFFFF&}coisa {\alpha&H00&\c&H4DD8FF&}linda, {\alpha&H00&\c&HFFFFFF&}viu?\N{\alpha&H00&\c&HFFFFFF&}Ficou {\alpha&H00&\c&H4DD8FF&}show, {\alpha&H00&\c&HFFFFFF&}patrão!
