@@ -4,7 +4,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { browserExecutable, empacotar, raiz } from "./comum.mjs";
 const pasta = process.argv[2] ?? path.join(raiz, "stills");
-const cenas = [[0, 120], [120, 240], [240, 420], [420, 600], [600, 750], [750, 900], [900, 1050]];
+const cenas = [0, 93, 203, 355, 523, 636, 752, 945].flatMap((a, i, t) => (i < 7 ? [[a, t[i + 1]]] : []));
 const frames = process.argv[3]?.split(",").map(Number) ?? cenas.flatMap(([a, b]) => [a + 10, Math.round((a + b) / 2), b - 8]);
 mkdirSync(pasta, { recursive: true });
 const serveUrl = await empacotar();

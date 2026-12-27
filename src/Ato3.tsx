@@ -55,7 +55,7 @@ export const Ato3: React.FC = () => {
   const m = mola(f, 700, 0.24, 0.72);
   const pap = pr(f, 742, 758, inOut); // post → papel
   const cw = mix(mix(690, 800, m), 830, pap), ch = mix(mix(560, 980, m), 1000, pap);
-  const cY = mix(mix(envCy + 10, 640, tira), mix(832, 815, pap), m);
+  const cY = mix(mix(envCy - 28, 640, tira), mix(832, 815, pap), m);
   const cor = pr(f, 702, 716, inOut);
   const cardS = f > 672;
   const card = cardS && (

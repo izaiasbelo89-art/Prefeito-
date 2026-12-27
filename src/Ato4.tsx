@@ -8,7 +8,7 @@ import { CORPO, crina, D_, Ouro, P_, pescoco } from "./Logo";
 import { LOGO } from "./logoPaths";
 
 const SOL = { x: 540, y: 740, r: 300 };
-const BADGE = { x: 540, y: 520, r: 235 };
+const BADGE = { x: 540, y: 492, r: 215 };
 const HS = 1.62; // escala do cavalo na arte
 const HX = 540 - 385 * HS, HY = 800 - 235 * HS;
 
@@ -145,15 +145,15 @@ export const Ato4: React.FC = () => {
       {f > 814 && f < 846 && <svg width="1080" height="1920" style={{ position: "absolute" }}>{Array.from({ length: 30 }, (_, i) => { const y = rnd("fy" + i, 330, 1300), c0 = 125 + 830 * (cor * 1.4 - ((y - 315) / 1000) * 0.4), b = 818 + rnd("fb" + i, 0, 14), kk = f - b; if (kk < 0 || kk > 14) return null; return <circle key={i} cx={clamp(c0, 125, 955) + kk * rnd("fvx" + i, -3, 10)} cy={y + kk * rnd("fvy" + i, -9, 6)} r={rnd("fr" + i, 5, 15) * (1 - kk / 14)} fill={["#FFB422", "#F7EFDD", "#2F9163"][i % 3]} />; })}</svg>}
       {f < 820 && <Lapis f={f} />}
       {/* nome */}
-      <div style={{ position: "absolute", left: 0, width: 1080, top: 778, color: COR.creme, fontFamily: F.serif }}>
+      <div style={{ position: "absolute", left: 0, width: 1080, top: 716, color: COR.creme, fontFamily: F.serif }}>
         <Letras f={f} de={922} passo={1.7} texto="Design" style={{ fontSize: 204, lineHeight: 0.98, letterSpacing: "-.02em" }} w={0.3} z={0.55} />
         <Letras f={f} de={932} passo={1.7} texto="no Prado" style={{ fontSize: 172, lineHeight: 1, letterSpacing: "-.02em", color: COR.vibrante }} w={0.3} z={0.55} />
       </div>
       {/* contatos (config.ts) ou simulação do direct */}
       {f > 955 && (tem.length ? (
-        <div style={{ position: "absolute", left: 0, width: 1080, top: tem.length === 2 ? 1196 : 1234, display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+        <div style={{ position: "absolute", left: 0, width: 1080, top: tem.length === 2 ? 1142 : 1180, display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
           {tem.map((c, j) => { const p = mola(f, 962 + j * 7, 0.3, 0.6); return (
-            <div key={j} style={{ display: "flex", alignItems: "center", gap: 18, height: 66, padding: "0 34px 0 26px", borderRadius: 40, background: j ? "transparent" : COR.creme, border: `3px solid ${COR.creme}`, color: j ? COR.creme : COR.tinta, fontFamily: F.corpo, fontWeight: 800, fontSize: Math.min(46, 1500 / c.t.length), transform: `translateX(${(1 - p) * (j ? 1000 : -1000)}px) scale(${tem.length === 1 ? 1.42 : 1})` }}>
+            <div key={j} style={{ display: "flex", alignItems: "center", gap: 18, height: tem.length === 2 ? 86 : 66, boxSizing: "border-box", padding: "0 34px 0 26px", borderRadius: 40, background: j ? "transparent" : COR.creme, border: `3px solid ${COR.creme}`, color: j ? COR.creme : COR.tinta, fontFamily: F.corpo, fontWeight: 800, fontSize: Math.min(tem.length === 2 ? 56 : 46, 1500 / c.t.length), transform: `translateX(${(1 - p) * (j ? 1000 : -1000)}px) scale(${tem.length === 1 ? 1.42 : 1})` }}>
               <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">{c.i ? <><path d="M5 39L8 29A17 17 0 1 1 15 36Z" /><path d="M16 16C16 24 21 29 29 29L30 25L25 23L23 25C21 24 20 23 19 21L21 19L20 14Z" fill="currentColor" stroke="none" /></> : <><rect x="5" y="5" width="34" height="34" rx="10" /><circle cx="22" cy="22" r="8" /><circle cx="32" cy="12" r="1" /></>}</svg>{c.t}
             </div>); })}
         </div>

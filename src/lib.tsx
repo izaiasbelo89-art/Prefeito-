@@ -1,14 +1,18 @@
 import React, { createContext, useContext } from "react";
 import { random, useCurrentFrame } from "remotion";
+import { visual } from "./tempo";
 
 /** Quantas subamostras por frame (motion blur real). 1 = sem blur. */
 export const Sub = createContext(1);
-/** Tempo atual em frames de 30 fps, com fração quando há motion blur (obturador de 180°). */
-export const useF = () => {
+/** Tempo real em frames de 30 fps, com fração quando há motion blur (obturador de 180°). */
+export const useReal = () => {
   const i = useCurrentFrame();
   const n = useContext(Sub);
   return n === 1 ? i : Math.floor(i / n) + ((i % n) / n) * 0.5;
 };
+
+/** Tempo visual das cenas, já sincronizado com a narração. */
+export const useF = () => visual(useReal());
 
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
