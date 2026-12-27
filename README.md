@@ -2,7 +2,7 @@
 
 ## Vídeo de divulgação: Design no Prado
 
-Vertical 1080x1920, 30 fps, 31,5 s, feito em Remotion.
+Vertical 1080x1920, 30 fps, 30,5 s, feito em Remotion.
 
 ```bash
 npm install
