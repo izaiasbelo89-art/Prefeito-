@@ -5,7 +5,7 @@
 /** Deixe vazio para não aparecer. Ex.: instagram "@seuperfil", whatsapp "(11) 90000-0000" */
 export const CONTATO = {
   instagram: "",
-  whatsapp: "",
+  whatsapp: "(88) 98124-5913",
 };
 
 export const COR = {

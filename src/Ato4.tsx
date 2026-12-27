@@ -151,9 +151,9 @@ export const Ato4: React.FC = () => {
       </div>
       {/* contatos (config.ts) ou simulação do direct */}
       {f > 955 && (tem.length ? (
-        <div style={{ position: "absolute", left: 0, width: 1080, top: tem.length === 2 ? 1196 : 1226, display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+        <div style={{ position: "absolute", left: 0, width: 1080, top: tem.length === 2 ? 1196 : 1234, display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
           {tem.map((c, j) => { const p = mola(f, 962 + j * 7, 0.3, 0.6); return (
-            <div key={j} style={{ display: "flex", alignItems: "center", gap: 18, height: 66, padding: "0 34px 0 26px", borderRadius: 40, background: j ? "transparent" : COR.creme, border: `3px solid ${COR.creme}`, color: j ? COR.creme : COR.tinta, fontFamily: F.corpo, fontWeight: 800, fontSize: Math.min(46, 1500 / c.t.length), transform: `translateX(${(1 - p) * (j ? 1000 : -1000)}px)` }}>
+            <div key={j} style={{ display: "flex", alignItems: "center", gap: 18, height: 66, padding: "0 34px 0 26px", borderRadius: 40, background: j ? "transparent" : COR.creme, border: `3px solid ${COR.creme}`, color: j ? COR.creme : COR.tinta, fontFamily: F.corpo, fontWeight: 800, fontSize: Math.min(46, 1500 / c.t.length), transform: `translateX(${(1 - p) * (j ? 1000 : -1000)}px) scale(${tem.length === 1 ? 1.42 : 1})` }}>
               <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">{c.i ? <><path d="M5 39L8 29A17 17 0 1 1 15 36Z" /><path d="M16 16C16 24 21 29 29 29L30 25L25 23L23 25C21 24 20 23 19 21L21 19L20 14Z" fill="currentColor" stroke="none" /></> : <><rect x="5" y="5" width="34" height="34" rx="10" /><circle cx="22" cy="22" r="8" /><circle cx="32" cy="12" r="1" /></>}</svg>{c.t}
             </div>); })}
         </div>
