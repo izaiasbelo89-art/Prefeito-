@@ -89,3 +89,5 @@ print('ganho geral dB',20*np.log10(g),'pico',np.abs(mix).max(),'n',len(mix)/SR)
 print('voz-fundo dB: menor',sorted(worst)[:4],'mediana',np.median([x[0] for x in worst]),'| faixa da fala menor',min(x[1] for x in worst),'mediana',np.median([x[1] for x in worst]))
 print('residuo voz',np.abs(mix/g-fundo-v).max())
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s24le',sys.argv[1]],input=mix.astype(np.float32).tobytes(),check=True)
+if len(sys.argv)>2:   # so o instrumental (musica + percussao + efeitos), no mesmo volume do video
+    subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-b:a','256k',sys.argv[2]],input=(fundo*g).astype(np.float32).tobytes(),check=True)
