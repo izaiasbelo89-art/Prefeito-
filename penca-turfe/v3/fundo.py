@@ -6,7 +6,7 @@ from planos import *
 O=os.environ.get('FUNDO','fundo/')
 M=33 # quadros extras depois do corte, para a transicao
 def quadro(i,n):  # n = quadro do filme; aceita sobra
-    t0,src,st,sp,a,b,_=P[i];L=T0[i+1]-t0 if i<len(P)-1 else 3.5
+    t0,src,st,sp,a,b,_=P[i];L=T0[i+1]-t0 if i<len(P)-1 else 4.7
     t=n/30;u=(t-t0);s=st+u*sp;s=max(0,min(s,21.1 if src=='a' else 40.93));q=np.clip(u/L,-.1,1.15);q=q*.7+.3*(q*q*(3-2*q)) if 0<=q<=1 else q
     x,y,w=(a[k]+(b[k]-a[k])*q for k in range(3));sw,sh=(1920,1080) if src=='a' else (2160,3840);h=w*1920/1080
     if h>sh: h=sh;w=h*.5625

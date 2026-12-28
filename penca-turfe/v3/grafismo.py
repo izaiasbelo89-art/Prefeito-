@@ -7,7 +7,7 @@ PAINEL=[(2.72,3.98,196,500,'e',1010),(3.98,5.04,1150,440,'e',1040),(4.96,6.28,10
 (16.32,22.22,966,726,'c',1040),(22.46,23.40,1206,312,'c',1040),(24.20,24.98,1282,300,'c',900),(25.00,26.44,200,512,'c',960),(26.46,28.60,196,566,'e',980),(28.60,30.84,1036,450,'d',1000),(32.12,34.28,1130,520,'c',1000),
 (36.40,37.46,206,560,'c',900),(37.48,39.26,1086,484,'e',1050),(39.42,41.02,1090,540,'c',860),(41.02,43.86,206,676,'e',1060)]
 # palavra vazada gigante por plano: (texto, y da base, sentido)
-VAZ={0:('TURFE',700,1),1:('TORCIDA',1240,-1),2:('CORRIDA',640,1),3:('FESTA',720,-1),4:('MILHA',1240,1),6:('301',900,-1),7:('POTROS',760,1),8:('45 KG',820,-1),9:('150 MIL',720,1),10:('CAMPEÃO',700,-1),11:('VELOZ',620,1),12:('RITMO',1330,1),13:('RAÇA',820,-1),14:('FORÇA',1330,1),15:('DISPUTA',1500,1),16:('CONVITE',1340,-1),17:('AMIGOS',700,1),18:('TURFE',700,-1),19:('NORDESTE',640,1),20:('PENCA',1500,-1),21:('UNIÃO',1340,1),22:('EMOÇÃO',800,1),23:('8 E 9',820,-1),24:('JOCKEY',1290,1),25:('TURFE',1700,-1)}
+VAZ={0:('LARGADA',480,1),1:('TORCIDA',1240,-1),2:('CORRIDA',640,1),3:('FESTA',720,-1),4:('MILHA',1240,1),6:('301',900,-1),7:('POTROS',760,1),8:('45 KG',820,-1),9:('150 MIL',720,1),10:('CAMPEÃO',700,-1),11:('VELOZ',620,1),12:('RITMO',1330,1),13:('RAÇA',820,-1),14:('FORÇA',1330,1),15:('DISPUTA',1500,1),16:('CONVITE',1340,-1),17:('AMIGOS',700,1),18:('TURFE',700,-1),19:('NORDESTE',640,1),20:('PENCA',1500,-1),21:('UNIÃO',1340,1),22:('EMOÇÃO',800,1),23:('8 E 9',820,-1),24:('JOCKEY',1290,1),25:('TURFE',1700,-1)}
 def seta(x,y,s): return poli([(x,y),(x+.55*s,y+.5*s),(x,y+s),(x+.36*s,y+s),(x+.91*s,y+.5*s),(x+.36*s,y)],True)   # seta da arte original da Turfe Online
 def fundo(c,t,i):   # atras dos cavalos
     if i not in VAZ: return
@@ -41,13 +41,15 @@ def moldura(c,t,i):   # cantoneiras, marcacao e riscos de velocidade
     if P[i][1]=='mapa' or i==25: a0=T0[i]
     else: a0=0
     k=eo(pr(t,.15,.6));g=70
-    for x,y,dx,dy in((44,150,1,1),(1036,150,-1,1),(44,1770,1,-1),(1036,1770,-1,-1)): c.drawPath(poli([(x+dx*g*k,y),(x,y),(x,y+dy*g*k)]),pt(BR,.75,4))
+    for x,y,dx,dy in((44,150,1,1),(44,1770,1,-1),(1036,1770,-1,-1)): c.drawPath(poli([(x+dx*g*k,y),(x,y),(x,y+dy*g*k)]),pt(BR,.75,4))
     u=t-T0[i]
     for j in range(7):   # riscos rapidos so na chegada de cada cena
         q=pr(u,.02+.035*j,.34)
         if 0<q<1: y=260+((j*7+i*3)%11)*140;X=lerp(-500,1500,eio(q));l=260+60*(j%4);c.drawLine(X,y,X+l,y,pt(VM if j%3==0 else BR,.7*(1-q*.4),5 if j%3==0 else 3))
+def marca_dagua(c):   # logo no canto superior direito, o video todo
+    d=124;im(c,LOGO,966-d/2,120-d/2,d,.86)
 def selo(c,t):       # anel de marcas em volta da logo na abertura e no fim
-    for a,b,x,y,r in((.10,2.62,540,745,335),(34.30,36.30,540,500,276),(44.36,48,540,790,340)):
+    for a,b,x,y,r in((.10,2.62,540,1170,234),(34.30,36.30,540,500,276),(44.36,48,540,790,340)):
         if a<=t<b:
             p=eio(pr(t,a,.9));q=1-pr(t,b-.2,.18) if b<48 else 1;n=72
             for j in range(int(n*p)):

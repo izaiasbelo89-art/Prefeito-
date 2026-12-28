@@ -14,7 +14,7 @@ def plano(i,n):   # filmagem tratada (azul transparente) + recorte dos cavalos
         for d in D: ce,l=cenas.camera(t+d);o=o+mapa.vista(ce,l,.42*cl((l-3)/6))[0]/len(D)
         g=o@np.array([.114,.587,.299],np.float32);o=g[...,None]+(o-g[...,None])*.55;az=.46;m=None;o=np.clip(o*1.45,0,255)
     else:
-        a=int(np.ceil(T0[i]*30-1e-6));b=min(FIM,int(np.ceil(T0[i+1]*30-1e-6))+14)-1;n=max(max(0,a-10),min(b,n));f=f'{FD}{i:02d}_{n:04d}';o=cv2.imread(f+'.jpg').astype(np.float32);m=cv2.imread(f+'_m.png',0);az=P[i][6]+.24
+        a=int(np.ceil(T0[i]*30-1e-6));b=min(FIM,int(np.ceil(T0[i+1]*30-1e-6))+14)-1;n=max(max(0,a-10),min(b,n));f=f'{FD}{i:02d}_{n:04d}';o=cv2.imread(f+'.jpg').astype(np.float32);m=cv2.imread(f+'_m.png',0) if i else None;az=P[i][6]+.24
         x=np.clip(o/255,0,1);x=x*.55+.45*x*x*(3-2*x);g=(x@np.array([.114,.587,.299],np.float32))[...,None];o=(g+(x-g)*.62)*255;hv=(g+(x-g)*1.0)*255
         if m is not None: m=(m.astype(np.float32)/255)[...,None]
     if m is not None:   # cavalos recortados: menos azul que o fundo, para saltarem
@@ -25,7 +25,7 @@ def plano(i,n):   # filmagem tratada (azul transparente) + recorte dos cavalos
     if m is not None:
         o=o*(1-m)+np.clip(hv,0,255)*m;u=n/30-T0[i]   # traco de luz percorre o contorno dos cavalos
         if -.1<u<1.5:
-            b=(m[...,0]>.5).astype(np.uint8);nc,lb,st,_=cv2.connectedComponentsWithStats(b);b=np.isin(lb,[z for z in range(1,nc) if st[z,4]>.3*st[1:,4].max()]).astype(np.uint8) if nc>1 else b;b=cv2.morphologyEx(b,cv2.MORPH_OPEN,np.ones((9,9),np.uint8));e=(cv2.dilate(b,np.ones((7,7),np.uint8))-b).astype(np.float32);e=cv2.GaussianBlur(e,(0,0),1.1);w=inclinada(lerp(-300,1500,eio(cl(u/.8))),200)[...,0]*(1-inclinada(lerp(-300,1500,eio(cl((u-.55)/.9))),260)[...,0]);e=e*w;gl=cv2.GaussianBlur(e,(0,0),9);o=o+(e[...,None]*np.array([255,240,215],np.float32)*.95+gl[...,None]*np.array([255,150,60],np.float32)*.9)
+            b=(m[...,0]>.5).astype(np.uint8);nc,lb,st,_=cv2.connectedComponentsWithStats(b);b=np.isin(lb,[z for z in range(1,nc) if st[z,4]>.3*st[1:,4].max() and (P[i][1]=='a' or st[z,2]>st[z,3])]).astype(np.uint8) if nc>1 else b;b=cv2.morphologyEx(b,cv2.MORPH_OPEN,np.ones((9,9),np.uint8));e=(cv2.dilate(b,np.ones((7,7),np.uint8))-b).astype(np.float32);e=cv2.GaussianBlur(e,(0,0),1.1);w=inclinada(lerp(-300,1500,eio(cl(u/.8))),200)[...,0]*(1-inclinada(lerp(-300,1500,eio(cl((u-.55)/.9))),260)[...,0]);e=e*w;gl=cv2.GaussianBlur(e,(0,0),9);o=o+(e[...,None]*np.array([255,240,215],np.float32)*.95+gl[...,None]*np.array([255,150,60],np.float32)*.9)
     return np.clip(o,0,255)*VIG,m
 def camada(f,ts):   # desenha em varios instantes do obturador e tira a media (motion blur); mais amostras quando algo corre
     a,b=um(f,ts[0]),um(f,ts[-1]);n=0 if np.array_equal(a,b) else 13
@@ -49,8 +49,8 @@ def sombra(o,t):
     k=k*k*(3-2*k) if 0 else k
     return o*(1-k)+AZB*.62*k
 # transicoes: indice do plano que entra -> tipo
-TR={1:'cavalo',2:'chicote',3:'chicote-',4:'chicote',5:'faixa',6:'mergulho',7:'cavalo',8:'chicote',9:'faixa',10:'funde',11:'faixa',12:'chicote',13:'cavalo',14:'chicote',15:'chicote',16:'faixa',17:'chicote-',18:'chicote',19:'funde',20:'faixa',21:'chicote',22:'chicote-',23:'cavalo',24:'chicote',25:'faixa'}
-DU=dict(cavalo=(4,7),chicote=(3,4),faixa=(5,7),mergulho=(6,6),funde=(5,6))   # quadros antes/depois do corte
+TR={1:'cavalo',2:'chicote',3:'chicote-',4:'chicote',5:'faixa',6:'mergulho',7:'cavalo',8:'chicote',9:'faixa',10:'funde',11:'faixa',12:'chicote',13:'cavalo',14:'chicote',15:'chicote',16:'faixa',17:'chicote-',18:'chicote',19:'funde',20:'faixa',21:'chicote',22:'chicote-',23:'cavalo',24:'chicote',25:'preto'}
+DU=dict(cavalo=(4,7),chicote=(3,4),faixa=(5,7),mergulho=(6,6),funde=(5,6),preto=(8,12))   # quadros antes/depois do corte
 def borrao(o,l):
     l=int(l)
     if l<3: return o
@@ -76,6 +76,7 @@ def fundo(n):
         if tp=='faixa':
             q=eio(p);x=lerp(-320,2150,q);w0=inclinada(x-640,3);w1=inclinada(x,3);r=np.clip(w1-inclinada(x-46,3),0,1);r2=np.clip(inclinada(x-600,3)-w0,0,1);A=A*(1-w1)+AZB*1.0*w1;o=A*(1-w0)+B*w0;V=np.array([43,35,227],np.float32);o=o*(1-r)+V*r;o=o*(1-r2)+245*r2;return borrao(o,18),None,p
         if tp=='mergulho': q=eio(p);ce,l=cenas.camera(t);A=zoom(A,1+2.2*ei(p),.10*p+.02,(cenas.PARTIDOR-ce)*1080/(l*mapa.KM)+[540,960]);B=zoom(B,1.35-.35*eo(p),.08*(1-p));return A*(1-q)+B*q,None,p
+        if tp=='preto': return (A*eio(cl(1-p/.4)) if n<k else B*eio(cl((p-.4)/.6))),None,p   # apaga e a tela final acende
         q=p*p*(3-2*p);return A*(1-q)+B*q,None,p
     o,m=plano(i,n);return o,m,None
 def quadro(n):
@@ -86,7 +87,10 @@ def quadro(n):
     def tudo(c,t):
         grafismo.moldura(c,t,i);grafismo.paineis(c,t);grafismo.selo(c,t);cenas.CENAS[i](c,t)
     o=aplica(o,camada(tudo,ts))
-    return np.uint8(np.clip(o+RU[n%4],0,255))
+    MD=globals().setdefault('_MD',um(lambda c,t:grafismo.marca_dagua(c),0).astype(np.float32));o=aplica(o,MD,.35)
+    x=pr(t,0,.5);y=1-pr(t,FIM/30-1.0,.9);z=x*x*(3-2*x)*y*y*(3-2*y)   # acende no comeco, apaga no fim
+    if z<=0: return np.zeros((H,W,3),np.uint8)
+    return np.uint8(np.clip((o+RU[n%4])*z,0,255))
 RU=[np.random.default_rng(k).normal(0,1.3,(H,W,1)).astype(np.float32) for k in range(4)]
 if __name__=='__main__':
     if sys.argv[1]=='folha':

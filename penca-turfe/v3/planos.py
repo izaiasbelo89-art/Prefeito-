@@ -1,7 +1,7 @@
 # Planos de filmagem: inicio no filme, fonte (a=1080p 60q, b=4K vertical), inicio na fonte, velocidade, recorte inicial e final (x,y,largura em px da fonte), azul (0-1)
-FIM=1421
+FIM=1457   # 48,57 s: 1,2 s a mais no fim para apagar com calma
 P=[
-(0.00,'b',35.00,.52,(330,60,1300),(430,150,1230),.34),
+(0.00,'a',0.00,1.,(740,0,607),(830,0,607),.19),
 (2.74,'b',2.35,1.,(0,480,1860),(200,860,1660),.34),
 (3.95,'b',34.25,1.,(260,820,1560),(360,1000,1420),.32),
 (5.10,'a',13.20,.75,(720,0,607),(830,0,607),.32),
