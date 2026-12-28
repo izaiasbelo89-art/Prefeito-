@@ -1,3 +1,7 @@
 __pycache__/
 # audio de referencia de outro trabalho
 src/quixelo/
+# musica de terceiro e trechos brutos: ficam so no pacote enviado ao dono
+v2/trilha/
+v2/filmagens/
+*.zip

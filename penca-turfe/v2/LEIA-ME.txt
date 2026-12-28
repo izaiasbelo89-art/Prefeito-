@@ -1,0 +1,9 @@
+3ª PENCA TURFE ONLINE - projeto editavel (versao 2)
+dados.py    textos das legendas, tempos, cores e trechos de filmagem (4,36 s no total)
+cenas.py    as 14 cenas, uma funcao por cena
+desenho.py  tipografia, fichas, selos, raias
+filme.py    transicoes, legendas e renderizacao
+som.py      voz + trilha + efeitos
+montar.sh   refaz o MP4 final
+Instalar: pip install skia-python uharfbuzz opencv-python-headless scipy numpy ; e ter o ffmpeg.
+Fontes: Barlow Condensed e Inter (licenca livre OFL, em fontes/).
