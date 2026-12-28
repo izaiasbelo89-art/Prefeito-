@@ -1,0 +1,10 @@
+3ª PENCA TURFE ONLINE - projeto editavel (versao 3, filmagem real + motion design)
+cenas.py    textos, tempos, tarjas, rota do mapa (uma funcao por cena)
+planos.py   quais trechos de filmagem entram, enquadramento e quantidade de azul
+filme.py    tratamento azul, transicoes, motion blur e renderizacao
+base.py     tipografia, linhas, logo formada pelo contorno
+mapa.py     satelite Esri/Maxar + rota pelas vias (OpenStreetMap)
+som.py      voz aprovada + forro instrumental + efeitos
+fundo.py    gera as filmagens a partir dos videos originais; filmagens/ ja traz o resultado
+montar.sh   refaz o MP4 final
+Fontes: Barlow Condensed e Inter (licenca livre OFL).
