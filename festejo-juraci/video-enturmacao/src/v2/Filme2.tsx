@@ -89,7 +89,7 @@ export const Filme2: React.FC = () => {
     <AbsoluteFill style={{background: '#000', opacity: 1 - p(f, 0, 6) }} />
 
     <Sequence from={s(AUDIO_EM)} layout="none"><Audio src={staticFile('narracao.mp3')} /></Sequence>
-    {TRILHA && <Audio src={staticFile(TRILHA)} volume={(q) => interpolate(q, [0, 14, 24, n(31.8), n(32.3), 1068, 1079], [0.6, 0.6, VOLUME_TRILHA, VOLUME_TRILHA, 0.62, 0.62, 0], {extrapolateRight: 'clamp'})} />}
+    {TRILHA && <Audio src={staticFile(TRILHA)} volume={(q) => interpolate(q, [0, 14, 24, n(31.8), n(32.3), 1040, 1078], [0.55, 0.55, VOLUME_TRILHA, VOLUME_TRILHA, 0.58, 0.58, 0], {extrapolateRight: 'clamp'})} />}
     {([[11, 'faixa', 0.2], [80, 'faixa', 0.07], [215, 'faixa', 0.1], [288, 'faixa', 0.08], [Q.ent, 'faixa', 0.18], [n(11.98) + 4, 'encaixe', 0.34], [565, 'faixa', 0.09], [628, 'faixa', 0.07], [711, 'faixa', 0.08], [808, 'faixa', 0.09], [Q.fim + 24, 'encaixe', 0.28]] as [number, string, number][]).map(([q, a, v]) => <Sequence key={q + a} from={q} layout="none"><Audio src={staticFile(`sfx-${a}.wav`)} volume={v} /></Sequence>)}
   </AbsoluteFill>);
 };
