@@ -1,37 +1,11 @@
 import React from 'react';
-import {AbsoluteFill, Audio, continueRender, delayRender, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, continueRender, delayRender, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {AUDIO_EM, LEGENDAS, TRILHA, VOLUME_TRILHA, n, s} from '../dados';
-import {Satelite} from './Satelite';
+import {Fundo} from './Fundo';
 import {Fio, I, K, L, T, entra, m, p, some, vai} from './tipo';
 
 // Marcos (frames). n(x) = instante x da narração.
 export const Q = {marca: n(0.78), nome: n(3.2), mapa: n(6.58), antes: n(9.0), ent: n(11.62), disp: n(17.3), forro: n(19.2), real: n(21.42), tux: n(23.95), rancho: n(25.04), breve: n(26.34), fim: n(30.45)};
-type Cena = {v: string; de: number; ate: number; esc: number; z: [number, number]; y?: number; corte?: 'fusao' | 'faixa'};
-// esc = quanto o fundo escurece (0 a 1)
-const CENAS: Cena[] = [
-  {v: '01-joqueis', de: 0, ate: Q.nome + 14, esc: 0.3, z: [1.08, 1.0]},
-  {v: '02-torcida', de: Q.nome, ate: Q.mapa + 14, esc: 0.46, z: [1.0, 1.06]},
-  {v: '03-pista', de: Q.antes, ate: Q.ent + 16, esc: 0.36, z: [1.06, 1.0]},
-  {v: '04-enturmacao', de: Q.ent, ate: Q.disp + 14, esc: 0.62, z: [1.0, 1.07], corte: 'faixa'},
-  {v: '05-disputa-a', de: Q.disp, ate: Q.disp + 40, esc: 0.12, z: [1.0, 1.05], corte: 'faixa'},
-  {v: '06-disputa-b', de: Q.disp + 27, ate: Q.forro + 14, esc: 0.12, z: [1.08, 1.03]},
-  {v: '07-forro', de: Q.forro, ate: Q.real + 14, esc: 0.28, z: [1.0, 1.06], corte: 'faixa'},
-  {v: '08-comunidade', de: Q.real, ate: n(23.1) + 14, esc: 0.42, z: [1.06, 1.0]},
-  {v: '09-cavalo-tuxaua', de: n(23.1), ate: Q.rancho + 14, esc: 0.14, z: [1.0, 1.04]},
-  {v: '10-rancho', de: Q.rancho, ate: Q.breve + 14, esc: 0.44, z: [1.05, 1.0]},
-  {v: '11-breve', de: Q.breve, ate: Q.fim + 14, esc: 0.44, z: [1.0, 1.07], corte: 'faixa'},
-  {v: '12-final', de: Q.fim, ate: 1080, esc: 0.5, z: [1.07, 1.0]},
-];
-const passagem = (f: number, de: number, corte?: string): React.CSSProperties => { if (de === 0) return {}; const t = p(f, de, de + 14);
-  if (corte === 'faixa') { const x = m(-420, 1100, p(f, de, de + 15)); return {clipPath: `polygon(-10px 0, ${x + 400}px 0, ${x}px 1920px, -10px 1920px)`}; } return {opacity: t}; };
-const Fundo: React.FC<{c: Cena}> = ({c}) => { const f = useCurrentFrame(); if (f < c.de || f >= c.ate) return null; const z = interpolate(f, [c.de, c.ate], c.z);
-  return (<AbsoluteFill style={passagem(f, c.de, c.corte)}><Sequence from={c.de} layout="none"><OffthreadVideo muted src={staticFile(`fundo/${c.v}.mp4`)} style={{position: 'absolute', width: 1080, height: 1920, transform: `scale(${z})`}} /></Sequence>
-    <AbsoluteFill style={{background: `rgba(20,10,5,${c.esc})`}} />
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(12,6,3,.5) 0%, rgba(12,6,3,0) 24%, rgba(12,6,3,0) 40%, rgba(12,6,3,.54) 72%, rgba(12,6,3,.8) 100%)'}} /></AbsoluteFill>); };
-/** Fio inclinado que corre na frente do corte de faixa */
-const Corte: React.FC<{de: number}> = ({de}) => { const f = useCurrentFrame(); if (f < de || f > de + 15) return null; const x = m(-420, 1100, p(f, de, de + 15));
-  return <svg viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}><polygon points={`${x + 400},0 ${x + 414},0 ${x + 14},1920 ${x},1920`} fill={K.ouro} /><polygon points={`${x + 440},0 ${x + 443},0 ${x + 43},1920 ${x + 40},1920`} fill={K.marfim} opacity={0.6} /></svg>; };
-
 const VemAi = () => { const f = useCurrentFrame(); if (f > Q.marca + 12) return null;
   const tr = p(f, 0, 18, Easing.out(Easing.quad)), sai = p(f, Q.marca - 3, Q.marca + 9, some);
   const linha = (t: string, y: number, em: number, id: string, z: number) => { const g = p(f, em, em + 13), a = {x: 58, y, fontFamily: T, fontWeight: 900, fontSize: z, letterSpacing: -4} as const; const dy = -sai * 640;
@@ -56,10 +30,7 @@ export const Filme2: React.FC = () => {
   React.useEffect(() => { Promise.all([`700 90px "${T}"`, `800 90px "${T}"`, `900 90px "${T}"`, `600 40px "${I}"`, `700 40px "${I}"`].map((x) => document.fonts.load(x, 'AÇÃOÍª'))).then(() => continueRender(h)); }, [h]);
   const X = 70, sN = Q.mapa - 7, sM = Q.antes - 6, sE = Q.disp - 7, sT = Q.breve - 7, sB = Q.fim - 7;
   return (<AbsoluteFill style={{background: K.tinta, overflow: 'hidden'}}>
-    {CENAS.slice(0, 2).map((c) => <Fundo key={c.v} c={c} />)}
-    {f >= Q.mapa && f < Q.antes + 14 && <AbsoluteFill style={passagem(f, Q.mapa, 'faixa')}><Satelite ini={Q.mapa} /><AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,6,3,.55), rgba(10,6,3,0) 24%, rgba(10,6,3,0) 46%, rgba(10,6,3,.66) 66%, rgba(10,6,3,.9))'}} /></AbsoluteFill>}
-    {CENAS.slice(2).map((c) => <Fundo key={c.v} c={c} />)}
-    {[Q.mapa, ...CENAS.filter((c) => c.corte).map((c) => c.de)].map((d) => <Corte key={d} de={d} />)}
+    <AbsoluteFill style={{zIndex: 0, isolation: 'isolate'}}><Fundo /></AbsoluteFill>
 
     <VemAi />
 
@@ -119,6 +90,6 @@ export const Filme2: React.FC = () => {
 
     <Sequence from={s(AUDIO_EM)} layout="none"><Audio src={staticFile('narracao.mp3')} /></Sequence>
     {TRILHA && <Audio src={staticFile(TRILHA)} volume={(q) => interpolate(q, [0, 6, 16, 24, n(31.8), n(32.3), 1035, 1078], [0.5, 0.5, 0.5, VOLUME_TRILHA, VOLUME_TRILHA, 0.55, 0.55, 0], {extrapolateRight: 'clamp'})} />}
-    {([[11, 'faixa', 0.22], [Q.mapa, 'faixa', 0.13], [Q.ent, 'faixa', 0.18], [n(11.98) + 4, 'encaixe', 0.34], [Q.disp, 'faixa', 0.18], [Q.forro, 'faixa', 0.14], [Q.breve, 'faixa', 0.14], [Q.fim + 24, 'encaixe', 0.28]] as [number, string, number][]).map(([q, a, v]) => <Sequence key={q + a} from={q} layout="none"><Audio src={staticFile(`sfx-${a}.wav`)} volume={v} /></Sequence>)}
+    {([[11, 'faixa', 0.2], [80, 'faixa', 0.07], [215, 'faixa', 0.1], [288, 'faixa', 0.08], [Q.ent, 'faixa', 0.18], [n(11.98) + 4, 'encaixe', 0.34], [565, 'faixa', 0.09], [628, 'faixa', 0.07], [711, 'faixa', 0.08], [808, 'faixa', 0.09], [Q.fim + 24, 'encaixe', 0.28]] as [number, string, number][]).map(([q, a, v]) => <Sequence key={q + a} from={q} layout="none"><Audio src={staticFile(`sfx-${a}.wav`)} volume={v} /></Sequence>)}
   </AbsoluteFill>);
 };
