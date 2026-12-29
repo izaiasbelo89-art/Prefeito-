@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Render</title><style>body{margin:0}</style><canvas id="c"></canvas>
+<script type="module">
+import {criarComposicao,carregarDados} from './src/composicao.js';
+const p=new URLSearchParams(location.search);const d=await carregarDados();
+const comp=await criarComposicao(document.getElementById('c'),d,{marcadores:p.get('limpa')!=='1'});
+window.total=comp.tempo.total;window.tempo=comp.tempo;
+window.quadro=async(t,q=.95)=>{await comp.preparar(t);comp.desenhar(t);const b=await new Promise(r=>document.getElementById('c').toBlob(r,'image/jpeg',q));const u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+window.pronto=true;
+</script>

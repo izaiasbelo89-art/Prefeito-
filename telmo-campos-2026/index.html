@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Telmo Campos, 2026 em movimento</title>
+<meta name="claude:search" content="Painel de revisão de um vídeo vertical de retrospectiva: mapa animado das 33 viagens de Telmo Campos em 2026, saindo de Fortaleza. A pessoa assiste, pula para cada evento, ajusta nomes, datas, km e tempos, testa fotos e vídeos nas janelas de mídia e lê as notas de fonte. Tons de areia, grafite e cobre, parecido com um editor de motion design.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(assets/fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(assets/fonts/barlow-condensed-latin-700-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:400;src:url(assets/fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(assets/fonts/barlow-latin-600-normal.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#dfd5c1,#1f1d1a);--folha:light-dark(#f2ebdd,#2b2824);--ink:light-dark(#2a2927,#efe7d8);--suave:light-dark(#5c5548,#b8ad99);--linha:light-dark(#c3b79f,#4a443b);--cobre:light-dark(#a34a22,#e58a5c);--verde:light-dark(#23584c,#7dbba9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:20px 16px 56px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+h1,h2,b.n{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px);font-weight:700}h2{font-size:30px;font-weight:600;margin-bottom:10px}p{margin:8px 0;max-width:64ch}
+#palco{position:relative}canvas{display:block;width:100%;max-width:min(100%,calc(74vh*9/16));margin:auto;aspect-ratio:9/16;background:#cfc5b0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button,.bt{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer;display:inline-flex;align-items:center}
+button.p{background:var(--ink);color:var(--folha)}:focus-visible{outline:3px solid var(--cobre);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--cobre);margin:0}label.c{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}label.c input{width:20px;height:20px;accent-color:var(--cobre)}
+#tempo{font-variant-numeric:tabular-nums;margin-left:auto}
+section{background:var(--folha);padding:20px 16px}
+.bl{font:600 22px "Barlow Condensed",sans-serif;margin:20px 0 4px;color:var(--suave)}
+details{border-top:1px solid var(--linha)}summary{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:10px 0;cursor:pointer;list-style:none;align-items:baseline}summary::-webkit-details-marker{display:none}
+summary b.n{font-size:22px;color:var(--cobre)}summary b.n.a{color:var(--verde)}summary small{display:block;color:var(--suave);font-size:14px}summary span:last-child{font-size:14px;color:var(--suave);white-space:nowrap}
+details.on summary{background:var(--bg);box-shadow:0 0 0 8px var(--bg)}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:6px 0 14px}.f label{font-size:14px;color:var(--suave)}.f .w{grid-column:1/-1}
+.f input{width:100%;min-height:44px;font:16px Barlow,sans-serif;padding:6px 10px;border:1px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:4px}
+.nota{display:none;font-size:15px;padding:0 0 14px;overflow-wrap:anywhere}.rev .nota{display:block}.nota a{color:var(--cobre)}
+ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--linha);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}li span{flex:1 1 220px}
+li input[type=file]{position:absolute;opacity:0;width:1px;height:1px}li input:focus-visible+*{outline:3px solid var(--cobre)}
+.v{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}video{width:100%;aspect-ratio:9/16;background:#cfc5b0;display:block}
+#msg{min-height:24px;color:var(--cobre);font-weight:600}
+@media(min-width:960px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}#esq{position:sticky;top:16px}.dir{display:grid;gap:20px}}
+</style></head><body><main>
+<div id="esq"><h1>Telmo Campos, 2026 em movimento</h1><p id="res"></p>
+<div id="palco"><canvas id="tela" aria-label="Prévia animada do vídeo"></canvas></div>
+<input type="range" id="barra" min="0" max="90" step="0.0333" value="0" aria-label="Posição no vídeo">
+<div class="ctl"><button class="p" id="play">Reproduzir</button><button id="ant">Anterior</button><button id="seg">Próxima</button><span id="tempo"></span></div>
+<div class="ctl"><label class="c"><input type="checkbox" id="revisao">Modo de revisão (fontes)</label><label class="c"><input type="checkbox" id="marc" checked>Mostrar espaços de mídia</label></div></div>
+<div class="dir">
+<section><h2>MP4 prontos</h2><div class="v"><figure style="margin:0"><video controls playsinline preload="none" poster="saida/capa.jpg" src="saida/telmo-campos-2026-limpa.mp4"></video><figcaption>Versão limpa, só mapa e textos</figcaption></figure><figure style="margin:0"><video controls playsinline preload="none" poster="saida/capa-midia.jpg" src="saida/telmo-campos-2026.mp4"></video><figcaption>Prévia técnica, com os espaços de foto e vídeo marcados</figcaption></figure></div><p>1080 x 1920, 30 quadros por segundo, sem som.</p></section>
+<section><h2>As 33 viagens</h2><p>Abra uma viagem para ver o trecho e corrigir nome, datas, km ou tempo. A prévia muda na hora; os MP4 só mudam depois de uma nova renderização.</p><div class="ctl"><button id="copiar">Copiar meus ajustes</button><button id="zerar">Voltar ao original</button></div><div id="msg" role="status"></div><div id="lista"></div></section>
+<section><h2>Fotos e vídeos do Telmo</h2><p>Teste um arquivo na prévia. Ele fica apenas neste aparelho e some ao fechar a página. O som dos vídeos permanece desligado.</p><ul id="midias"></ul></section>
+<section><h2>Marcações de voz</h2><p>Texto do briefing, ainda não gravado.</p><ul id="voz"></ul></section>
+</div></main>
+<script type="module">
+import {criarComposicao,carregarDados,dataTela,num} from './src/composicao.js';
+const $=i=>document.getElementById(i),dados=await carregarDados(),orig=structuredClone(dados),CH='telmo2026-ajustes';
+let aj={};try{aj=JSON.parse(localStorage.getItem(CH))||{}}catch{}
+const CV=['data_inicio','data_fim','km_ida_estimados'];
+function aplicar(){dados.viagens.forEach((v,i)=>{for(const k of CV)v[k]=aj[v.id]?.[k]??orig.viagens[i][k];v.km_volta_estimados=aj[v.id]?.km_ida_estimados??orig.viagens[i].km_volta_estimados});dados.edicao.eventos.forEach((e,i)=>{for(const k of['nome_tela','duracao'])e[k]=aj[e.id]?.[k]??orig.edicao.eventos[i][k]})}
+aplicar();
+const comp=await criarComposicao($('tela'),dados,{escala:.6});let t=0,toca=false,antes=0,sujo=true;
+const mm=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const resumo=()=>{const T=comp.tempo;$('res').textContent=`${T.eventos.length} viagens, ${T.cidades} cidades, ${T.estados} estados. Aproximadamente ${num(T.km,1)} km de referência em ${num(T.total,1)} segundos.`;$('barra').max=T.total};
+const ir=x=>{t=Math.max(0,Math.min(comp.tempo.total-.01,x));sujo=true};
+let atual=0;
+function quadro(agora){if(toca){t+=Math.min(.1,(agora-antes)/1000);sujo=true;if(t>=comp.tempo.total-.03){t=comp.tempo.total-.03;tocar(false)}}antes=agora;
+ if(sujo){sujo=false;comp.preparar(t);comp.desenhar(t);$('barra').value=t;$('tempo').textContent=mm(t)+' / '+mm(comp.tempo.total);const e=comp.tempo.eventos.find(e=>t>=e.ini&&t<e.fim),id=e?.id||0;if(id!==atual){document.querySelector('details.on')?.classList.remove('on');if(id)$('v'+id).classList.add('on');atual=id}}requestAnimationFrame(quadro)}
+const tocar=v=>{toca=v;$('play').textContent=v?'Pausar':'Reproduzir'};
+$('play').onclick=()=>{if(!toca&&t>=comp.tempo.total-.1)t=0;tocar(!toca)};
+$('barra').oninput=e=>{tocar(false);ir(+e.target.value)};
+const meio=e=>e.ini+e.dur*.36;
+$('ant').onclick=()=>{tocar(false);const e=comp.tempo.eventos.filter(e=>meio(e)<t-.02).at(-1);ir(e?meio(e):2.8)};
+$('seg').onclick=()=>{tocar(false);const e=comp.tempo.eventos.find(e=>meio(e)>t+.02);ir(e?meio(e):comp.tempo.total-2)};
+$('revisao').onchange=e=>document.body.classList.toggle('rev',e.target.checked);
+$('marc').onchange=e=>{comp.marcadores=e.target.checked;sujo=true};
+const el=(n,p={},...f)=>{const x=Object.assign(document.createElement(n),p);x.append(...f);return x};
+const LINKS=[['Evento','fonte_evento'],['Resultado','resultado_url'],['Distância','fonte_km']];
+function lista(){const L=$('lista'),ab=new Set([...L.querySelectorAll('details[open]')].map(d=>d.id)),fo=document.activeElement?.id;atual=0;L.replaceChildren();for(const b of comp.tempo.blocos){if(!b.eventos)continue;L.append(el('div',{className:'bl',textContent:`${b.nome}, ${mm(b.ini)} a ${mm(b.fim)}`}));
+ for(const e of comp.tempo.eventos.filter(e=>e.bloco===b.id)){const s=el('summary',{},el('b',{className:'n'+(e.aereo?' a':''),textContent:e.id}),el('span',{},e.nome_tela,el('small',{textContent:`${e.municipio}-${e.uf}, ${e.aereo?'avião + local':'estrada'}`})),el('span',{textContent:dataTela(e)}));
+ const f=el('div',{className:'f'}),campo=(r,k,tipo,val,w)=>{const i=el('input',{type:tipo,value:val,id:`c${e.id}-${k}`});if(tipo==='number'){i.step=k==='duracao'?.1:.1;i.min=k==='duracao'?1:0}i.onchange=()=>{const v=tipo==='number'?+i.value:i.value;if(!i.value||(k==='duracao'&&v<1))return i.value=val;(aj[e.id]??={})[k]=v;salvar()};f.append(el('label',{className:w?'w':''},r,i))};
+ campo('Nome na tela','nome_tela','text',e.nome_tela,1);campo('Início','data_inicio','date',e.data_inicio);campo('Fim','data_fim','date',e.data_fim);campo('Km de referência (só ida)','km_ida_estimados','number',e.km_ida_estimados);campo('Tempo no vídeo (s)','duracao','number',e.dur);
+ const n=el('div',{className:'nota'},el('div',{textContent:`Nome completo: ${e.evento}. Local: ${e.local}.`}),el('div',{textContent:e.metodo_km}),el('div',{textContent:e.observacoes}),el('div',{textContent:'Presença: '+e.presenca}));const ls=el('div');for(const[r,k]of LINKS)if(e[k])ls.append(el('a',{href:e[k],target:'_blank',rel:'noopener',textContent:r}),'  ');n.append(ls);
+ const d=el('details',{id:'v'+e.id,open:ab.has('v'+e.id)},s,f,n);s.onclick=()=>{if(!d.open){tocar(false);const x=comp.tempo.eventos.find(y=>y.id===e.id);ir(meio(x))}};L.append(d)}}if(fo&&/^c\d/.test(fo))$(fo)?.focus()}
+function salvar(){try{localStorage.setItem(CH,JSON.stringify(aj))}catch{}aplicar();comp.atualizar();resumo();sujo=true;$('msg').textContent='Ajuste aplicado à prévia.';setTimeout(lista)}
+$('zerar').onclick=()=>{aj={};salvar();$('msg').textContent='Dados originais restaurados.'};
+$('copiar').onclick=async()=>{const s=JSON.stringify(aj,null,1);if(s==='{}')return $('msg').textContent='Nenhum ajuste feito ainda.';try{await navigator.clipboard.writeText('Ajustes do vídeo do Telmo:\n'+s);$('msg').textContent='Copiado. Cole na conversa com o Claude para aplicar ao projeto.'}catch{$('msg').textContent='Não consegui copiar neste aparelho.'}};
+for(const m of dados.edicao.midia){const i=el('input',{type:'file',accept:'image/*,video/*',id:'m-'+m.id}),st=el('span',{},m.descricao);i.onchange=async()=>{const a=i.files[0];if(!a)return;m.arquivo=URL.createObjectURL(a);m.tipo=a.type.startsWith('video')?'video':'imagem';try{await comp.carregarMidia();st.textContent=m.descricao+' (em teste)';const x=typeof m.em==='number'?comp.tempo.eventos.find(e=>e.id===m.em):comp.tempo.blocos.find(b=>b.id===m.em);tocar(false);ir(x.ini+(x.dur?x.dur*.57:2.6));$('palco').scrollIntoView({block:'center'})}catch{m.arquivo=null;st.textContent=m.descricao+': formato não aceito, use JPG, PNG ou MP4'}};
+ $('midias').append(el('li',{},st,el('label',{},i,el('span',{className:'bt',textContent:'Escolher arquivo'}))))}
+for(const n of dados.edicao.narracao){const b=el('button',{textContent:mm(n.inicio)+' a '+mm(n.fim)});b.onclick=()=>{ir(n.inicio);tocar(true);$('palco').scrollIntoView({block:'center'})};$('voz').append(el('li',{},b,el('span',{textContent:n.texto})))}
+resumo();lista();ir(2.8);requestAnimationFrame(quadro);
+</script></body></html>

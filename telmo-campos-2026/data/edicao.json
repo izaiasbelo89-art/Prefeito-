@@ -1,0 +1,362 @@
+{
+ "formato": {
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30
+ },
+ "textos": {
+  "titulo": "Telmo Campos",
+  "ano": "2026",
+  "abertura": [
+   "Todo caminho",
+   "começa em",
+   "algum lugar."
+  ],
+  "ultimo": "Último destino do ano",
+  "km": "Cerca de 38 mil km",
+  "km_nota": "estimativa de ida e volta",
+  "encerramento": [
+   "Obrigado a quem",
+   "fez parte do caminho."
+  ]
+ },
+ "blocos": [
+  {
+   "id": "abertura",
+   "nome": "Abertura",
+   "duracao": 4
+  },
+  {
+   "id": "b1",
+   "nome": "Janeiro a março",
+   "eventos": [
+    1,
+    8
+   ]
+  },
+  {
+   "id": "b2",
+   "nome": "Abril a julho",
+   "eventos": [
+    9,
+    18
+   ]
+  },
+  {
+   "id": "b3",
+   "nome": "Agosto a setembro",
+   "eventos": [
+    19,
+    24
+   ]
+  },
+  {
+   "id": "b4",
+   "nome": "Outubro a dezembro",
+   "eventos": [
+    25,
+    33
+   ]
+  },
+  {
+   "id": "dimensao",
+   "nome": "A dimensão do ano",
+   "duracao": 7
+  },
+  {
+   "id": "encerramento",
+   "nome": "Encerramento pessoal",
+   "duracao": 5
+  }
+ ],
+ "eventos": [
+  {
+   "id": 1,
+   "nome_tela": "II Penca Turfe Online",
+   "duracao": 2.2
+  },
+  {
+   "id": 2,
+   "nome_tela": "I Penca Padroeiro São Sebastião",
+   "duracao": 2.2
+  },
+  {
+   "id": 3,
+   "nome_tela": "X GP Haras Iguatu",
+   "duracao": 2.2
+  },
+  {
+   "id": 4,
+   "nome_tela": "III GP Amigos do Camará",
+   "duracao": 1.6
+  },
+  {
+   "id": 5,
+   "nome_tela": "V GP Raimundo Barroso",
+   "duracao": 1.8
+  },
+  {
+   "id": 6,
+   "nome_tela": "GP Catuana",
+   "duracao": 1.8
+  },
+  {
+   "id": 7,
+   "nome_tela": "XIX Torneio Haras Primavera",
+   "duracao": 1.5
+  },
+  {
+   "id": 8,
+   "nome_tela": "XX Festival da Melancia",
+   "duracao": 4.7
+  },
+  {
+   "id": 9,
+   "nome_tela": "II GP Rancho R&M",
+   "duracao": 1.6
+  },
+  {
+   "id": 10,
+   "nome_tela": "GP Hipódromo Malícia",
+   "duracao": 2.2
+  },
+  {
+   "id": 11,
+   "nome_tela": "III Torneio Haras Monte Verde",
+   "duracao": 1.6
+  },
+  {
+   "id": 12,
+   "nome_tela": "I GP Garanhões Cearenses",
+   "duracao": 1.6
+  },
+  {
+   "id": 13,
+   "nome_tela": "GP Mega Race e Sorocaba Futurity",
+   "duracao": 3.2
+  },
+  {
+   "id": 14,
+   "nome_tela": "VI GP Bahia Futurity",
+   "duracao": 2.1
+  },
+  {
+   "id": 15,
+   "nome_tela": "I GP Expedito Nobre",
+   "duracao": 2.1
+  },
+  {
+   "id": 16,
+   "nome_tela": "GPs Rei e Rainha da Velocidade e Super Speed",
+   "duracao": 2.4
+  },
+  {
+   "id": 17,
+   "nome_tela": "XVII Torneio Fortaleza Quarter Horse Show",
+   "duracao": 1.6
+  },
+  {
+   "id": 18,
+   "nome_tela": "Penca Hipódromo Camará",
+   "duracao": 1.6
+  },
+  {
+   "id": 19,
+   "nome_tela": "V GP Mega Uatumã",
+   "duracao": 4.2
+  },
+  {
+   "id": 20,
+   "nome_tela": "Penca Haras Guaxinim",
+   "duracao": 1.9
+  },
+  {
+   "id": 21,
+   "nome_tela": "IV GP Haras Germano",
+   "duracao": 2.8
+  },
+  {
+   "id": 22,
+   "nome_tela": "IV GP Geraldo Zuza",
+   "duracao": 2.6
+  },
+  {
+   "id": 23,
+   "nome_tela": "II GP São Gonçalo do Amarante",
+   "duracao": 2.2
+  },
+  {
+   "id": 24,
+   "nome_tela": "II GP Haras Oliveira e Stud Dragão Imortal",
+   "duracao": 4.3
+  },
+  {
+   "id": 25,
+   "nome_tela": "Penca e Desafio Sítios Novos",
+   "duracao": 1.6
+  },
+  {
+   "id": 26,
+   "nome_tela": "Penca Liduino Barroso",
+   "duracao": 1.6
+  },
+  {
+   "id": 27,
+   "nome_tela": "I GP Amigos do Hipódromo do Barro Alto",
+   "duracao": 2.0
+  },
+  {
+   "id": 28,
+   "nome_tela": "II Penca Haras GTP Jorge",
+   "duracao": 1.9
+  },
+  {
+   "id": 29,
+   "nome_tela": "III GP Haras Casa do Campo",
+   "duracao": 2.2
+  },
+  {
+   "id": 30,
+   "nome_tela": "V GP Haras Guaxinim",
+   "duracao": 1.5
+  },
+  {
+   "id": 31,
+   "nome_tela": "GP Natalino",
+   "duracao": 1.9
+  },
+  {
+   "id": 32,
+   "nome_tela": "GP Cidade de Pesqueira",
+   "duracao": 1.9
+  },
+  {
+   "id": 33,
+   "nome_tela": "GP Lagoa do Jatobá",
+   "duracao": 3.4
+  }
+ ],
+ "midia": [
+  {
+   "id": "retrato_abertura",
+   "em": "abertura",
+   "arquivo": null,
+   "foco": [
+    0.5,
+    0.3
+   ],
+   "descricao": "Retrato original do Telmo"
+  },
+  {
+   "id": "normandia",
+   "em": 8,
+   "arquivo": null,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "descricao": "Normandia-RR: Festival da Melancia"
+  },
+  {
+   "id": "sorocaba_maio",
+   "em": 13,
+   "arquivo": null,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "descricao": "Sorocaba-SP: Mega Race, 30 e 31 de maio"
+  },
+  {
+   "id": "uatuma",
+   "em": 19,
+   "arquivo": null,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "descricao": "São Sebastião do Uatumã-AM"
+  },
+  {
+   "id": "fatima",
+   "em": 24,
+   "arquivo": null,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "descricao": "Fátima-TO: Haras Oliveira"
+  },
+  {
+   "id": "quixelo",
+   "em": 33,
+   "arquivo": null,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "descricao": "Quixelô-CE: GP Lagoa do Jatobá"
+  },
+  {
+   "id": "retrato_final",
+   "em": "encerramento",
+   "arquivo": null,
+   "foco": [
+    0.5,
+    0.3
+   ],
+   "descricao": "Imagem do Telmo para o agradecimento"
+  }
+ ],
+ "marcas": {
+  "assinatura_dp": null,
+  "capistrano_qmc": null
+ },
+ "narracao": [
+  {
+   "inicio": 0.4,
+   "fim": 3.6,
+   "texto": "Fortaleza foi meu ponto de partida."
+  },
+  {
+   "inicio": 5,
+   "fim": 19.5,
+   "texto": "Em 2026, o turfe me levou por oito estados: Ceará, Roraima, Piauí, Bahia, Amazonas, Pernambuco, Tocantins e São Paulo."
+  },
+  {
+   "inicio": 23,
+   "fim": 31,
+   "texto": "Foram 33 viagens para eventos em 18 cidades, ao lado da Capistrano QMC."
+  },
+  {
+   "inicio": 33.5,
+   "fim": 41,
+   "texto": "Na conta aproximada das idas e voltas, cerca de 38 mil quilômetros."
+  },
+  {
+   "inicio": 46,
+   "fim": 56,
+   "texto": "Entre uma viagem e outra, ficaram as parcerias, as chegadas e as histórias que só quem vive o turfe conhece."
+  },
+  {
+   "inicio": 73.6,
+   "fim": 78.3,
+   "texto": "O último destino do ano foi Quixelô, no GP Lagoa do Jatobá."
+  },
+  {
+   "inicio": 78.8,
+   "fim": 82.4,
+   "texto": "Volto para Fortaleza com mais histórias do que quando saí."
+  },
+  {
+   "inicio": 82.8,
+   "fim": 86,
+   "texto": "A todos que fizeram parte dessa caminhada, meu obrigado."
+  },
+  {
+   "inicio": 86.3,
+   "fim": 89.6,
+   "texto": "Telmo Campos. Que venham as próximas viagens."
+  }
+ ]
+}

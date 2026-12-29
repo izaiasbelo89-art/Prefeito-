@@ -1,0 +1,202 @@
+{
+ "fortaleza": {
+  "nome": "Fortaleza",
+  "municipio": "Fortaleza",
+  "uf": "CE",
+  "ibge": "2304400",
+  "lat": -3.71664,
+  "lon": -38.5423,
+  "ponto": "sede municipal",
+  "rotulo": "d"
+ },
+ "aquiraz": {
+  "nome": "Aquiraz",
+  "municipio": "Aquiraz",
+  "uf": "CE",
+  "ibge": "2301000",
+  "lat": -3.89929,
+  "lon": -38.3896,
+  "ponto": "sede municipal",
+  "rotulo": "b"
+ },
+ "monsenhor": {
+  "nome": "Monsenhor Tabosa",
+  "municipio": "Monsenhor Tabosa",
+  "uf": "CE",
+  "ibge": "2308609",
+  "lat": -4.79102,
+  "lon": -40.0646,
+  "ponto": "sede municipal",
+  "rotulo": "b"
+ },
+ "iguatu": {
+  "nome": "Iguatu",
+  "municipio": "Iguatu",
+  "uf": "CE",
+  "ibge": "2305506",
+  "lat": -6.36281,
+  "lon": -39.2892,
+  "ponto": "sede municipal",
+  "rotulo": "e"
+ },
+ "sitios": {
+  "nome": "Sítios Novos",
+  "municipio": "Caucaia",
+  "uf": "CE",
+  "ibge": "2303709",
+  "lat": -3.7499,
+  "lon": -38.9528,
+  "ponto": "distrito, posição aproximada",
+  "rotulo": "b"
+ },
+ "catuana": {
+  "nome": "Catuana",
+  "municipio": "Caucaia",
+  "uf": "CE",
+  "ibge": "2303709",
+  "lat": -3.6848,
+  "lon": -38.9128,
+  "ponto": "distrito, posição aproximada",
+  "rotulo": "d"
+ },
+ "normandia": {
+  "nome": "Normandia",
+  "municipio": "Normandia",
+  "uf": "RR",
+  "ibge": "1400407",
+  "lat": 3.8853,
+  "lon": -59.6204,
+  "ponto": "sede municipal",
+  "rotulo": "b"
+ },
+ "ribeiro": {
+  "nome": "Ribeiro Gonçalves",
+  "municipio": "Ribeiro Gonçalves",
+  "uf": "PI",
+  "ibge": "2208908",
+  "lat": -7.55651,
+  "lon": -45.2447,
+  "ponto": "sede municipal",
+  "rotulo": "c"
+ },
+ "sorocaba": {
+  "nome": "Sorocaba",
+  "municipio": "Sorocaba",
+  "uf": "SP",
+  "ibge": "3552205",
+  "lat": -23.4969,
+  "lon": -47.4451,
+  "ponto": "sede municipal",
+  "rotulo": "b"
+ },
+ "varzea": {
+  "nome": "Várzea da Roça",
+  "municipio": "Várzea da Roça",
+  "uf": "BA",
+  "ibge": "2933059",
+  "lat": -11.6005,
+  "lon": -40.1328,
+  "ponto": "sede municipal",
+  "rotulo": "b"
+ },
+ "juatama": {
+  "nome": "Juatama",
+  "municipio": "Quixadá",
+  "uf": "CE",
+  "ibge": "2311306",
+  "lat": -5.09,
+  "lon": -39.04,
+  "ponto": "distrito, posição aproximada",
+  "rotulo": "e"
+ },
+ "uatuma": {
+  "nome": "São Sebastião do Uatumã",
+  "municipio": "São Sebastião do Uatumã",
+  "uf": "AM",
+  "ibge": "1303957",
+  "lat": -2.55915,
+  "lon": -57.8731,
+  "ponto": "sede municipal",
+  "rotulo": "b"
+ },
+ "custodia": {
+  "nome": "Custódia",
+  "municipio": "Custódia",
+  "uf": "PE",
+  "ibge": "2605103",
+  "lat": -8.08546,
+  "lon": -37.6443,
+  "ponto": "sede municipal",
+  "rotulo": "e"
+ },
+ "senador": {
+  "nome": "Senador Pompeu",
+  "municipio": "Senador Pompeu",
+  "uf": "CE",
+  "ibge": "2312700",
+  "lat": -5.58244,
+  "lon": -39.3704,
+  "ponto": "sede municipal",
+  "rotulo": "e"
+ },
+ "sao_goncalo": {
+  "nome": "São Gonçalo do Amarante",
+  "municipio": "São Gonçalo do Amarante",
+  "uf": "CE",
+  "ibge": "2312403",
+  "lat": -3.60515,
+  "lon": -38.9726,
+  "ponto": "sede municipal",
+  "rotulo": "c"
+ },
+ "fatima": {
+  "nome": "Fátima",
+  "municipio": "Fátima",
+  "uf": "TO",
+  "ibge": "1707553",
+  "lat": -10.7603,
+  "lon": -48.9076,
+  "ponto": "sede municipal",
+  "rotulo": "b"
+ },
+ "tamboril": {
+  "nome": "Tamboril",
+  "municipio": "Tamboril",
+  "uf": "CE",
+  "ibge": "2313203",
+  "lat": -4.83136,
+  "lon": -40.3196,
+  "ponto": "sede municipal",
+  "rotulo": "c"
+ },
+ "baixa_grande": {
+  "nome": "Baixa Grande do Ribeiro",
+  "municipio": "Baixa Grande do Ribeiro",
+  "uf": "PI",
+  "ibge": "2201150",
+  "lat": -7.84903,
+  "lon": -45.219,
+  "ponto": "sede municipal",
+  "rotulo": "b"
+ },
+ "pesqueira": {
+  "nome": "Pesqueira",
+  "municipio": "Pesqueira",
+  "uf": "PE",
+  "ibge": "2610905",
+  "lat": -8.35797,
+  "lon": -36.6978,
+  "ponto": "sede municipal",
+  "rotulo": "b"
+ },
+ "quixelo": {
+  "nome": "Quixelô",
+  "municipio": "Quixelô",
+  "uf": "CE",
+  "ibge": "2311355",
+  "lat": -6.24637,
+  "lon": -39.2011,
+  "ponto": "sede municipal",
+  "rotulo": "d"
+ }
+}
