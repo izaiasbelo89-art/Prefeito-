@@ -1,0 +1,11 @@
+import React from 'react';
+import {Composition} from 'remotion';
+import {Filme2} from './v2/Filme2';
+import {DURACAO, FPS} from './dados';
+import '@fontsource/barlow-semi-condensed/latin-500.css';
+import '@fontsource/barlow-semi-condensed/latin-600.css';
+import '@fontsource/barlow-semi-condensed/latin-700.css';
+import '@fontsource/saira-extra-condensed/latin-700.css';
+import '@fontsource/saira-extra-condensed/latin-800.css';
+import '@fontsource/saira-extra-condensed/latin-900.css';
+export const Root = () => <Composition id="Enturmacao" component={Filme2} width={1080} height={1920} fps={FPS} durationInFrames={DURACAO} />;
