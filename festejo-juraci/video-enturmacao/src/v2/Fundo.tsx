@@ -30,6 +30,6 @@ export const Fundo: React.FC = () => { const f = useCurrentFrame();
     {f >= 369 && f < 385 && (() => { const x = m(-420, 1100, p(f, 369, 384)); return <svg viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, zIndex: 3}}><polygon points={`${x + 400},0 ${x + 412},0 ${x + 12},1920 ${x},1920`} fill={K.ouro} /></svg>; })()}
   </>); };
 /** Escurecimento por cena (acompanha o texto, não o corte) */
-const Luz = () => { const f = useCurrentFrame(); const e = interpolate(f, [0, 44, 60, 112, 124, 214, 222, 286, 296, 366, 380, 534, 543, 592, 606, 660, 672, 756, 766, 816, 826, 976, 998, 1128],
+const Luz = () => { const f = useCurrentFrame(); const e = interpolate(f, [0, 44, 60, 112, 124, 214, 222, 286, 296, 366, 380, 534, 543, 592, 606, 660, 672, 762, 772, 822, 832, 982, 1004, 1134],
   [0.26, 0.26, 0.4, 0.4, 0.42, 0.42, 0.08, 0.08, 0.3, 0.3, 0.42, 0.42, 0.1, 0.1, 0.2, 0.2, 0.34, 0.34, 0.12, 0.12, 0.38, 0.4, 0.44, 0.46]);
   return <AbsoluteFill style={{zIndex: 2, background: `linear-gradient(180deg, rgba(12,6,3,.46) 0%, rgba(12,6,3,0) 24%, rgba(12,6,3,0) 40%, rgba(12,6,3,.54) 72%, rgba(12,6,3,.82) 100%), rgba(20,10,5,${e})`}} />; };

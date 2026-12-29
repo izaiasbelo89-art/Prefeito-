@@ -1,7 +1,7 @@
 // Todos os textos, tempos e cores do filme ficam aqui.
 export const FPS = 30;
 export const AUDIO_EM = 0.667; // a narração entra depois do traço inicial de "VEM AÍ"
-export const DURACAO = 1128;
+export const DURACAO = 1134;
 export const s = (seg: number) => Math.round(seg * FPS);
 /** tempo da narração (segundos do mp3) -> frame do filme */
 export const n = (seg: number) => Math.round((seg + AUDIO_EM) * FPS);
@@ -28,11 +28,11 @@ export const LEGENDAS: [number, number, string][] = [
   [15.38, 17.25, 'Já se programe pra participar!'],
   [17.35, 19.2, 'Vem aí muita disputa na pista'],
   [19.22, 21.38, 'e muito forró pra animar a festa!'],
-  [21.44, 23.07, 'A realização é da comunidade'],
-  [23.09, 24.62, 'e da Prefeitura de Amajari,'],
-  [24.7, 26.64, 'com a organização da Tuxaua Mirian'],
-  [26.68, 27.94, 'e do Rancho Celeiro!'],
-  [28, 29.9, 'Aguarde as próximas informações!'],
-  [29.98, 31.93, 'Em breve, a programação completa'],
-  [31.96, 33.65, 'do Festejo Juracy!'],
+  [21.44, 23.2, 'A realização é da comunidade'],
+  [23.24, 24.86, 'e da Prefeitura de Amajari,'],
+  [24.9, 26.84, 'com a organização da Tuxaua Mirian'],
+  [26.88, 28.14, 'e do Rancho Celeiro!'],
+  [28.2, 30.1, 'Aguarde as próximas informações!'],
+  [30.18, 32.13, 'Em breve, a programação completa'],
+  [32.16, 33.85, 'do Festejo Juracy!'],
 ];
