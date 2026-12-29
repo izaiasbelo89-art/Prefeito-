@@ -2,10 +2,11 @@ import React from 'react';
 import {AbsoluteFill, Audio, continueRender, delayRender, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {AUDIO_EM, LEGENDAS, TRILHA, VOLUME_TRILHA, n, s} from '../dados';
 import {Fundo} from './Fundo';
+import {Prefeitura} from './Prefeitura';
 import {Fio, I, K, L, T, entra, m, p, some, vai} from './tipo';
 
 // Marcos (frames). n(x) = instante x da narração.
-export const Q = {marca: n(0.78), nome: n(3.2), mapa: n(6.58), antes: n(9.0), ent: n(11.62), disp: n(17.3), forro: n(19.2), real: n(21.42), tux: n(23.95), rancho: n(25.04), breve: n(26.34), fim: n(30.45)};
+export const Q = {marca: n(0.78), nome: n(3.2), mapa: n(6.58), antes: n(9.0), ent: n(11.62), disp: n(17.3), forro: n(19.2), real: n(21.42), tux: n(25.55), rancho: n(26.64), breve: n(27.94), fim: n(32.05)};
 const VemAi = () => { const f = useCurrentFrame(); if (f > Q.marca + 12) return null;
   const tr = p(f, 0, 18, Easing.out(Easing.quad)), sai = p(f, Q.marca - 3, Q.marca + 9, some);
   const linha = (t: string, y: number, em: number, id: string, z: number) => { const g = p(f, em, em + 13), a = {x: 58, y, fontFamily: T, fontWeight: 900, fontSize: z, letterSpacing: -4} as const; const dy = -sai * 640;
@@ -66,17 +67,18 @@ export const Filme2: React.FC = () => {
     <L x={1010} y={1036} t="MUITO" tam={210} em={n(19.36)} sai={Q.real - 6} peso={700} anc="right" /><L x={1016} y={1392} t="FORRÓ" tam={372} em={n(19.72)} sai={Q.real - 6} peso={900} anc="right" cor={K.ouro} />
 
     {/* Realização e organização */}
-    <L x={X} y={1010} t="REALIZAÇÃO" tam={66} em={Q.real + 7} sai={n(23.1) - 6} peso={700} ls={8} cor={K.ouro} /><Fio x={X} y={1036} w={940} h={4} em={Q.real + 8} sai={n(23.1) - 6} />
-    <L x={X} y={1190} t="COMUNIDADE" tam={176} em={n(21.95)} sai={n(23.1) - 6} peso={700} /><L x={X - 4} y={1390} t="JURACY" tam={256} em={n(22.2)} sai={n(23.1) - 6} peso={900} />
-    <L x={X} y={1010} t="ORGANIZAÇÃO" tam={66} em={n(23.2)} sai={sT} peso={700} ls={8} cor={K.ouro} /><Fio x={X} y={1036} w={940} h={4} em={n(23.22)} sai={sT} />
-    <L x={X} y={1190} t="TUXAUA" tam={176} em={n(23.95)} sai={Q.rancho - 3} peso={700} /><L x={X - 4} y={1390} t="MIRIAN" tam={256} em={n(24.3)} sai={Q.rancho - 3} peso={900} />
+    <L x={X} y={1010} t="REALIZAÇÃO" tam={66} em={Q.real + 7} sai={n(24.73) - 6} peso={700} ls={8} cor={K.ouro} /><Fio x={X} y={1036} w={940} h={4} em={Q.real + 8} sai={n(24.73) - 6} />
+    <L x={X} y={1190} t="COMUNIDADE" tam={176} em={n(21.95)} sai={n(22.68)} peso={700} /><L x={X - 4} y={1390} t="JURACY" tam={256} em={n(22.2)} sai={n(22.68)} peso={900} />
+    <Prefeitura em={n(22.95)} sai={n(24.73) - 6} />
+    <L x={X} y={1010} t="ORGANIZAÇÃO" tam={66} em={n(24.8)} sai={sT} peso={700} ls={8} cor={K.ouro} /><Fio x={X} y={1036} w={940} h={4} em={n(24.82)} sai={sT} />
+    <L x={X} y={1190} t="TUXAUA" tam={176} em={n(25.55)} sai={Q.rancho - 3} peso={700} /><L x={X - 4} y={1390} t="MIRIAN" tam={256} em={n(25.9)} sai={Q.rancho - 3} peso={900} />
     {f > Q.rancho + 2 && f < Q.breve + 4 && (() => { const a = p(f, Q.rancho + 3, Q.rancho + 20, entra), o = p(f, sT, sT + 9, some); return <Img src={staticFile('logo-celeiro.png')} style={{position: 'absolute', left: X, top: 1068, width: 432, clipPath: `inset(${100 * (1 - a)}% 0 ${100 * o}% 0)`, filter: 'drop-shadow(0 8px 18px rgba(0,0,0,.5))'}} />; })()}
     <L x={548} y={1254} t="RANCHO" tam={138} em={Q.rancho + 8} sai={sT} peso={700} /><L x={546} y={1398} t="CELEIRO" tam={168} em={Q.rancho + 11} sai={sT} peso={900} />
 
     {/* Em breve */}
     <L x={X} y={700} t="EM BREVE" tam={262} em={Q.breve + 8} sai={sB} peso={900} cor={K.ouro} />
-    <Fio x={X} y={748} w={560} h={6} em={n(27.3)} sai={sB} />
-    <L x={X} y={910} t="PROGRAMAÇÃO" tam={168} em={n(27.4)} sai={sB} peso={700} /><L x={X} y={1076} t="COMPLETA" tam={168} em={n(27.65)} sai={sB} peso={700} />
+    <Fio x={X} y={748} w={560} h={6} em={n(28.9)} sai={sB} />
+    <L x={X} y={910} t="PROGRAMAÇÃO" tam={168} em={n(29)} sai={sB} peso={700} /><L x={X} y={1076} t="COMPLETA" tam={168} em={n(29.25)} sai={sB} peso={700} />
 
     {/* Fixação */}
     <L x={64} y={858} t="ENTURMAÇÃO" tam={228} em={Q.fim + 14} peso={900} />
@@ -89,7 +91,7 @@ export const Filme2: React.FC = () => {
     <AbsoluteFill style={{background: '#000', opacity: 1 - p(f, 0, 6) }} />
 
     <Sequence from={s(AUDIO_EM)} layout="none"><Audio src={staticFile('narracao.mp3')} /></Sequence>
-    {TRILHA && <Audio src={staticFile(TRILHA)} volume={(q) => interpolate(q, [0, 14, 24, n(31.8), n(32.3), 1040, 1078], [0.55, 0.55, VOLUME_TRILHA, VOLUME_TRILHA, 0.58, 0.58, 0], {extrapolateRight: 'clamp'})} />}
-    {([[11, 'faixa', 0.2], [80, 'faixa', 0.07], [215, 'faixa', 0.1], [288, 'faixa', 0.08], [Q.ent, 'faixa', 0.18], [n(11.98) + 4, 'encaixe', 0.34], [565, 'faixa', 0.09], [628, 'faixa', 0.07], [711, 'faixa', 0.08], [808, 'faixa', 0.09], [Q.fim + 24, 'encaixe', 0.28]] as [number, string, number][]).map(([q, a, v]) => <Sequence key={q + a} from={q} layout="none"><Audio src={staticFile(`sfx-${a}.wav`)} volume={v} /></Sequence>)}
+    {TRILHA && <Audio src={staticFile(TRILHA)} volume={(q) => interpolate(q, [0, 14, 24, n(33.4), n(33.9), 1088, 1126], [0.55, 0.55, VOLUME_TRILHA, VOLUME_TRILHA, 0.58, 0.58, 0], {extrapolateRight: 'clamp'})} />}
+    {([[11, 'faixa', 0.2], [80, 'faixa', 0.07], [215, 'faixa', 0.1], [288, 'faixa', 0.08], [Q.ent, 'faixa', 0.18], [n(11.98) + 4, 'encaixe', 0.34], [565, 'faixa', 0.09], [628, 'faixa', 0.07], [759, 'faixa', 0.08], [856, 'faixa', 0.09], [Q.fim + 24, 'encaixe', 0.28]] as [number, string, number][]).map(([q, a, v]) => <Sequence key={q + a} from={q} layout="none"><Audio src={staticFile(`sfx-${a}.wav`)} volume={v} /></Sequence>)}
   </AbsoluteFill>);
 };
