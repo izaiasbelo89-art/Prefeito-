@@ -13,9 +13,9 @@ export const COR = {
 export const TITULO = 'Rokkitt';
 export const INFO = 'Barlow Semi Condensed';
 
-// Coloque o instrumental em public/ e escreva o nome aqui, ex.: 'instrumental.mp3'
-export const TRILHA: string | null = 'instrumental.mp3';
-export const VOLUME_TRILHA = 0.2;
+// Coloque o instrumental em public/ e escreva o nome aqui, ex.: 'piseiro.mp3'
+export const TRILHA: string | null = 'piseiro.mp3';
+export const VOLUME_TRILHA = 0.22;
 
 // início / fim em segundos da narração
 export const LEGENDAS: [number, number, string][] = [
