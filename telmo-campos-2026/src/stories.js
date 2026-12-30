@@ -1,5 +1,6 @@
 // Versão stories: 31 s, mapa em perspectiva, cortes em 120 BPM (1 tempo = 0,5 s). Sem fotos.
 import { montarTempo } from './composicao.js';
+import { criarGlobo } from './globo.js';
 const W = 1080, H = 1920, TAU = Math.PI * 2, AM = '#FFD02E', VM = '#FF4B23', BR = '#FFFFFF', ESC = '#04211A';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, fase = (t, a, b) => clamp((t - a) / (b - a));
 const io = k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2, out = k => 1 - (1 - k) ** 4, bate = k => { const c = 1.9; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
@@ -20,9 +21,18 @@ export const CENAS = [
   { tipo: 'soma', ini: 26, fim: 27.5, cam: [-47.6, -10.6, 34, 0] },
   { tipo: 'fecha', ini: 27.5, fim: 31, cam: [-46, -9, 38, -5] },
 ];
-export const TOTAL = 31;
+// "Quase uma volta ao mundo": 22 s. As 33 rotas saem em ordem cronológica; só estes nomes aparecem, cada um no seu lugar do ano.
+export const VOLTA = [
+  { tipo: 'globo', ini: 0, fim: 7.5, cam: [-47, -13, 26, 0] },
+  { tipo: 'mergulho', ini: 7.5, fim: 9.5, cam: [-47, -13, 28, 0] },
+  { tipo: 'lances', ini: 9.5, fim: 18, cam: [-46.6, -13.2, 28, 0], nomes: { 7: [['Haras', 'Primavera'], 'março'], 8: [['Normandia'], 'março'], 13: [['Sorocaba'], 'maio'], 19: [['Uatumã'], 'julho'], 33: [['Quixelô'], 'dezembro'] } },
+  { tipo: 'soma', ini: 18, fim: 19.5, l1: '33 viagens', cam: [-47.6, -10.6, 34, 0] },
+  { tipo: 'fecha', ini: 19.5, fim: 22, cam: [-46, -9, 38, -5] },
+];
+const VOLTA_TERRA = 40075; // km, linha do Equador
 
-export async function criarStories(canvas, dados, { base = '', escala = 1 } = {}) {
+export async function criarStories(canvas, dados, { base = '', escala = 1, roteiro = 'stories' } = {}) {
+  const volta_ = roteiro === 'volta', cenas = volta_ ? VOLTA : CENAS, TOTAL = cenas.at(-1).fim;
   canvas.width = W * escala; canvas.height = H * escala; const c = canvas.getContext('2d', { alpha: false });
   const { destinos, rotas, mapa } = dados, T = montarTempo(dados.viagens, dados.edicao), ev = id => T.eventos[id - 1];
   await Promise.all([600, 700].map(async p => document.fonts.add(await new FontFace('Barlow Condensed', `url(${base}assets/fonts/barlow-condensed-latin-${p}-normal.woff2)`, { weight: p }).load())));
@@ -36,6 +46,7 @@ export async function criarStories(canvas, dados, { base = '', escala = 1 } = {}
   const cam2d = an => { const p = new Path2D(); for (const r of an) { r.forEach((q, i) => { const [x, y] = rel(q); i ? p.lineTo(x, y) : p.moveTo(x, y); }); p.closePath(); } return p; };
   const pUF = cam2d(Object.values(mapa.ufs).flat()), pPais = cam2d(mapa.paises), porUF = Object.fromEntries(Object.entries(mapa.ufs).map(([k, v]) => [k, cam2d(v)]));
 
+  const globo = volta_ ? await criarGlobo(base, destinos.fortaleza, AM) : null, fracao = T.km / VOLTA_TERRA;
   // rotas: estrada no chão (geometria OSM); avião com altura
   const linha = {};
   for (const [k, d] of Object.entries(destinos)) {
@@ -80,18 +91,47 @@ export async function criarStories(canvas, dados, { base = '', escala = 1 } = {}
   const fonte = (px, p = 700) => { c.font = `${p} ${px}px "Barlow Condensed",sans-serif`; };
   function texto(s, y, px, { cor = BR, p = 700, x = 80, al = 'left', a = 1, larg = 920 } = {}) { c.save(); fonte(px, p); const w = c.measureText(s).width; if (w > larg) { px *= larg / w; fonte(px, p); } c.globalAlpha *= a; c.textAlign = al; c.shadowColor = 'rgba(0,19,14,.55)'; c.shadowBlur = 22; c.fillStyle = cor; c.fillText(s, x, y); c.restore(); return px; }
   // palavra que entra por baixo de uma máscara
-  function bater(s, y, px, k, o = {}) { if (k <= 0) return; fonte(px, o.p || 700); const w = c.measureText(s).width, f = Math.min(px, px * (o.larg || 920) / w); c.save(); c.beginPath(); c.rect(0, y - f * .98, W, f * 1.26); c.clip(); c.translate(0, (1 - out(k)) * f * 1.15); texto(s, y, f, o); c.restore(); return f; }
+  function bater(s, y, px, k, o = {}) { k = clamp(k); if (k <= 0) return; fonte(px, o.p || 700); const w = c.measureText(s).width, f = Math.min(px, px * (o.larg || 920) / w); c.save(); c.beginPath(); c.rect(0, y - f * .98, W, f * 1.26); c.clip(); c.translate(0, (1 - out(k)) * f * 1.15); texto(s, y, f, o); c.restore(); return f; }
   // faixas de farda de jóquei como corte
   function faixas(t, em_, cores) { const k = (t - em_) / .56 + .5; if (k <= 0 || k >= 1) return; c.save(); c.translate(540, 960); c.rotate(-.42); const n = 6, h = 2700 / n; for (let i = 0; i < n; i++) { const d = i * .045, a = io(fase(k, d, .5 + d * .4)), b = io(fase(k, .5 + d * .4, .78 + d)); c.fillStyle = cores[i % cores.length]; const x0 = -1500 + 3000 * b, x1 = -1500 + 3000 * a; if (x1 > x0) c.fillRect(x0, -1350 + i * h, x1 - x0, h + 2); } c.restore(); }
   function contador(n, pulso) { c.save(); fonte(150); const s = String(n), z = 1 + .22 * (1 - out(pulso)); c.translate(80, 390); c.scale(z, z); c.shadowColor = 'rgba(0,19,14,.55)'; c.shadowBlur = 20; c.fillStyle = AM; c.fillText(s, 0, 0); const w = c.measureText(s).width; fonte(54, 600); c.fillStyle = BR; c.fillText(n === 1 ? 'viagem' : 'viagens', w + 18, 0); c.restore(); }
   const marca = (a = 1) => { texto('Telmo Campos 2026', 390, 50, { p: 600, x: 1000, al: 'right', a }); };
 
-  const cams = CENAS.map(s => camera(s.cam));
+  const credito = () => texto('Mapa: © OpenStreetMap, Natural Earth, IBGE, Mapzen/AWS', 1640, 24, { p: 600, a: .6 });
+  const alvo = VOLTA[2], dur = id => ({ 7: 1.15, 8: .95, 13: .95, 19: .95, 33: 1.25 })[id] || (id < 7 ? .17 : id > 19 ? .105 : .12), em0 = [], CE = camera([-39.3, -4.9, 225, -3]), PR = camera([-38.55, -3.95, 900, -5]), QX = camera([-39, -5.3, 240, 4]), BR0 = camera(alvo.cam);
+  { let a = .05; const soma = T.eventos.reduce((x, e) => x + dur(e.id), 0), k = (alvo.fim - alvo.ini - .15) / soma; for (const e of T.eventos) { em0[e.id] = [a, a += dur(e.id) * k]; } }
+  const fundo = () => { const h = c.createRadialGradient(540, 760, 100, 540, 900, 1200); h.addColorStop(0, '#0B3B3B'); h.addColorStop(1, '#03171A'); c.fillStyle = h; c.fillRect(0, 0, W, H); };
+  function cenaVolta(s, v, D) {
+    const INC = 24, TAUg = Math.PI * 2, fimA = TAUg * fracao, meio = TAUg - (TAUg - fimA) / 2;
+    if (s.tipo === 'globo') {
+      const u = io(fase(v, 2.7, 6.3)), foco = v < 2.7 ? mix(-1.15, 0, out(fase(v, 0, 2.7))) : mix(0, meio, u) - .45 * Math.sin(Math.PI * u), R = mix(400, 432, fase(v, 0, 7.5));
+      const ce = globo.lonlat(globo.noCirculo(foco)); fundo(); globo.desenhar(c, [ce[0], ce[1] + INC], R, 540, 760, { fim: fimA * u }); sombras();
+      const sai = 1 - fase(v, 2.55, 2.75); if (sai > 0) { c.save(); c.globalAlpha = sai; bater('O Telmo quase deu', 1205, 130, .6 + v); bater('a volta', 1380, 205, .45 + v, { cor: AM }); bater('ao mundo.', 1555, 205, .4 + v, { cor: AM }); c.restore(); }
+      else { const km = T.km * u; if (v < 6.2) texto(`${Math.floor(km / 100) * 100 < 1000 ? Math.floor(km / 100) * 100 : (Math.floor(km / 100) * 100).toLocaleString('pt-BR')} km`, 1420, 270, { cor: AM }); else { const z = 1 + .1 * (1 - out(fase(v, 6.2, 6.6))); c.save(); c.translate(80, 1420); c.scale(z, z); c.translate(-80, -1420); texto('Cerca de', 1190, 110); texto('38 mil km', 1420, 270, { cor: AM }); c.restore(); } texto('estimativa de ida e volta', 1500, 54, { p: 600 }); }
+      texto('Telmo Campos 2026', 330, 60, { p: 600, x: 540, al: 'center' });
+    } else if (s.tipo === 'mergulho') {
+      const k = io(fase(v, 0, 1.25)), f0 = globo.lonlat(globo.noCirculo(meio)), a = fase(v, .85, 1.1); if (a < 1) { fundo(); globo.desenhar(c, [mix(f0[0] > 0 ? f0[0] - 360 : f0[0], -47, k), mix(f0[1] + INC, -13, k)], Math.exp(mix(Math.log(432), Math.log(1720), k)), 540 - 29 * k, 760 + 111 * k, { fim: fimA, linha: 1 - fase(v, .45, .8) }); }
+      if (a > 0) { q = mc(camera([-47, -13, 27, 0]), BR0, io(fase(v, .8, 2))); c.save(); if (a < 1) { const cc = document.createElement('canvas'); cc.width = canvas.width; cc.height = canvas.height; cc.getContext('2d').drawImage(canvas, 0, 0); mapaBase(.8); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - a; c.drawImage(cc, 0, 0); } else mapaBase(.8 * (1 - fase(v, 1.6, 2))); c.restore(); }
+      sombras(); if (a > 0) ponto([0, 0], 20, AM, a); bater('Sem sair', 1310, 250, fase(v, .35, .65)); bater('do Brasil.', 1520, 250, fase(v, .65, .95), { cor: AM }); marca();
+    } else {
+      const E = id => em0[id], cam = [[0, BR0], [.55, CE], [E(6)[1] - .1, CE], [E(7)[0] + .35, PR], [E(8)[0] - .12, PR], [E(8)[0] + .4, BR0], [E(27)[0], BR0], [E(33)[0] + .3, QX], [D + 1, QX]]; let i = 1; while (cam[i][0] < v) i++; q = mc(cam[i - 1][1], cam[i][1], io(fase(v, cam[i - 1][0], cam[i][0])));
+      mapaBase(); const antes = new Set(); let at = 0, nom = 0;
+      for (const e of T.eventos) { if (v < E(e.id)[0]) break; at = e.id; if (s.nomes[e.id]) nom = e.id; const dd = v - E(e.id)[0], lim = s.nomes[e.id] ? 1.05 : .6; if (dd > lim && !antes.has(e.route_key)) { antes.add(e.route_key); const l = linha[e.route_key]; rota(l, 0, 1, { larg: 5, cor: l.aereo ? BR : AM, al: .45 }); ponto(l.D, 11, BR); } }
+      sombras();
+      for (const e of T.eventos) { const u = v - E(e.id)[0], g_ = !!s.nomes[e.id], l = linha[e.route_key]; if (u < 0 || u > 1.05) continue; const vai = io(fase(u, 0, g_ ? .5 : .28)), vol = io(fase(u, g_ ? .62 : .3, g_ ? 1.02 : .6)); rota(l, 0, vai * (1 - vol), { cor: l.aereo ? BR : AM, larg: g_ ? 17 : 11, brilho: 1, sombra: 1 }); rota(l, 1 - vol, 1, { larg: 5, cor: l.aereo ? BR : AM, al: .45 }); onda(l.D, fase(u, g_ ? .45 : .2, g_ ? 1.05 : .6), g_ ? AM : BR, g_ ? 230 : 90); ponto(l.D, g_ ? 25 : 14, VM, fase(u, g_ ? .4 : .18, g_ ? .65 : .35)); const w = vai < 1 ? vai : 1 - vol; if (g_ && l.aereo && w > .02 && w < .98) aviao(l, w, vol > 0); }
+      ponto([0, 0], 20, AM); if (at) contador(at, fase(v, E(at)[0], E(at)[0] + .14)); marca();
+      if (nom) { const [ls, mes] = s.nomes[nom], k = v - E(nom)[0], prox = Object.keys(s.nomes).map(Number).find(x => x > nom), sai = prox && prox > nom + 1 ? 1 - fase(v, E(nom)[1] + .1, E(nom)[1] + .3) : 1; c.save(); c.globalAlpha = sai; const y = ls.length > 1 ? 1210 : 1350; ls.forEach((x, j) => bater(x, y + j * 205, ls.length > 1 ? 225 : 300, fase(k, j * .06 - .04, .22 + j * .06), { cor: AM })); if (sai > 0) texto(mes, y + (ls.length - 1) * 205 + 105, 86, { p: 600, a: sai * fase(k, .1, .3) }); c.restore(); }
+      else { bater('Saindo', 1290, 220, 1 - fase(v, E(6)[1] - .1, E(6)[1])); bater('de Fortaleza', 1480, 220, 1 - fase(v, E(6)[1] - .1, E(6)[1]), { cor: AM }); }
+    }
+    credito();
+  }
+  const cams = cenas.map(s => camera(s.cam));
   function desenhar(t) {
-    t = clamp(t, 0, TOTAL - 1e-4); c.setTransform(escala, 0, 0, escala, 0, 0); c.globalAlpha = 1; const n = CENAS.findIndex(s => t < s.fim), s = CENAS[n], v = t - s.ini, D = s.fim - s.ini, corte = s.tipo === 'destaque' || CENAS[n - 1]?.tipo === 'destaque';
+    t = clamp(t, 0, TOTAL - 1e-4); c.setTransform(escala, 0, 0, escala, 0, 0); c.globalAlpha = 1; const n = cenas.findIndex(s => t < s.fim), s = cenas[n], v = t - s.ini, D = s.fim - s.ini, corte = s.tipo === 'destaque' || cenas[n - 1]?.tipo === 'destaque';
+    if (s.tipo === 'globo' || s.tipo === 'mergulho' || s.tipo === 'lances') return cenaVolta(s, v, D);
     const vivo = (cam, u) => ({ ...cam, S: cam.S * (1 + .07 * u), r: cam.r * (1 - .7 * u) }); // deriva constante
     q = s.cam2 ? mc(cams[0], camera(s.cam2), io(fase(v, .2, 2.9))) : vivo(cams[n], v / D); if (!s.cam2 && !corte && n) q = mc(vivo(cams[n - 1], 1), q, io(fase(v, 0, .6))); else if (n) { const k = 1.35 - .35 * out(fase(v, 0, .7)); if (s.id === 33) q.S *= 1 + .1 * io(fase(v, D * .3, D * .5)); q.S *= s.tipo === 'destaque' ? 1 / k : k; }
-    if (n === 1) q = mc(camera(CENAS[0].cam2), vivo(cams[1], v / D), io(fase(v, 0, .5)));
+    if (!volta_ && n === 1) q = mc(camera(cenas[0].cam2), vivo(cams[1], v / D), io(fase(v, 0, .5)));
     mapaBase(s.tipo === 'soma' ? out(fase(v, .5, .8)) : s.tipo === 'fecha' ? .5 : 0);
     const pas = s.tipo === 'soma' || s.tipo === 'fecha' ? 33 : s.tipo === 'abre' ? 0 : (s.id || s.de) - 1, chaves = [...new Set(T.eventos.slice(0, pas).map(e => e.route_key))], fim = pas === 33;
     for (const k of chaves) { const l = linha[k]; rota(l, 0, 1, fim ? { larg: l.aereo ? 7 : 6, cor: l.aereo ? BR : AM, al: .95, brilho: 1 } : { larg: 4, cor: BR, al: .5 }); ponto(l.D, fim ? 12 : 9, fim ? VM : BR); }
@@ -121,10 +161,11 @@ export async function criarStories(canvas, dados, { base = '', escala = 1 } = {}
       if (ult) { const z = 1 + .09 * (1 - out(fase(v, D * .44, D * .44 + .45))) * (v >= D * .44 ? 1 : 0); c.save(); c.translate(80, 1330); c.scale(z, z); c.translate(-80, -1330); }
       bater(s.l1, y, ult ? 335 : dois ? 200 : 290, fase(v, .2, .5), { cor: AM }); if (dois) bater(s.l2, y + 190, 240, fase(v, .3, .6), { cor: AM }); bater(s.sub, dois ? 1490 : 1450, 86, fase(v, .5, .8), { p: 600 }); if (ult) c.restore(); if (s.sub2) bater(s.sub2, 1552, 86, fase(v, D * .44, D * .44 + .3), { p: 600, cor: AM });
     }
-    if (s.tipo === 'soma') { ponto(Fz, 20, AM); marca(); bater('18 cidades', 1320, 250, fase(v, .05, .3)); bater('8 estados', 1530, 250, fase(v, .6, .85), { cor: AM }); }
-    if (s.tipo === 'fecha') { ponto(Fz, 22, AM); onda(Fz, fase(v, .1, .9), AM, 420); bater('Cerca de', 1090, 130, fase(v, 0, .25)); bater('38 mil km', 1310, 300, fase(v, .1, .4), { cor: AM }); bater('por vocês.', 1500, 210, fase(v, .5, .8)); texto('estimativa de ida e volta', 1592, 48, { p: 600, a: fase(v, .3, .5) }); texto('Telmo Campos', 390, 128, { a: fase(v, .2, .5) }); texto('2026', 390, 128, { cor: AM, x: 1000, al: 'right', a: fase(v, .2, .5) }); }
-    texto('Mapa: © OpenStreetMap, Natural Earth, IBGE, Mapzen/AWS', 1640, 24, { p: 600, a: .6 });
-    CENAS.forEach((x, i) => { if (x.tipo === 'destaque') faixas(t, x.ini, i % 2 ? [VM, AM, BR] : [AM, VM, ESC]); });
+    if (s.tipo === 'soma') { ponto(Fz, 20, AM); marca(); bater(s.l1 || '18 cidades', 1320, 250, fase(v, .05, .3)); bater('8 estados', 1530, 250, fase(v, .6, .85), { cor: AM }); }
+    if (s.tipo === 'fecha' && volta_) { ponto(Fz, 22, AM); onda(Fz, fase(v, .1, .9), AM, 420); bater('Tudo isso', 1290, 260, fase(v, .05, .35)); bater('pelo turfe.', 1510, 260, fase(v, .35, .65), { cor: AM }); texto('Telmo Campos', 390, 128, { a: fase(v, .2, .5) }); texto('2026', 390, 128, { cor: AM, x: 1000, al: 'right', a: fase(v, .2, .5) }); }
+    if (s.tipo === 'fecha' && !volta_) { ponto(Fz, 22, AM); onda(Fz, fase(v, .1, .9), AM, 420); bater('Cerca de', 1090, 130, fase(v, 0, .25)); bater('38 mil km', 1310, 300, fase(v, .1, .4), { cor: AM }); bater('por vocês.', 1500, 210, fase(v, .5, .8)); texto('estimativa de ida e volta', 1592, 48, { p: 600, a: fase(v, .3, .5) }); texto('Telmo Campos', 390, 128, { a: fase(v, .2, .5) }); texto('2026', 390, 128, { cor: AM, x: 1000, al: 'right', a: fase(v, .2, .5) }); }
+    credito();
+    cenas.forEach((x, i) => { if (x.tipo === 'destaque') faixas(t, x.ini, i % 2 ? [VM, AM, BR] : [AM, VM, ESC]); });
   }
   return { desenhar, preparar: async () => {}, tempo: { total: TOTAL } };
 }
