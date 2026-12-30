@@ -18,7 +18,7 @@ node ferramentas/conferir.js            # confere somas, contagens, ordem e dura
 node ferramentas/servidor.js 8080       # abre o painel em http://localhost:8080
 node ferramentas/render.js              # MP4 com os espaços de mídia marcados
 node ferramentas/render.js --limpa      # MP4 sem os espaços vazios
-node ferramentas/render.js --stories    # versão de 30 s para stories (src/stories.js), sem fotos
+node ferramentas/render.js --stories    # versão de 31 s para stories (src/stories.js), sem fotos
 ```
 
 Requer Node, Playwright com Chromium e ffmpeg. `01_dados.py`, `02_rotas.py` e `03_mapa.py` só são necessários para refazer a base e o mapa.
