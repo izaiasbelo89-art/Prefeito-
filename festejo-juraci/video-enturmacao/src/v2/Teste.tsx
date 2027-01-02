@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, continueRender, delayRender, Img, Sequence, staticF
 import {Fantasma} from './Fantasma';
 import {LEG} from './Filme3';
 import {Fundo, P} from './Fundo';
-import {Cartao, Cartela, Fagulhas, Falada, Folhinha, Impacto, pulso, S} from './Impacto';
+import {Cartao, Cartela, Fagulhas, Falada, Folhinha, Impacto, pulso, S, Selo} from './Impacto';
 import planos from './planos-prog.json';
 import {K, m, p, vai} from './tipo';
 // Trecho de estilo: abertura + sábado + corridas + bingo
@@ -33,13 +33,13 @@ export const Teste: React.FC = () => { const f = useCurrentFrame(); const [h] = 
     <Impacto y={1240} sai={205} rot={-3} linhas={[{t: 'JANEIRO', em: 181, w: 1000}]} />
     <Impacto y={960} sai={277} rot={-5} linhas={[{t: 'COMUNIDADE', em: 212, w: 980, cor: 'branco'}, {t: 'JURACY', em: 226, w: 1040}]} vao={26} />
     <Cartela t="AMAJARI, RORAIMA" em={248} sai={277} y={1190} w={760} z={58} rot={3} />
-    <Cartela t="SÁBADO, DIA 09" em={n(22.5)} sai={n(25.5)} y={1220} w={640} z={56} /><Cartela t="NARRADOR" em={n(28.45)} sai={n(29.65)} y={1276} w={500} z={56} rot={3} /><Cartela t="SÁBADO À MEIA-NOITE" em={n(30.85)} sai={n(32.35)} y={1226} w={900} z={60} />
+    <Cartela t="SÁBADO, DIA 09" em={n(22.5)} sai={n(25.5)} y={1220} w={640} z={56} /><Cartela t="NARRADOR" em={n(28.45)} sai={n(29.65)} y={1374} w={420} z={48} rot={3} /><Cartela t="SÁBADO À MEIA-NOITE" em={n(30.85)} sai={n(32.35)} y={1226} w={900} z={60} />
     <Impacto y={980} sai={n(22.3)} linhas={[{t: 'SÁBADO', em: n(19.95), w: 1040}, {t: '09 DE JANEIRO', em: n(20.5), w: 900, cor: 'branco'}]} vao={36} />
     <Impacto y={1100} sai={n(23.28)} linhas={[{t: 'SACOLEJO', em: n(22.55), w: 1040}]} />
     <Impacto y={1100} sai={n(24.3)} rot={4} linhas={[{t: 'BALANÇADO', em: n(23.48), w: 1040}]} />
     <Impacto y={1100} sai={n(25.6)} linhas={[{t: 'BIXO DE PÉ', em: n(24.62), w: 1040}]} />
     <Impacto y={1060} sai={n(27.5)} rot={-5} linhas={[{t: 'CORRIDAS', em: n(26.35), w: 1020, cor: 'branco'}, {t: 'DE CAVALO', em: n(26.85), w: 1020}]} />
-    <Impacto y={1110} sai={n(29.7)} rot={-3} linhas={[{t: 'SERGINHO', em: n(27.95), w: 780, cor: 'branco'}, {t: 'RORAIMA', em: n(28.25), w: 980}]} />
+    <Selo img="serginho-roraima.png" em={n(27.95)} sai={n(29.7)} x={540} y={1110} w={540} />
     <Impacto y={980} sai={n(32.35)} linhas={[{t: 'BINGO', em: n(30.5), w: 940, max: 300, cor: 'branco'}, {t: 'R$ 1.000', em: n(31.4), w: 1020, conta: 1000}]} />
     <Marca /><Falada leg={LA} n={na} /><Falada leg={leg} n={n} />
     <AbsoluteFill style={{background: '#FFE9B0', opacity: fl}} />

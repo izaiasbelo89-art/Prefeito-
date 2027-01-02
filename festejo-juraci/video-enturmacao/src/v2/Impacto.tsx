@@ -1,5 +1,5 @@
 import React from 'react';
-import {OffthreadVideo, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {Img, OffthreadVideo, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {m, p} from './tipo';
 export const S = 'Alfa Slab One';
 /** batida da trilha: 108,75 bpm, primeira em 0,422 s */
@@ -50,6 +50,9 @@ export const Cartao: React.FC<{clipe: string; t: string; em: number; sai: number
   return <div style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, opacity: Math.min(1, u * 15), transform: `translate(${Math.cos(an) * o * 1100}px,${Math.sin(an) * o * 1300}px) rotate(${rot + (1 - a) * rot * 5 + o * rot * 6}deg) scale(${m(2.3, 1, a) * (1 + (f - em) * 0.0012)})`, filter: 'drop-shadow(0 16px 18px rgba(0,0,0,.6))'}}>
     <div style={{position: 'absolute', inset: 0, background: '#FFF6DF', borderRadius: 14}} /><div style={{position: 'absolute', left: 13, right: 13, top: 13, bottom: w * 0.2, overflow: 'hidden', borderRadius: 6}}><Sequence from={em} layout="none"><OffthreadVideo muted src={staticFile(`planos/${clipe}.mp4`)} style={{position: 'absolute', width: '100%', top: '-28%', filter: 'saturate(1.3) brightness(1.1)'}} /></Sequence></div>
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: w * 0.2, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: S, fontSize: w * 0.115, color: '#A3160B'}}>{t}</div></div>; };
+/** Logo (patrocinador, narrador) que bate na tela e pulsa na batida */
+export const Selo: React.FC<{img: string; em: number; sai: number; x: number; y: number; w: number; rot?: number}> = ({img, em, sai, x, y, w, rot = 0}) => { const f = useCurrentFrame(); if (f < em || f > sai + 10) return null; const u = (f - em + 1) / 30, a = mola(u, 8, 19), o = p(f, sai, sai + 10);
+  return <Img src={staticFile(img)} style={{position: 'absolute', left: x, top: y, width: w, opacity: Math.min(1, u * 12) * (1 - o), transform: `translate(-50%,-50%) rotate(${rot + (1 - a) * 18}deg) scale(${m(2.4, 1, a) * (1 + 0.03 * pulso(f)) * (1 + o * 0.5)})`, filter: 'drop-shadow(0 14px 18px rgba(0,0,0,.7))'}} />; };
 /** Fagulhas subindo e estouro nos impactos */
 export const Fagulhas: React.FC<{golpes: [number, number][]}> = ({golpes}) => { const f = useCurrentFrame();
   return <>{Array.from({length: 26}, (_, i) => { const r = (k: string) => random(`${i}${k}`), per = 70 + r('p') * 80, u = ((f + r('o') * per) % per) / per, t = 3 + r('t') * 6; return <div key={i} style={{position: 'absolute', left: r('x') * 1080 + Math.sin(u * 7 + i) * 40, top: 1650 - u * (900 + r('h') * 700), width: t, height: t, borderRadius: 9, background: '#FFC85A', boxShadow: '0 0 12px 3px rgba(255,150,40,.7)', opacity: Math.sin(Math.PI * u) * 0.75}} />; })}
