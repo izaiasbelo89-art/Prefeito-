@@ -3,7 +3,7 @@ import {AbsoluteFill, continueRender, delayRender, Img, staticFile} from 'remoti
 import {I, K, T} from './tipo';
 export const PROG = {
   dias: [{dia: 'SEXTA', n: '08', bandas: ['FORRÓ MEDONHO']}, {dia: 'SÁBADO', n: '09', bandas: ['SACOLEJO', 'BALANÇADO', 'BIXO DE PÉ']}],
-  patro: ['Joner Chagas', 'Darbe de Jesus', 'Marcos Jorge', 'Stélio Dener', 'Rondinelli', 'Haras HGT / Alto Alegre', 'Eder Lourinho'],
+  patro: ['Joner Chagas', 'Darbi de Jesus', 'Marcos Jorge', 'Stélio Dener', 'Rondinelli', 'Haras HGT / Alto Alegre', 'Eder Lourinho'],
 };
 const t = (fontSize: number, fontWeight = 900, color = K.marfim, x: React.CSSProperties = {}): React.CSSProperties => ({fontFamily: T, fontWeight, fontSize, lineHeight: 0.86, color, whiteSpace: 'nowrap', ...x});
 const rot = (z: number): React.CSSProperties => ({fontFamily: I, fontWeight: 700, fontSize: z, lineHeight: 1.1, color: K.ouro, letterSpacing: z * 0.02});
