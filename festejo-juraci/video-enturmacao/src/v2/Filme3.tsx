@@ -46,14 +46,14 @@ const G: [string, number, number, number, number, (1 | -1)?, string?][] = [
 ];
 export const Filme3: React.FC = () => { const f = useCurrentFrame(); const [h] = React.useState(() => delayRender('fontes'));
   React.useEffect(() => { Promise.all([`700 90px "${T}"`, `800 90px "${T}"`, `900 90px "${T}"`, `600 40px "${I}"`, `700 40px "${I}"`].map((x) => document.fonts.load(x, 'AÇÃOÍª'))).then(() => continueRender(h)); }, [h]);
-  const sA = n(2.6), sP = n(7.0), sX = n(13.1), sC = n(15.6), sS = n(19.5), sB = n(25.65), sK = n(29.75), sG = n(32.25), sO = n(36.0), sT = n(45.25), sR = n(49.2), sQ = n(52.6), sF = FIM - 7;
+  const sA = n(2.36), sP = n(7.0), sX = n(13.1), sC = n(15.6), sS = n(19.5), sB = n(25.65), sK = n(29.75), sG = n(32.25), sO = n(36.0), sT = n(45.25), sR = n(49.2), sQ = n(52.6), sF = FIM - 7;
   return (<AbsoluteFill style={{background: K.tinta, overflow: 'hidden'}}>
     <AbsoluteFill style={{zIndex: 0, isolation: 'isolate', transform: `scale(${1 + 0.032 * pulso(f)})`, filter: `brightness(${1.13 + 0.1 * pulso(f)}) saturate(1.28) contrast(1.05)`}}><Fundo planos={planos as P[]} luz={LUZ3} faixa={574} /></AbsoluteFill>
     {G.map(([t, de, ate, y, tam, dir, cor]) => <Fantasma key={t + de} t={t} de={de} ate={ate} y={y} tam={tam * 0.86} dir={dir} cor={cor} />)}
     <L x={X - 6} y={1080} t="ATENÇÃO" tam={318} em={6} sai={sA} peso={900} /><Fio x={X} y={1126} w={940} h={7} em={12} sai={sA} />
     <L x={X - 4} y={1386} t="AMAJARI" tam={270} em={n(0.5)} sai={n(1.72)} peso={900} cor={K.ouro} /><L x={X - 4} y={1386} t="RORAIMA" tam={270} em={n(1.88)} sai={sA} peso={900} cor={K.ouro} />
 
-    <L x={X} y={1170} t="SAIU A" tam={176} em={n(2.68)} sai={sP} peso={700} /><L x={X - 4} y={1376} t="PROGRAMAÇÃO" tam={198} em={n(3.05)} sai={sP} peso={900} cor={K.ouro} />
+    <L x={X} y={1170} t="SAIU A" tam={176} em={n(2.72)} sai={sP} peso={700} /><L x={X - 4} y={1376} t="PROGRAMAÇÃO" tam={198} em={n(3.05)} sai={sP} peso={900} cor={K.ouro} />
 
     <L x={X - 8} y={1010} t="XXV" tam={470} em={n(7.45)} sai={sX} peso={900} cor={K.ouro} /><L x={X} y={1206} t="EDIÇÕES DE" tam={196} em={n(8.0)} sai={sX} peso={700} /><L x={X - 4} y={1404} t="TRADIÇÃO" tam={232} em={n(8.75)} sai={sX} peso={900} />
     <L x={X} y={1160} t="A FESTA TÁ" tam={210} em={n(14.0)} sai={sC} peso={700} /><L x={X - 4} y={1386} t="COMPLETA" tam={270} em={n(14.75)} sai={sC} peso={900} cor={K.ouro} />
