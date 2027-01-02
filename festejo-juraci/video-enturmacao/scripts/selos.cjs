@@ -10,7 +10,7 @@ ${linhas.length === 1 ? '<clipPath id="k"><circle cx="450" cy="450" r="376"/></c
 ${(linhas.length === 1 ? [255, 645] : [215, 685]).map((y) => [-62, 0, 62].map((x) => `<path transform="translate(${450 + x * (linhas.length === 1 ? 1.7 : 1)} ${y}) scale(${(x ? 0.8 : 1.15) * (linhas.length === 1 ? 1.9 : 1)})" fill="#FFD23F" d="M0-22 6.5-7 22-6 10 4 14 19 0 10.500-14 19-10 4-22-6-6.500-7Z"/>`).join('')).join('')}
 ${linhas.map(([t, y, z, c]) => `<text x="450" y="${y}" font-family="A" font-size="${z}" text-anchor="middle" fill="${c || 'url(#o)'}" stroke="#4A1905" stroke-width="${z * 0.13}" stroke-linejoin="round" paint-order="stroke">${t}</text>`).join('')}</svg>`;
 (async () => { const b = await chromium.launch(), p = await b.newPage({viewport: {width: 900, height: 900}});
-  for (const [n, l] of [['rondinelli', [['RONDINELLI', 488, 104]]], ['haras-hgt', [['HARAS', 368, 104, '#FFF6DF'], ['HGT', 530, 196], ['ALTO ALEGRE', 618, 66, '#FFF6DF']]]]) {
+  for (const [n, l] of [['rondinelli', [['RONDINELLI', 484, 93]]], ['haras-hgt', [['HARAS', 368, 104, '#FFF6DF'], ['HGT', 530, 196], ['ALTO ALEGRE', 618, 66, '#FFF6DF']]]]) {
     await p.setContent(`<style>@font-face{font-family:A;src:url(data:font/woff2;base64,${f})}*{margin:0}body{background:transparent}</style>${selo(l)}`); await p.evaluate(() => document.fonts.load('50px A')); await p.waitForTimeout(150);
     console.log(n, await p.evaluate(() => [...document.querySelectorAll('text')].map((t) => Math.round(t.getBBox().width)))); await p.screenshot({path: `${R}/public/patrocinadores/${n}.png`, omitBackground: true}); }
   await b.close(); })();
