@@ -39,7 +39,7 @@ const G: [string, number, number, number, number, (1 | -1)?, string?][] = [
   ['XXV FESTEJO', n(7.3), n(13.05), 300, 420, 1], ['FESTA', n(13.3), n(15.6), 250, 560],
   ['SEXTA-FEIRA', n(15.85), n(18.3), 230, 500, 1], ['FORRÓ MEDONHO', n(18.4), n(19.5), 230, 560, -1, K.ouro], ['SÁBADO', n(19.95), n(22.35), 230, 500, 1],
   ['SACOLEJO', n(22.45), n(23.3), 120, 480, -1, K.ouro], ['BALANÇADO', n(23.4), n(24.3), 120, 480, 1, K.ouro], ['BIXO DE PÉ', n(24.45), n(25.65), 120, 480, -1, K.ouro],
-  ['CORRIDA', n(26.0), n(29.7), 260, 540, 1], ['R$ 1.000', n(30.4), n(32.2), 260, 540, -1, K.ouro], ['OBRIGADO', n(32.7), n(35.95), 260, 540, 1],
+  ['CORRIDA', n(26.0), n(27.5), 260, 540, 1], ['SERGINHO RORAIMA', n(27.75), n(29.7), 90, 460, -1, K.ouro], ['R$ 1.000', n(30.4), n(32.2), 260, 540, -1, K.ouro], ['OBRIGADO', n(32.7), n(35.95), 260, 540, 1],
   ...PROG.patro.map((x, i) => [x.toUpperCase(), 1124 + i * 27, i < 6 ? 1124 + i * 27 + 20 : n(45.2), 110, 420, i % 2 ? 1 : -1, K.ouro] as [string, number, number, number, number, 1 | -1, string]),
   ['JURACY', n(45.6), n(47.55), 330, 540], ['AMAJARI', n(47.8), n(49.15), 330, 540, 1], ['MIRIAN', n(50.2), n(51.3), 330, 540, -1], ['CELEIRO', n(51.5), n(52.5), 330, 540, 1],
   ['VEM PRA FESTA', n(53.0), n(55.75), 300, 540], ['FESTEJO JURACY', FIM + 20, 1990, 1580, 300, 1],
@@ -61,7 +61,10 @@ export const Filme3: React.FC = () => { const f = useCurrentFrame(); const [h] =
     <Dia em={n(15.8)} num={n(16.55)} sai={sS} dia="SEXTA" d="08" /><L x={X - 2} y={1392} t="FORRÓ MEDONHO" tam={178} em={n(18.45)} sai={sS} peso={900} />
     <Dia em={n(19.95)} num={n(20.5)} sai={sB} dia="SÁBADO" d="09" /><L x={X - 4} y={1394} t="SACOLEJO" tam={274} em={n(22.5)} sai={n(23.3)} peso={900} /><L x={X - 4} y={1394} t="BALANÇADO" tam={244} em={n(23.48)} sai={n(24.36)} peso={900} /><L x={X - 4} y={1394} t="BIXO DE PÉ" tam={244} em={n(24.6)} sai={sB} peso={900} />
 
-    <L x={X - 4} y={1170} t="CORRIDAS" tam={270} em={n(26.35)} sai={sK} peso={900} /><L x={X - 4} y={1390} t="DE CAVALO" tam={244} em={n(26.85)} sai={sK} peso={900} cor={K.ouro} />
+    <L x={X - 4} y={1170} t="CORRIDAS" tam={270} em={n(26.35)} sai={n(27.5)} peso={900} /><L x={X - 4} y={1390} t="DE CAVALO" tam={244} em={n(26.85)} sai={n(27.5)} peso={900} cor={K.ouro} />
+    <L x={X} y={1040} t="NARRAÇÃO" tam={66} em={n(27.75)} sai={sK} peso={700} ls={8} cor={K.ouro} /><Fio x={X} y={1066} w={940} h={4} em={n(27.77)} sai={sK} />
+    <L x={X - 2} y={1220} t="SERGINHO" tam={186} em={n(27.85)} sai={sK} peso={700} /><L x={X - 4} y={1408} t="RORAIMA" tam={232} em={n(28.0)} sai={sK} peso={900} cor={K.ouro} />
+    {f > n(27.8) && f < n(29.8) && <div style={{position: 'absolute', left: X, top: 1572, fontFamily: I, fontSize: 24, color: '#fff', opacity: 0.65}}>Imagens: Mix TV Boa Vista</div>}
     <L x={X - 4} y={1130} t="BINGO" tam={330} em={n(30.5)} sai={sG} peso={900} /><L x={X - 4} y={1400} t="R$ 1.000" tam={296} em={n(31.45)} sai={sG} peso={900} cor={K.ouro} />
 
     <L x={X} y={1150} t="NOSSO MUITO" tam={200} em={n(32.6)} sai={sO} peso={700} /><L x={X - 4} y={1384} t="OBRIGADO" tam={278} em={n(33.1)} sai={sO} peso={900} cor={K.ouro} />
