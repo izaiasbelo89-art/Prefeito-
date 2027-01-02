@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition, Still} from 'remotion';
 import {Filme2} from './v2/Filme2';
+import {Programacao} from './v2/Programacao';
 import {Capa} from './v2/Capa';
 import {DURACAO, FPS} from './dados';
 import '@fontsource/barlow-semi-condensed/latin-500.css';
@@ -9,4 +10,4 @@ import '@fontsource/barlow-semi-condensed/latin-700.css';
 import '@fontsource/saira-extra-condensed/latin-700.css';
 import '@fontsource/saira-extra-condensed/latin-800.css';
 import '@fontsource/saira-extra-condensed/latin-900.css';
-export const Root = () => <><Still id="Capa" component={Capa} width={1080} height={1920} /><Composition id="Enturmacao" component={Filme2} width={1080} height={1920} fps={FPS} durationInFrames={DURACAO} /></>;
+export const Root = () => <><Still id="ProgStory" component={Programacao} defaultProps={{alta: true}} width={1080} height={1920} /><Still id="ProgFeed" component={Programacao} defaultProps={{alta: false}} width={1080} height={1350} /><Still id="Capa" component={Capa} width={1080} height={1920} /><Composition id="Enturmacao" component={Filme2} width={1080} height={1920} fps={FPS} durationInFrames={DURACAO} /></>;
