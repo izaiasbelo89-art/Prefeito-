@@ -20,6 +20,6 @@ if (a[0] === 'still') {
   await renderMedia({serveUrl, composition, codec: 'wav', outputLocation: 'out/som.wav', inputProps, browserExecutable, chromeMode});
 } else {
   let u = 0;
-  await renderMedia({serveUrl, composition, codec: 'h264', crf: 17, pixelFormat: 'yuv420p', colorSpace: 'bt709', audioCodec: 'aac', audioBitrate: '256k', imageFormat: 'jpeg', jpegQuality: 95, concurrency: 4, outputLocation: process.env.SAIDA || 'out/bruto.mp4', inputProps, browserExecutable, chromeMode,
+  await renderMedia({serveUrl, composition, ...(process.env.TRECHO ? {frameRange: process.env.TRECHO.split('-').map(Number), muted: true} : {}), codec: 'h264', crf: 17, pixelFormat: 'yuv420p', colorSpace: 'bt709', audioCodec: 'aac', audioBitrate: '256k', imageFormat: 'jpeg', jpegQuality: 95, concurrency: 4, outputLocation: process.env.SAIDA || 'out/bruto.mp4', inputProps, browserExecutable, chromeMode,
     onProgress: ({progress}) => { if (progress - u > 0.1) { u = progress; console.log(Math.round(progress * 100) + '%'); } }});
 }
