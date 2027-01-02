@@ -13,7 +13,7 @@ if (a[0] === 'still') {
   const q = a.slice(1).filter((x) => /^\d+$/.test(x)).map(Number); const fila = [...q];
   await Promise.all([0, 1, 2, 3].map(async () => { while (fila.length) { const f = fila.shift(); await renderStill({serveUrl, composition, frame: f, output: `out/q${String(f).padStart(4, '0')}${semVideo ? 's' : ''}.jpeg`, imageFormat: 'jpeg', jpegQuality: 88, scale: 0.5, inputProps, browserExecutable, chromeMode}); } }));
 } else if (a[0] === 'capa') {
-  const capa = await selectComposition({serveUrl, id: 'Capa', inputProps, browserExecutable, chromeMode}); await renderStill({serveUrl, composition: capa, output: 'out/capa.jpg', imageFormat: 'jpeg', jpegQuality: 95, inputProps, browserExecutable, chromeMode});
+  const capa = await selectComposition({serveUrl, id: process.env.CAPA || 'Capa', inputProps, browserExecutable, chromeMode}); await renderStill({serveUrl, composition: capa, output: 'out/capa.jpg', imageFormat: 'jpeg', jpegQuality: 95, inputProps, browserExecutable, chromeMode});
 } else if (a[0] === 'arte') {
   for (const id of ['ProgStory', 'ProgFeed']) { const c = await selectComposition({serveUrl, id, inputProps: {}, browserExecutable, chromeMode}); await renderStill({serveUrl, composition: c, output: `out/${id}.jpg`, imageFormat: 'jpeg', jpegQuality: 95, inputProps: {}, browserExecutable, chromeMode}); }
 } else if (a[0] === 'audio') { // só o som, pra trocar a trilha sem refazer as imagens
