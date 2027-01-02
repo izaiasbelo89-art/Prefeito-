@@ -37,7 +37,7 @@ export const PatroPrevia: React.FC = () => { const f = useCurrentFrame(); const 
   return (<AbsoluteFill style={{background: K.tinta, overflow: 'hidden'}}>
     <AbsoluteFill style={{isolation: 'isolate', transform: 'scale(1.05)', filter: `brightness(${m(1, 0.8, e)}) saturate(1.2) blur(${m(0, 12, e)}px)`}}><Fundo planos={FU} luz={[[0, 30, 44, DURP], [0.15, 0.15, 0.48, 0.48]]} faixa={-99} /></AbsoluteFill>
     <CenaPatrocinadores t0={T0} fim={DURP + 20} />
-    <Impacto y={900} sai={34} rot={-3} linhas={[{t: 'NOSSOS', em: 5, w: 700, cor: 'branco'}, {t: 'PATROCINADORES', em: 13, w: 990}]} vao={34} />
+    <Impacto y={900} sai={29} rot={-3} linhas={[{t: 'NOSSOS', em: 5, w: 700, cor: 'branco'}, {t: 'PATROCINADORES', em: 13, w: 990}]} vao={34} />
     <TituloFio t="Nossos patrocinadores" em={Math.round(T0) + 2} sai={TP - 8} y={400} /><TituloFio t="Muito obrigado!" em={TP} sai={DURP + 20} y={360} z={74} />
     <Img src={staticFile('logo-festejo.png')} style={{position: 'absolute', left: 738, top: 120, width: 300, filter: 'drop-shadow(0 12px 18px rgba(0,0,0,.7))'}} />
     <Falada leg={LEG.filter(([a]) => a >= 32.4 && a < 45.3)} n={n} />
