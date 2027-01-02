@@ -5,13 +5,13 @@ import {Satelite} from './Satelite';
 import {K, m, p, vai} from './tipo';
 // Montagem do fundo, independente dos textos. Três famílias: corte seco, deslocamento com desfoque e máscara
 // (o cavalo branco que cruza o quadro). A faixa dourada aparece uma única vez, na entrada de ENTURMAÇÃO.
-type P = {id: string; de: number; ate: number; entra: string; dir?: number}; const L = planos as P[];
+export type P = {id: string; de: number; ate: number; entra: string; dir?: number};
 const DUR: Record<string, number> = {desloca: 9, faixa: 15, fusao: 16, corte: 0, passante: 30};
 const passo = Easing.bezier(0.72, 0, 0.18, 1);
 /** posição do cavalo branco na tela (medida no material), em função do frame do filme */
 const passante = (f: number) => interpolate(f, [411, 412, 413, 414, 415, 416, 417, 418, 419], [-60, -40, 40, 290, 290, 530, 730, 950, 1200]);
 const Desfoque = ({id, v}: {id: string; v: number}) => <svg width={0} height={0} style={{position: 'absolute'}}><filter id={id} x="-10%" width="120%" y="0" height="100%"><feGaussianBlur stdDeviation={`${v} 0`} edgeMode="duplicate" /></filter></svg>;
-export const Fundo: React.FC = () => { const f = useCurrentFrame();
+export const Fundo: React.FC<{planos?: P[]; luz?: [number[], number[]]; faixa?: number}> = ({planos: L = planos as P[], luz = LUZ, faixa = 369}) => { const f = useCurrentFrame();
   return (<>{L.map((c, i) => { const prox = L[i + 1], cauda = prox && prox.entra !== 'passante' ? DUR[prox.entra] : 0; const fim = c.id === '08' ? c.ate + 2 : c.ate + cauda;
     if (f < c.de || f >= fim) return null;
     const st: React.CSSProperties = {}; let blur = 0, tx = 0;
@@ -26,10 +26,10 @@ export const Fundo: React.FC = () => { const f = useCurrentFrame();
       <AbsoluteFill style={{transform: `translateX(${tx}px)`, filter: blur > 0.5 ? `url(#d${c.id})` : undefined}}>
         {c.id === 'mapa' ? <Satelite ini={c.de} /> : <Sequence from={c.de} layout="none"><OffthreadVideo muted src={staticFile(`planos/${c.id}.mp4`)} style={{position: 'absolute', width: 1080, height: 1920, transform: `scale(${Math.max(1, z)})`}} /></Sequence>}
       </AbsoluteFill></AbsoluteFill>); })}
-    <Luz />
-    {f >= 369 && f < 385 && (() => { const x = m(-420, 1100, p(f, 369, 384)); return <svg viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, zIndex: 3}}><polygon points={`${x + 400},0 ${x + 412},0 ${x + 12},1920 ${x},1920`} fill={K.ouro} /></svg>; })()}
+    <Luz luz={luz} />
+    {f >= faixa && f < faixa + 16 && (() => { const x = m(-420, 1100, p(f, faixa, faixa + 15)); return <svg viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, zIndex: 3}}><polygon points={`${x + 400},0 ${x + 412},0 ${x + 12},1920 ${x},1920`} fill={K.ouro} /></svg>; })()}
   </>); };
+const LUZ: [number[], number[]] = [[0, 44, 60, 112, 124, 214, 222, 286, 296, 366, 380, 534, 543, 592, 606, 660, 672, 762, 772, 822, 832, 982, 1004, 1134], [0.26, 0.26, 0.4, 0.4, 0.42, 0.42, 0.08, 0.08, 0.3, 0.3, 0.42, 0.42, 0.1, 0.1, 0.2, 0.2, 0.34, 0.34, 0.12, 0.12, 0.38, 0.4, 0.44, 0.46]];
 /** Escurecimento por cena (acompanha o texto, não o corte) */
-const Luz = () => { const f = useCurrentFrame(); const e = interpolate(f, [0, 44, 60, 112, 124, 214, 222, 286, 296, 366, 380, 534, 543, 592, 606, 660, 672, 762, 772, 822, 832, 982, 1004, 1134],
-  [0.26, 0.26, 0.4, 0.4, 0.42, 0.42, 0.08, 0.08, 0.3, 0.3, 0.42, 0.42, 0.1, 0.1, 0.2, 0.2, 0.34, 0.34, 0.12, 0.12, 0.38, 0.4, 0.44, 0.46]);
+const Luz: React.FC<{luz: [number[], number[]]}> = ({luz}) => { const f = useCurrentFrame(); const e = interpolate(f, luz[0], luz[1], {extrapolateRight: 'clamp'});
   return <AbsoluteFill style={{zIndex: 2, background: `linear-gradient(180deg, rgba(12,6,3,.46) 0%, rgba(12,6,3,0) 24%, rgba(12,6,3,0) 40%, rgba(12,6,3,.54) 72%, rgba(12,6,3,.82) 100%), rgba(20,10,5,${e})`}} />; };
