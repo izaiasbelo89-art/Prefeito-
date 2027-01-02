@@ -24,7 +24,7 @@ export const Fundo: React.FC<{planos?: P[]; luz?: [number[], number[]]; faixa?: 
     const z = 1.02 + 0.05 * (1 - p(f, c.de, c.de + 12, Easing.out(Easing.cubic))) * (c.entra === 'corte' && c.de > 0 ? 1 : 0) + 0.03 * ((f - c.de) / (fim - c.de)) * (i % 2 ? 1 : -0.6);
     return (<AbsoluteFill key={c.id} style={{...st, zIndex: c.id === '09' ? 1 : undefined}}><Desfoque id={`d${c.id}`} v={blur} />
       <AbsoluteFill style={{transform: `translateX(${tx}px)`, filter: blur > 0.5 ? `url(#d${c.id})` : undefined}}>
-        {c.id === 'mapa' ? <Satelite ini={c.de} /> : <Sequence from={c.de} layout="none"><OffthreadVideo muted src={staticFile(`planos/${c.id}.mp4`)} style={{position: 'absolute', width: 1080, height: 1920, transform: `scale(${Math.max(1, z)})`}} /></Sequence>}
+        {c.id === 'mapa' ? <Satelite ini={c.de} ritmo={c.ate - c.de > 120 ? 1.35 : 1} /> : <Sequence from={c.de} layout="none"><OffthreadVideo muted src={staticFile(`planos/${c.id}.mp4`)} style={{position: 'absolute', width: 1080, height: 1920, transform: `scale(${Math.max(1, z)})`}} /></Sequence>}
       </AbsoluteFill></AbsoluteFill>); })}
     <Luz luz={luz} />
     {f >= faixa && f < faixa + 16 && (() => { const x = m(-420, 1100, p(f, faixa, faixa + 15)); return <svg viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, zIndex: 3}}><polygon points={`${x + 400},0 ${x + 412},0 ${x + 12},1920 ${x},1920`} fill={K.ouro} /></svg>; })()}

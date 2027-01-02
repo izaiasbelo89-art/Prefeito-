@@ -6,8 +6,8 @@ import {I, K, entra, m, p, vai} from './tipo';
 // Base real: imagem de satélite (Esri World Imagery) + rota OSRM/OpenStreetMap até a coordenada enviada.
 const merc = ([lo, la]: number[], z: number) => { const n = 256 * 2 ** z; return [((lo + 180) / 360) * n, ((1 - Math.asinh(Math.tan((la * Math.PI) / 180)) / Math.PI) / 2) * n]; };
 const D = merc(dados.destino, 0), R = dados.rota.map((q) => merc(q, 0)), C0 = merc([-60.80, 3.23], 0);
-export const Satelite: React.FC<{ini: number}> = ({ini}) => {
-  const f = useCurrentFrame() - ini;
+export const Satelite: React.FC<{ini: number; ritmo?: number}> = ({ini, ritmo = 1}) => {
+  const f = (useCurrentFrame() - ini) / ritmo;
   const z = m(10.42, 15.9, p(f, 24, 74, vai)), n = 2 ** z, u = p(f, 20, 58, vai);
   // o destino caminha na tela da posição inicial até o ponto focal
   const o0 = [(D[0] - C0[0]) * 2 ** 10.42 + 540, (D[1] - C0[1]) * 2 ** 10.42 + 610], alvo = [540, 800];
